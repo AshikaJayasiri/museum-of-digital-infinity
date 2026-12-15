@@ -1,0 +1,29 @@
+{
+  "name": "museum-of-digital-infinity",
+  "version": "1.0.0",
+  "description": "An immersive, interactive 3D digital museum exploring creativity, artificial intelligence, time and infinite possibilities. Created by Ashika N. Jayasiri.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AshikaJayasiri/museum-of-digital-infinity.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/AshikaJayasiri/museum-of-digital-infinity/issues"
+  },
+  "homepage": "https://github.com/AshikaJayasiri/museum-of-digital-infinity#readme",
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

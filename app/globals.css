@@ -1,0 +1,688 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #050b18;
+  color: #f1f5f9;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Museum Navigation */
+
+.museum-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 6%;
+  border-bottom: 1px solid #ffffff15;
+}
+
+.brand {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #c0c0c0;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #94bfff;
+}
+
+/* Grand Entrance */
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 6%;
+  background: radial-gradient(
+    ellipse at center,
+    #1b304d 0%,
+    #0a1426 45%,
+    #050b18 80%
+  );
+}
+
+.hero-content {
+  max-width: 1100px;
+  animation: reveal 1.5s ease-out;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 6px;
+  color: #a5b5cc;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 90px);
+  font-weight: 300;
+  letter-spacing: 5px;
+  line-height: 1.2;
+}
+
+.hero h1 span {
+  display: block;
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #a4b2c5,
+    #e5e7eb,
+    #718096
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero h2 {
+  margin-top: 30px;
+  font-size: clamp(18px, 3vw, 30px);
+  font-weight: 300;
+  letter-spacing: 3px;
+}
+
+.philosophy {
+  margin-top: 18px;
+  color: #a5b5cc;
+  font-size: 16px;
+  letter-spacing: 3px;
+}
+
+.enter-button {
+  display: inline-block;
+  margin-top: 45px;
+  padding: 18px 35px;
+  border: 1px solid #c0c0c0;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 3px;
+  transition: all 0.4s ease;
+}
+
+.enter-button:hover {
+  background: #c0c0c0;
+  color: #050b18;
+  box-shadow: 0 0 35px #c0c0c040;
+}
+
+/* Yesterday - Today - Tomorrow */
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 100px 6%;
+}
+
+.chapter {
+  min-height: 300px;
+  padding: 40px;
+  border: 1px solid #ffffff20;
+  background: linear-gradient(
+    145deg,
+    #101d32,
+    #050b18
+  );
+  transition: transform 0.4s, border-color 0.4s;
+}
+
+.chapter:hover {
+  transform: translateY(-8px);
+  border-color: #c0c0c0;
+}
+
+.chapter span {
+  color: #8499b5;
+  font-size: 13px;
+  letter-spacing: 4px;
+}
+
+.chapter h2 {
+  margin-top: 25px;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.chapter h3 {
+  margin: 12px 0 20px;
+  color: #a5b5cc;
+  font-weight: 400;
+}
+
+.chapter p {
+  color: #a5b5cc;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* Footer */
+
+footer {
+  padding: 40px 6%;
+  text-align: center;
+  border-top: 1px solid #ffffff15;
+  color: #8499b5;
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+/* Entrance Animation */
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+  .museum-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    letter-spacing: 2px;
+  }
+
+  .eyebrow {
+    letter-spacing: 3px;
+  }
+
+  .chapter {
+    padding: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+}
+}
+/* Original Museum Logo */
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.museum-logo {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 8px;
+  transition: transform 0.4s ease;
+}
+
+.museum-logo:hover {
+  transform: scale(1.08);
+}
+
+.museum-header {
+  padding: 12px 6%;
+}
+
+@media (max-width: 768px) {
+  .museum-logo {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* =====================================
+   DYNAMIC DAY & NIGHT EXPERIENCE
+===================================== */
+
+.museum-header {
+  position: relative;
+  z-index: 10;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Day and Night Controls */
+
+.theme-switcher {
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid #ffffff30;
+  border-radius: 30px;
+  background: #050b1880;
+}
+
+.theme-switcher button {
+  background: transparent;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 15px;
+  color: #a5b5cc;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.theme-switcher button:hover {
+  color: white;
+}
+
+.theme-switcher button.active {
+  background: #dce4ef;
+  color: #050b18;
+}
+
+/* Cinematic Museum Exterior */
+
+.cinematic-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 90vh;
+  background: #050b18;
+}
+
+.museum-background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.8s ease-in-out;
+  pointer-events: none;
+  z-index: -3;
+}
+
+.day-background {
+  background-image: url("/images/museum-day.png");
+}
+
+.night-background {
+  background-image: url("/images/museum-night.png");
+}
+
+.museum-background.visible {
+  opacity: 1;
+}
+
+/* Cinematic Lighting Overlay */
+
+.cinematic-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 11, 24, 0.15),
+    rgba(5, 11, 24, 0.30),
+    rgba(5, 11, 24, 0.75)
+  );
+}
+
+/* Museum Typography */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 3px 20px #000000aa;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 4.5vw, 72px);
+}
+
+.hero h1 span {
+  background: none;
+  color: #f1f5f9;
+}
+
+.enter-button {
+  background: #050b1860;
+  backdrop-filter: blur(12px);
+}
+
+/* Experience Label */
+
+.experience-label {
+  position: absolute;
+  bottom: 25px;
+  right: 30px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #ffffff;
+  z-index: 3;
+}
+
+/* Day Mode */
+
+.day-mode .theme-switcher button.active {
+  background: #d4af37;
+  color: #050b18;
+}
+
+.day-mode .enter-button {
+  border-color: #e4c77a;
+}
+
+.day-mode .enter-button:hover {
+  background: #e4c77a;
+  color: #050b18;
+}
+
+.day-mode .philosophy {
+  color: #f4dfad;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+  .museum-header {
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .theme-switcher button {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .cinematic-hero {
+    min-height: 85svh;
+    padding: 60px 5%;
+  }
+
+  .hero h1 {
+    font-size: clamp(23px, 6vw, 42px);
+    letter-spacing: 1px;
+  }
+
+  .hero h2 {
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .philosophy {
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .enter-button {
+    padding: 16px 20px;
+    letter-spacing: 2px;
+  }
+
+  .experience-label {
+    right: 0;
+    left: 0;
+    bottom: 20px;
+    text-align: center;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-background {
+    transition: none;
+  }
+}
+
+/* =====================================
+   VERSION 0.3
+   CINEMATIC HOMEPAGE REFINEMENT
+===================================== */
+
+/* Elegant Navigation */
+
+.museum-header {
+  padding: 8px 5%;
+  min-height: 76px;
+}
+
+.museum-logo {
+  width: 64px;
+  height: 64px;
+}
+
+nav a {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+}
+
+/* Full Cinematic Architecture */
+
+.cinematic-hero {
+  min-height: calc(100svh - 80px);
+  padding: 0;
+  display: block;
+}
+
+.museum-background {
+  background-position: center;
+  background-size: cover;
+  animation: museum-breathing 35s ease-in-out infinite alternate;
+}
+
+@keyframes museum-breathing {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.035);
+  }
+}
+
+/* Cinematic Lighting */
+
+.cinematic-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 11, 24, 0.78) 0%,
+    rgba(5, 11, 24, 0.25) 23%,
+    transparent 40%,
+    transparent 60%,
+    rgba(5, 11, 24, 0.35) 80%,
+    rgba(5, 11, 24, 0.85) 100%
+  );
+}
+
+/* New Typography Layout */
+
+.cinematic-hero .hero-content {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100svh - 80px);
+  padding: 30px 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: none;
+}
+
+.eyebrow {
+  color: #e2e8f0;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 3vw, 48px);
+  font-weight: 400;
+  letter-spacing: 3px;
+  line-height: 1.25;
+}
+
+.hero h1 span {
+  display: inline;
+  margin-left: 0.3em;
+  color: #ffffff;
+}
+
+.hero h2 {
+  margin-top: 14px;
+  font-size: clamp(13px, 1.4vw, 22px);
+  letter-spacing: 3px;
+}
+
+/* Keep Architecture Visible */
+
+.philosophy {
+  margin-top: auto;
+  padding-top: 300px;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #e2e8f0;
+}
+
+/* Luxury Entrance Button */
+
+.enter-button {
+  margin-top: 22px;
+  margin-bottom: 20px;
+  padding: 16px 32px;
+  border-radius: 4px;
+  background: rgba(5, 11, 24, 0.45);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 25px #c0c0c020;
+  transition: all 0.5s ease;
+}
+
+.enter-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 40px #c0c0c060;
+}
+
+.day-mode .enter-button {
+  box-shadow: 0 0 25px #d4af3730;
+}
+
+.experience-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  bottom: 15px;
+}
+
+/* Mobile Cinematic Layout */
+
+@media (max-width: 768px) {
+
+  .museum-header {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .museum-logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  .cinematic-hero .hero-content {
+    min-height: 80svh;
+    padding: 25px 15px 45px;
+  }
+
+  .cinematic-hero {
+    min-height: 80svh;
+  }
+
+  .hero h1 {
+    font-size: clamp(22px, 5.5vw, 36px);
+    letter-spacing: 2px;
+  }
+
+  .hero h1 span {
+    display: block;
+    margin-left: 0;
+  }
+
+  .hero h2 {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .philosophy {
+    padding-top: 220px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .enter-button {
+    font-size: 10px;
+    padding: 15px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-background {
+    animation: none;
+  }
+}
