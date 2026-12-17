@@ -108,6 +108,7 @@ export default function ExhibitionsPage() {
           >
             GitHub
           </a>
+          <a href="/about">About</a>
         </nav>
       </header>
 

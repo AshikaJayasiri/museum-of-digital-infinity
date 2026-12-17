@@ -1,0 +1,234 @@
+.about-museum {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 75% 15%, #15243d 0%, transparent 45%),
+    #050b18;
+  color: #f1eee8;
+  font-family: Arial, sans-serif;
+}
+
+.about-museum * {
+  box-sizing: border-box;
+}
+
+.about-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 6%;
+  border-bottom: 1px solid #c5a05933;
+}
+
+.about-header img {
+  width: 85px;
+  height: auto;
+}
+
+.about-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.about-header a {
+  color: #c5cfdf;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.about-hero {
+  width: min(88%, 1150px);
+  margin: 90px auto;
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  align-items: center;
+  gap: clamp(30px, 6vw, 85px);
+}
+
+.about-portrait {
+  padding: 10px;
+  border: 1px solid #c5a059;
+  border-radius: 5px;
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.about-eyebrow {
+  color: #c5a059;
+  font-size: 11px;
+  letter-spacing: 3px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.about-identity h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 5vw, 65px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 15px 0;
+}
+
+.about-identity h2 {
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 400;
+  color: #c5a059;
+  margin-bottom: 12px;
+}
+
+.about-identity p:not(.about-eyebrow),
+.about-section p:not(.about-eyebrow) {
+  color: #c5cfdf;
+  line-height: 1.9;
+  margin: 18px 0;
+  font-size: 15px;
+}
+
+.about-location {
+  font-size: 12px !important;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.about-actions a {
+  padding: 15px 22px;
+  border: 1px solid #c5a059;
+  color: #e4cf9c;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background .25s;
+}
+
+.about-actions a:hover {
+  background: #c5a05922;
+}
+
+.about-section {
+  width: min(88%, 1150px);
+  margin: 70px auto;
+  padding-top: 50px;
+  border-top: 1px solid #c5a05944;
+}
+
+.about-section h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px, 4vw, 48px);
+  margin: 15px 0 35px;
+}
+
+.about-expertise {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.about-expertise article {
+  padding: 30px;
+  border: 1px solid #c5a05944;
+  border-radius: 6px;
+  background: #101a2c88;
+}
+
+.about-expertise article > span {
+  color: #c5a059;
+  font-size: 13px;
+}
+
+.about-expertise h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 22px;
+  margin-top: 22px;
+}
+
+.about-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.about-tools span {
+  padding: 12px 20px;
+  border: 1px solid #c5a05944;
+  border-radius: 4px;
+  color: #c5cfdf;
+  font-size: 14px;
+}
+
+.about-philosophy,
+.about-connect {
+  text-align: center;
+}
+
+.about-philosophy p,
+.about-connect p {
+  max-width: 700px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.about-infinity {
+  color: #c5a059;
+  font-family: Georgia, serif;
+  font-size: 110px;
+}
+
+.about-connect .about-actions {
+  justify-content: center;
+}
+
+.about-footer {
+  text-align: center;
+  padding: 45px 20px;
+  border-top: 1px solid #c5a05944;
+  color: #c5a059;
+}
+
+.about-footer p {
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 850px) {
+  .about-hero {
+    grid-template-columns: 1fr;
+    margin: 45px auto;
+  }
+
+  .about-portrait {
+    max-width: 380px;
+    margin: auto;
+  }
+
+  .about-expertise {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .about-expertise {
+    grid-template-columns: 1fr;
+  }
+
+  .about-header nav {
+    gap: 12px;
+  }
+
+  .about-header img {
+    width: 60px;
+  }
+}

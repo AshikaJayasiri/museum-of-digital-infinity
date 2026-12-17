@@ -98,6 +98,7 @@ export default function Home() {
           <a href="/exhibitions?era=yesterday">Yesterday</a>
           <a href="/exhibitions?era=today">Today</a>
           <a href="/exhibitions?era=tomorrow">Tomorrow</a>
+          <a href="/about">About</a>
         </nav>
 
         <div
