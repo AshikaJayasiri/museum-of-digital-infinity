@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { exhibitions } from "../../../data/exhibitions";
 import NefertitiExperience from "../../../components/NefertitiExperience";
+import ExhibitionNavigation from "../../../components/ExhibitionNavigation";
 import "../exhibitions.css";
 
 const exhibitionChapters = {
@@ -92,12 +93,7 @@ function ExhibitionContent({ slug }) {
     "Final Creation",
   ];
 
-  const projectIndex = exhibitions.findIndex(
-    (item) => item.slug === slug
-  );
 
-  const nextProject =
-    exhibitions[(projectIndex + 1) % exhibitions.length];
 
   return (
     <main
@@ -338,24 +334,7 @@ function ExhibitionContent({ slug }) {
         </section>
       )}
 
-      {/* CONTINUE THE MUSEUM JOURNEY */}
-
-      <footer className="gallery-footer">
-        <p>CONTINUE YOUR JOURNEY</p>
-
-        <Link
-          className="hall-next-project"
-          href={`/exhibitions/${nextProject.slug}`}
-        >
-          Next Exhibition — {nextProject.title} →
-        </Link>
-
-        <Link href="/exhibitions">
-          ← Return to All Exhibitions
-        </Link>
-
-        <small>One Soul. Different Identities.</small>
-      </footer>
+      <ExhibitionNavigation slug={slug} />
     </main>
   );
 }

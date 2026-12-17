@@ -1,0 +1,76 @@
+
+.exhibit-navigation {
+  width: min(90%, 1200px);
+  margin: 70px auto 40px;
+  padding: 35px 20px;
+  border-top: 1px solid rgba(197,160,89,.4);
+  text-align: center;
+}
+
+.exhibit-navigation-heading {
+  color: #c5a059;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+}
+
+.exhibit-navigation nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.exhibit-navigation nav a,
+.exhibit-nav-disabled {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 12px;
+  border: 1px solid rgba(197,160,89,.35);
+  border-radius: 8px;
+  background: rgba(5,11,24,.85);
+  color: #e4cf9c;
+  text-decoration: none;
+  font-family: Georgia, serif;
+  transition: border-color .25s, background .25s;
+}
+
+.exhibit-navigation nav a:hover,
+.exhibit-navigation nav a:focus-visible {
+  border-color: #c5a059;
+  background: #152035;
+}
+
+.exhibit-navigation nav a span {
+  font-size: clamp(15px, 2vw, 22px);
+}
+
+.exhibit-navigation nav small {
+  color: #c5cfdf;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.exhibit-nav-disabled {
+  opacity: .4;
+}
+
+.exhibit-navigation-signature {
+  color: #c5a059;
+  font-family: Georgia, serif;
+  margin-top: 35px;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  .exhibit-navigation nav {
+    grid-template-columns: 1fr;
+  }
+
+  .exhibit-navigation {
+    margin-top: 40px;
+    padding: 25px 0;
+  }
+}
