@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { exhibitions } from "../../data/exhibitions";
 import "./exhibitions.css";
@@ -9,6 +9,22 @@ import "./exhibitions.css";
 export default function ExhibitionsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeTimeline, setActiveTimeline] = useState("Yesterday");
+
+  useEffect(() => {
+    const era = new URLSearchParams(window.location.search).get("era");
+
+    const timelines = {
+      yesterday: "Yesterday",
+      today: "Today",
+      tomorrow: "Tomorrow",
+    };
+
+    if (era && Object.hasOwn(timelines, era)) {
+      setActiveTimeline(timelines[era]);
+      setActiveCategory("All");
+    }
+  }, []);
+
 
   const timelines = ["Yesterday", "Today", "Tomorrow"];
 
