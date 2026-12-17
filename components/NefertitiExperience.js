@@ -405,7 +405,11 @@ export default function NefertitiExperience({ onSelectChapter }) {
 {nefertitiChapters[selectedChapter].designSheets?.length > 0 && (
   <section className="royal-design-gallery">
 
-    <h4>Royal Product Design</h4>
+    <h4>
+      {selectedChapter === 2
+        ? "Architectural Research & Design"
+        : "Royal Product Design"}
+    </h4>
     <p className="royal-design-caption">
       Concept Development & Design References
     </p>

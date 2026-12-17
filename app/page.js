@@ -210,7 +210,7 @@ export default function Home() {
 
             <div className="entrance-actions">
 
-              <a href="#timeline" className="enter-button">
+              <a href="/exhibitions" className="enter-button">
                 Explore the Museum →
               </a>
 

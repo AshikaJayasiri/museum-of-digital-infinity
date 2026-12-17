@@ -61,6 +61,14 @@ export const nefertitiChapters = [
   },
   {
     title: "Research & Creative Direction",
+    designSheets: [
+      {
+        title: "Architecture & Sacred Symbolism",
+        image: "/exhibitions/nefertiti-royale/chapters/sacred-architecture.png",
+        description: "Historical inspiration translated into creative architectural environments through Egyptian columns, hieroglyphics, royal symbolism and sacred motifs."
+      }
+    ],
+
     subtitle: "Where Research Meets Imagination",
     image: `${base}/chapters/creative-direction.png`,
     description:

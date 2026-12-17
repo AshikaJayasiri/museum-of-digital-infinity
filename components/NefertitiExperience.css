@@ -655,3 +655,54 @@
   }
 }
 
+
+/* ROYAL DESIGN GALLERY */
+
+.royal-design-gallery {
+  width: 100%;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.royal-design-gallery .royal-lotus {
+  display: block;
+  width: 80px !important;
+  max-width: 80px !important;
+  height: 40px !important;
+  margin: 0 auto 20px;
+  color: #D4B77C !important;
+  stroke: #D4B77C !important;
+}
+
+.royal-design-frame {
+  margin: 30px auto;
+  padding: clamp(12px, 3vw, 25px);
+  border: 1px solid #B89A57;
+  border-radius: 10px;
+  background: #171412;
+  text-align: center;
+}
+
+.royal-design-frame figcaption {
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 3vw, 28px);
+  color: #D4B77C;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.royal-design-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.royal-design-frame small {
+  display: block;
+  font-size: 12px;
+  color: #D4B77C;
+  margin-top: 15px;
+}
+

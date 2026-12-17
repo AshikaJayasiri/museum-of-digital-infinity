@@ -3,18 +3,64 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { exhibitions, categories } from "../../data/exhibitions";
+import { exhibitions } from "../../data/exhibitions";
 import "./exhibitions.css";
 
 export default function ExhibitionsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
+  const [activeTimeline, setActiveTimeline] = useState("Yesterday");
 
-  const filteredExhibitions =
-    activeCategory === "All"
-      ? exhibitions
-      : exhibitions.filter((project) =>
-          project.categories.includes(activeCategory)
-        );
+  const timelines = ["Yesterday", "Today", "Tomorrow"];
+
+  const galleryCategories = [
+    "All",
+    "AI Films",
+    "Brand & Motion",
+    "Websites",
+    "Apps",
+    "AI Tools",
+    "SaaS",
+    "Automation",
+    "Digital Solutions",
+  ];
+
+  const completedProjects = [
+    "nefertiti-royale",
+    "glamour-dubai",
+    "blue-sapphire",
+    "luxury-resort",
+  ];
+
+  const futureProjects = [
+    "gastrosphere",
+    "estatevision",
+    "personalab",
+    "commerce-beyond",
+    "motionverse",
+    "brandflow-ai",
+  ];
+
+  const filteredExhibitions = exhibitions.filter((project) => {
+    const timeline = completedProjects.includes(project.slug)
+      ? "Yesterday"
+      : futureProjects.includes(project.slug)
+      ? "Tomorrow"
+      : "Today";
+
+    const projectCategories = project.categories.map(
+      (category) => category === "Branding"
+        ? "Brand & Motion"
+        : category
+    );
+
+    if (project.slug === "memory-loom") {
+      projectCategories.push("Apps");
+    }
+
+    return timeline === activeTimeline &&
+      (activeCategory === "All" ||
+        projectCategories.includes(activeCategory));
+  });
 
   return (
     <main className="exhibition-gallery">
@@ -52,26 +98,35 @@ export default function ExhibitionsPage() {
       {/* GALLERY INTRODUCTION */}
 
       <section className="gallery-intro">
-        <p className="gallery-eyebrow">
-          THE MUSEUM OF DIGITAL INFINITY
-        </p>
-
-        <h1>Explore the Exhibitions</h1>
-
-        <p>One Soul. Different Identities.</p>
-
-        <p className="gallery-eyebrow">
-          {String(exhibitions.length).padStart(2, "0")}
-          {" EXHIBITIONS · INFINITE POSSIBILITIES"}
-        </p>
+        <h1>Begin Your Journey</h1>
       </section>
+
+      <div className="timeline-navigation"
+           aria-label="Exhibition timeline">
+        {timelines.map((timeline) => (
+          <button
+            key={timeline}
+            type="button"
+            className={`timeline-button ${
+              activeTimeline === timeline ? "active" : ""
+            }`}
+            aria-pressed={activeTimeline === timeline}
+            onClick={() => {
+              setActiveTimeline(timeline);
+              setActiveCategory("All");
+            }}
+          >
+            {timeline}
+          </button>
+        ))}
+      </div>
 
       {/* CATEGORY FILTERS */}
 
       <div className="gallery-filters">
-        {categories.map((category) => (
+        {galleryCategories.map((category) => (
           <button
-            key={category}
+            key={category === "Branding" ? "Brand & Motion" : category}
             type="button"
             className={`filter-button ${
               activeCategory === category ? "active" : ""
@@ -79,7 +134,7 @@ export default function ExhibitionsPage() {
             aria-pressed={activeCategory === category}
             onClick={() => setActiveCategory(category)}
           >
-            {category}
+            {category === "Branding" ? "Brand & Motion" : category}
           </button>
         ))}
       </div>
@@ -87,7 +142,16 @@ export default function ExhibitionsPage() {
       {/* EXHIBITION COLLECTION */}
 
       <section className="exhibition-list">
-        {filteredExhibitions.map((project) => (
+        {filteredExhibitions.length === 0 && (
+          <p className="gallery-empty">
+            {activeTimeline === "Tomorrow" && activeCategory === "All"
+              ? "Future concepts coming soon."
+              : "No exhibitions in this category yet."}
+          </p>
+        )}
+        {[...filteredExhibitions]
+          .sort((a, b) => Number(a.id) - Number(b.id))
+          .map((project) => (
           <Link
             key={project.slug}
             href={`/exhibitions/${project.slug}`}
@@ -99,13 +163,21 @@ export default function ExhibitionsPage() {
           >
             <div className="exhibition-visual">
 
-              <img
+              {project.cover ? (
+                <img
                 src={project.cover}
                 alt={project.title}
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
                 }}
               />
+              ) : (
+                <div className="future-concept-cover">
+                  <span>∞</span>
+                  <h2>{project.title}</h2>
+                  <p>FUTURE CONCEPT</p>
+                </div>
+              )}
 
               <span className="exhibition-number">
                 EXHIBITION {project.id}
@@ -125,7 +197,7 @@ export default function ExhibitionsPage() {
                 <div className="exhibition-tags">
                   {project.categories.map((category) => (
                     <span key={category}>
-                      {category}
+                      {category === "Branding" ? "Brand & Motion" : category}
                     </span>
                   ))}
                 </div>
