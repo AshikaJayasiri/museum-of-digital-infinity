@@ -1,0 +1,657 @@
+
+/* NEFERTITI ROYALE
+   The Museum of Digital Infinity
+   Luxury Cinematic Experience
+*/
+
+.royal-experience {
+  --royal-gold: #d4a44c;
+  --royal-champagne: #e6d5b8;
+  --royal-ivory: #f5f0e6;
+  --royal-black: #171412;
+  --royal-blue: #17283f;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 70px 5% 30px;
+  color: var(--royal-ivory);
+  background:
+    radial-gradient(
+      ellipse at top,
+      #30261b 0%,
+      #171412 45%,
+      #080706 100%
+    );
+}
+
+/* ROYAL HEADING */
+
+.royal-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.royal-eyebrow {
+  color: var(--royal-gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.royal-heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 6vw, 84px);
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin: 18px 0 10px;
+  background: linear-gradient(
+    135deg,
+    #fff3d6,
+    #d4a44c,
+    #e6d5b8
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.royal-tagline {
+  color: var(--royal-champagne);
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-style: italic;
+}
+
+/* CINEMATIC SCREEN */
+
+.royal-screen {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(212, 164, 76, 0.45);
+  border-radius: 12px;
+  background: #080706;
+  box-shadow:
+    0 20px 80px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(212, 164, 76, 0.08);
+}
+
+.royal-scene-image,
+.royal-scene-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: royalFadeIn 1.2s ease;
+}
+
+.royal-scene-image {
+  z-index: 1;
+}
+
+.royal-scene-video {
+  z-index: 2;
+}
+
+@keyframes royalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* CINEMATIC TEXT OVERLAY */
+
+.royal-screen-overlay {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 60px 35px 35px;
+  text-align: center;
+  pointer-events: none;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.8)
+  );
+}
+
+.royal-screen-overlay span {
+  color: var(--royal-gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.royal-screen-overlay h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 4vw, 48px);
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.royal-screen-overlay p {
+  color: var(--royal-champagne);
+  font-size: clamp(12px, 1.5vw, 18px);
+}
+
+/* SCENE PROGRESS */
+
+.royal-progress {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  max-width: 500px;
+  margin: 28px auto;
+}
+
+.royal-progress-step {
+  flex: 1;
+  height: 16px;
+  border: none;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+}
+
+.royal-progress-step::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  border-radius: 10px;
+  background: #4a4033;
+  transition: background 0.4s ease;
+}
+
+.royal-progress-step.active::after {
+  background: var(--royal-gold);
+  box-shadow: 0 0 12px #d4a44c66;
+}
+
+/* CINEMATIC CONTROLS */
+
+.royal-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 25px auto 50px;
+}
+
+.royal-controls button {
+  padding: 13px 24px;
+  border: 1px solid rgba(212, 164, 76, 0.55);
+  border-radius: 5px;
+  background: rgba(212, 164, 76, 0.04);
+  color: var(--royal-champagne);
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.royal-controls button:hover:not(:disabled) {
+  background: var(--royal-gold);
+  color: var(--royal-black);
+  box-shadow: 0 0 25px #d4a44c33;
+  transform: translateY(-2px);
+}
+
+.royal-controls button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* INTERACTIVE DIGITAL EXHIBITS */
+
+.royal-exhibits {
+  max-width: 1440px;
+  margin: 80px auto;
+  text-align: center;
+  animation: royalFadeIn 1s ease;
+}
+
+.royal-exhibits h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 400;
+  color: var(--royal-champagne);
+  margin: 20px 0;
+}
+
+.royal-exhibits > p:not(.royal-eyebrow) {
+  color: #b7aa97;
+  line-height: 1.7;
+}
+
+.royal-exhibit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.royal-exhibit-card {
+  min-height: 220px;
+  padding: 30px 18px;
+  border: 1px solid rgba(212, 164, 76, 0.25);
+  border-radius: 8px;
+  background: linear-gradient(
+    145deg,
+    rgba(212, 164, 76, 0.08),
+    rgba(0, 0, 0, 0.3)
+  );
+  color: var(--royal-ivory);
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.royal-exhibit-card span {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 42px;
+  color: var(--royal-gold);
+  margin-bottom: 20px;
+}
+
+.royal-exhibit-card h3 {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.royal-exhibit-card small {
+  color: var(--royal-gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.royal-exhibit-card:hover,
+.royal-exhibit-card.active {
+  transform: translateY(-5px);
+  border-color: var(--royal-gold);
+  background: linear-gradient(
+    145deg,
+    rgba(212, 164, 76, 0.18),
+    rgba(0, 0, 0, 0.3)
+  );
+  box-shadow: 0 10px 35px #d4a44c15;
+}
+
+/* CHAPTER PREVIEW */
+
+.royal-chapter-preview {
+  padding: 35px;
+  margin-top: 30px;
+  border: 1px solid #d4a44c44;
+  border-radius: 8px;
+  background: #d4a44c08;
+}
+
+.royal-chapter-preview h3 {
+  color: var(--royal-champagne);
+  font-family: Georgia, serif;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+/* DIGITAL SOUL FOOTER */
+
+.royal-footer {
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 1px solid #d4a44c22;
+}
+
+.royal-footer p:first-child {
+  color: var(--royal-gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.royal-footer p:last-child {
+  color: var(--royal-champagne);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.royal-experience button:focus-visible {
+  outline: 2px solid var(--royal-champagne);
+  outline-offset: 5px;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .royal-exhibit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .royal-experience {
+    padding: 40px 4% 20px;
+  }
+
+  .royal-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .royal-heading {
+    margin-bottom: 25px;
+  }
+
+  .royal-tagline {
+    font-size: 16px;
+  }
+
+  .royal-screen {
+    border-radius: 6px;
+  }
+
+  .royal-screen-overlay {
+    padding: 25px 10px 12px;
+  }
+
+  .royal-screen-overlay span {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .royal-screen-overlay h2 {
+    font-size: 18px;
+    margin: 5px 0;
+  }
+
+  .royal-screen-overlay p {
+    font-size: 10px;
+  }
+
+  .royal-controls {
+    gap: 8px;
+  }
+
+  .royal-controls button {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .royal-exhibit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .royal-exhibit-card {
+    min-height: 180px;
+    padding: 20px 10px;
+  }
+
+  .royal-exhibit-card span {
+    font-size: 30px;
+  }
+
+  .royal-exhibit-card h3 {
+    font-size: 15px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-experience *,
+  .royal-experience *::before,
+  .royal-experience *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .royal-experience button:hover {
+    transform: none;
+  }
+}
+
+/* FIX VIDEO AND IMAGE OVERLAPPING */
+
+.royal-scene-video {
+  background-color: #080706;
+  object-fit: contain;
+  animation: none;
+}
+
+.royal-scene-image {
+  object-fit: contain;
+}
+
+.royal-screen {
+  background-color: #080706;
+  overflow: hidden;
+}
+
+/* Royal Cinematic Sound Controls */
+
+.royal-sound-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 1px solid rgba(212, 164, 76, 0.7);
+  border-radius: 30px;
+  background: rgba(17, 14, 10, 0.8);
+  color: #e6d5b8;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.royal-sound-button:hover {
+  background: #d4a44c;
+  color: #171412;
+}
+
+.royal-sound-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.royal-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  padding: 16px 28px;
+  border: 1px solid #d4a44c;
+  border-radius: 30px;
+  background: rgba(17, 14, 10, 0.9);
+  color: #e6d5b8;
+  cursor: pointer;
+}
+
+.royal-screen-overlay {
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .royal-sound-button {
+    top: 10px;
+    right: 10px;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+}
+
+/* Dedicated chapter experience */
+
+.royal-experience.chapter-open > :not(.royal-exhibits) {
+  display: none;
+}
+
+.chapter-open .royal-exhibits > :not(.royal-chapter-preview) {
+  display: none;
+}
+
+.chapter-open .royal-exhibits {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.chapter-open .royal-chapter-preview {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 40px);
+  animation: chapterReveal 0.6s ease;
+}
+
+.chapter-open .royal-chapter-preview img,
+.chapter-open .royal-chapter-preview video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.chapter-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.chapter-navigation button {
+  padding: 12px 20px;
+  border: 1px solid #c5a059;
+  border-radius: 6px;
+  background: #17140f;
+  color: #e8d3a8;
+  cursor: pointer;
+}
+
+.chapter-navigation button:hover {
+  background: #352a1c;
+}
+
+.chapter-navigation button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+@keyframes chapterReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-open .royal-chapter-preview {
+    animation: none;
+  }
+}
+
+/* Final chapter presentation */
+
+.royal-chapter-preview > .chapter-navigation
+~ .chapter-navigation {
+  display: none;
+}
+
+.royal-chapter-preview h3 {
+  font-size: clamp(28px, 4vw, 48px);
+  color: #e8d3a8;
+  margin: 24px 0 12px;
+}
+
+.royal-chapter-preview .chapter-subtitle {
+  color: #c5a059;
+  font-size: clamp(16px, 2vw, 22px);
+  margin-bottom: 28px;
+}
+
+.royal-chapter-preview .chapter-visual {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin: 24px auto 40px;
+}
+
+.royal-chapter-preview .chapter-content {
+  max-width: 1000px;
+  margin: 40px auto;
+  text-align: left;
+}
+
+.chapter-content h4 {
+  color: #e8d3a8;
+  font-size: 24px;
+  margin: 32px 0 14px;
+}
+
+.chapter-content p {
+  color: #d5cfc5;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.chapter-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 32px;
+}
+
+.chapter-skills span {
+  border: 1px solid #80683e;
+  background: #211c14;
+  color: #e8d3a8;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .chapter-navigation {
+    justify-content: center;
+  }
+
+  .chapter-navigation button {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  .chapter-content p {
+    font-size: 15px;
+  }
+}
+

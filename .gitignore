@@ -157,3 +157,8 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 
 .DS_Store
+
+# Local files
+.DS_Store
+*.bak
+*.gallery-backup

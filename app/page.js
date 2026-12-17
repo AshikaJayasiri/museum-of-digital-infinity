@@ -7,6 +7,7 @@ export default function Home() {
   const [mode, setMode] = useState("auto");
   const [isNight, setIsNight] = useState(true);
   const [initialized, setInitialized] = useState(false);
+  const [entranceStage, setEntranceStage] = useState("exterior");
 
   // Restore visitor preference
   useEffect(() => {
@@ -45,6 +46,41 @@ export default function Home() {
     return () => clearInterval(timer);
   }, [mode, initialized]);
 
+  // Preload entrance images
+  useEffect(() => {
+    [
+      "/images/museum-entrance-day.png",
+      "/images/museum-entrance-night.png"
+    ].forEach((src) => {
+      const image = new Image();
+      image.src = src;
+    });
+  }, []);
+
+  // Cinematic entrance transition
+  useEffect(() => {
+    if (entranceStage !== "approaching") return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const timer = setTimeout(() => {
+      setEntranceStage("entrance");
+    }, reducedMotion ? 0 : 2400);
+
+    return () => clearTimeout(timer);
+  }, [entranceStage]);
+
+  function enterMuseum() {
+    if (entranceStage !== "exterior") return;
+    setEntranceStage("approaching");
+  }
+
+  function returnOutside() {
+    setEntranceStage("exterior");
+  }
+
   return (
     <main className={`museum ${isNight ? "night-mode" : "day-mode"}`}>
 
@@ -64,9 +100,10 @@ export default function Home() {
           <a href="#tomorrow">Tomorrow</a>
         </nav>
 
-        <div className="theme-switcher"
-             aria-label="Museum appearance">
-
+        <div
+          className="theme-switcher"
+          aria-label="Museum appearance"
+        >
           <button
             className={mode === "day" ? "active" : ""}
             aria-pressed={mode === "day"}
@@ -90,12 +127,13 @@ export default function Home() {
           >
             ☾ Night
           </button>
-
         </div>
 
       </header>
 
-      <section className="hero cinematic-hero">
+      <section
+        className={`hero cinematic-hero stage-${entranceStage}`}
+      >
 
         <div
           className={`museum-background day-background ${
@@ -109,30 +147,84 @@ export default function Home() {
           }`}
         />
 
+        <div
+          className={`entrance-background entrance-day ${
+            entranceStage === "entrance" && !isNight
+              ? "entrance-visible"
+              : ""
+          }`}
+        />
+
+        <div
+          className={`entrance-background entrance-night ${
+            entranceStage === "entrance" && isNight
+              ? "entrance-visible"
+              : ""
+          }`}
+        />
+
         <div className="cinematic-overlay" />
 
-        <div className="hero-content">
+        {entranceStage === "exterior" && (
+          <div className="hero-content">
 
-          <p className="eyebrow">
-            ASHIKA N. JAYASIRI PRESENTS
-          </p>
+            <p className="eyebrow">
+              ASHIKA N. JAYASIRI PRESENTS
+            </p>
 
-          <h1>
-            THE MUSEUM OF
-            <span>DIGITAL INFINITY</span>
-          </h1>
+            <h1>
+              THE MUSEUM OF
+              <span>DIGITAL INFINITY</span>
+            </h1>
 
-          <h2>Beyond Time. Beyond Limits.</h2>
+            <h2>Beyond Time. Beyond Limits.</h2>
 
-          <p className="philosophy">
-            One Soul. Different Identities.
-          </p>
+            <p className="philosophy">
+              One Soul. Different Identities.
+            </p>
 
-          <a href="#timeline" className="enter-button">
-            Enter the Museum →
-          </a>
+            <button
+              className="enter-button"
+              onClick={enterMuseum}
+            >
+              Enter the Museum →
+            </button>
 
-        </div>
+          </div>
+        )}
+
+        {entranceStage === "approaching" && (
+          <div className="journey-message" role="status">
+            Beyond Time. Beyond Limits.
+          </div>
+        )}
+
+        {entranceStage === "entrance" && (
+          <div className="entrance-content">
+
+            <p className="entrance-eyebrow">
+              YOUR JOURNEY BEGINS
+            </p>
+
+            <h2>Welcome to Digital Infinity</h2>
+
+            <div className="entrance-actions">
+
+              <a href="#timeline" className="enter-button">
+                Explore the Museum →
+              </a>
+
+              <button
+                className="return-button"
+                onClick={returnOutside}
+              >
+                ← Return Outside
+              </button>
+
+            </div>
+
+          </div>
+        )}
 
         <div className="experience-label">
           {isNight ? "NIGHT EXPERIENCE" : "DAY EXPERIENCE"}

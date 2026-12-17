@@ -1,0 +1,849 @@
+/* THE MUSEUM OF DIGITAL INFINITY */
+/* CINEMATIC EXHIBITION GALLERY */
+
+.exhibition-gallery {
+  --gold: #c5a059;
+  --silver: #c5cfdf;
+  --midnight: #050b18;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--midnight);
+  color: #f1eee8;
+  font-family: Arial, sans-serif;
+}
+
+.exhibition-gallery a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ANIMATED COSMIC BACKGROUND */
+
+.cosmic-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(1px 1px at 25px 35px, #ffffff90 99%, transparent),
+    radial-gradient(1px 1px at 85px 125px, #ffffff60 99%, transparent),
+    radial-gradient(1.5px 1.5px at 155px 75px, #c5a05980 99%, transparent),
+    radial-gradient(1px 1px at 210px 180px, #ffffff70 99%, transparent),
+    radial-gradient(ellipse at 70% 20%, #10223c 0%, transparent 55%);
+
+  background-size:
+    260px 280px,
+    340px 310px,
+    430px 390px,
+    290px 330px,
+    100% 100%;
+
+  opacity: 0.65;
+  animation: cosmicDrift 100s linear infinite;
+}
+
+@keyframes cosmicDrift {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 260px -280px;
+  }
+}
+
+/* HEADER */
+
+.gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6%;
+}
+
+.gallery-logo img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+}
+
+.gallery-header nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.gallery-header nav a {
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.gallery-header nav a:hover {
+  color: var(--gold);
+}
+
+/* GALLERY INTRODUCTION */
+
+.gallery-intro {
+  text-align: center;
+  padding: 65px 20px 55px;
+}
+
+.gallery-eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+.gallery-intro h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 7vw, 100px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #b4c1d4,
+    #f0e7d6
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.gallery-philosophy {
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 2vw, 25px);
+  font-style: italic;
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+
+.gallery-count {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a6b1c1;
+}
+
+/* CATEGORY FILTERS */
+
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 45px auto 0;
+}
+
+.filter-button {
+  position: relative;
+  padding: 10px 2px;
+  border: none;
+  background: transparent;
+  color: #9ba6b7;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.filter-button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.35s ease;
+}
+
+.filter-button:hover,
+.filter-button.active {
+  color: #f0dfba;
+}
+
+.filter-button:hover::after,
+.filter-button.active::after {
+  width: 100%;
+}
+
+/* FULL-WIDTH CINEMATIC EXHIBITIONS */
+
+.exhibition-list {
+  width: min(88%, 1440px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
+  padding-bottom: 80px;
+}
+
+.exhibition-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #ffffff16;
+  background: var(--project-background);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+}
+
+.exhibition-card:hover {
+  border-color: var(--project-accent);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 65px #00000070;
+}
+
+/* PROJECT VISUAL */
+
+.exhibition-visual {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    var(--project-accent),
+    var(--project-background) 75%
+  );
+}
+
+.exhibition-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 1.2s ease;
+}
+
+.exhibition-card:hover .exhibition-visual img {
+  transform: scale(1.035);
+}
+
+.exhibition-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    #00000055,
+    transparent 35%
+  );
+  pointer-events: none;
+}
+
+.exhibition-number {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  padding: 10px 16px;
+  background: #050b1890;
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  border: 1px solid #ffffff25;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* EXPLORE BUTTON */
+
+.exhibition-enter {
+  position: absolute;
+  right: 30px;
+  bottom: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 110px;
+  height: 110px;
+  border: 1px solid var(--project-accent);
+  border-radius: 50%;
+
+  background: #050b1860;
+  backdrop-filter: blur(10px);
+
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: 2px;
+
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease;
+}
+
+.exhibition-card:hover .exhibition-enter {
+  transform: scale(1.08);
+  background: #050b18c0;
+}
+
+/* PROJECT INFORMATION */
+
+.exhibition-information {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 35px;
+}
+
+.exhibition-information h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(28px, 4vw, 50px);
+  color: #f1eee8;
+  margin-bottom: 10px;
+}
+
+.exhibition-information p {
+  color: var(--project-accent);
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.exhibition-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exhibition-tags span {
+  padding: 6px 12px;
+  border: 1px solid #ffffff25;
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #d2d7df;
+}
+
+.exhibition-arrow {
+  font-size: 35px;
+  color: var(--project-accent);
+  transition: transform 0.3s ease;
+}
+
+.exhibition-card:hover .exhibition-arrow {
+  transform: translate(5px, -5px);
+}
+
+/* THE UNWRITTEN FUTURE */
+
+.gallery-future {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.infinity-symbol {
+  display: inline-block;
+  font-size: clamp(100px, 18vw, 220px);
+  line-height: 1;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #677c99,
+    #e7edf6,
+    #c5a059
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: infinityFloat 7s ease-in-out infinite;
+}
+
+@keyframes infinityFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.gallery-future p {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin: 20px 0;
+}
+
+.gallery-future h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px, 5vw, 65px);
+}
+
+/* PROFESSIONAL CONTACT SECTION */
+
+.gallery-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  text-align: center;
+  padding: 90px 20px 50px;
+  border-top: 1px solid #ffffff15;
+}
+
+.gallery-footer h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 4vw, 55px);
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.gallery-footer p {
+  color: var(--silver);
+  letter-spacing: 2px;
+}
+
+.gallery-footer a {
+  color: var(--gold);
+  padding: 12px 20px;
+  border: 1px solid #c5a05950;
+  transition: background 0.3s ease;
+}
+
+.gallery-footer a:hover {
+  background: #c5a05920;
+}
+
+.gallery-footer small {
+  margin-top: 35px;
+  color: #8895a8;
+  letter-spacing: 3px;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.exhibition-gallery a:focus-visible,
+.exhibition-gallery button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .gallery-header {
+    padding: 15px 5%;
+  }
+
+  .gallery-logo img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .gallery-header nav {
+    gap: 14px;
+  }
+
+  .gallery-header nav a {
+    font-size: 11px;
+  }
+
+  .gallery-intro {
+    padding: 45px 15px;
+  }
+
+  .gallery-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .gallery-filters {
+    gap: 8px 16px;
+  }
+
+  .exhibition-list {
+    width: 92%;
+    gap: 35px;
+  }
+
+  .exhibition-visual {
+    aspect-ratio: 4 / 5;
+  }
+
+  .exhibition-information {
+    padding: 20px;
+  }
+
+  .exhibition-number {
+    top: 12px;
+    left: 12px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .exhibition-enter {
+    width: 75px;
+    height: 75px;
+    right: 15px;
+    bottom: 15px;
+    font-size: 9px;
+  }
+
+  .gallery-future {
+    padding: 65px 20px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibition-gallery *,
+  .exhibition-gallery *::before,
+  .exhibition-gallery *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* INDIVIDUAL EXHIBITION HALLS */
+
+.hall-intro {
+  text-align: center;
+  padding: 65px 20px 45px;
+}
+
+.hall-intro h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(42px, 7vw, 100px);
+  color: var(--project-accent);
+}
+
+.hall-subtitle {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 3vw, 28px);
+  margin: 20px 0 35px;
+}
+
+.hall-view-modes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.hall-view-modes button,
+.hall-controls button {
+  padding: 13px 22px;
+  background: transparent;
+  color: #d5dce8;
+  border: 1px solid #ffffff25;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hall-view-modes button.selected,
+.hall-view-modes button:hover,
+.hall-controls button:hover {
+  border-color: var(--project-accent);
+  color: var(--project-accent);
+  background: #ffffff08;
+}
+
+.hall-experience,
+.hall-overview {
+  width: min(90%, 1200px);
+  margin: 0 auto 80px;
+}
+
+.hall-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--project-background);
+  border: 1px solid var(--project-accent);
+}
+
+.hall-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hall-screen-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+  background: linear-gradient(
+    transparent 45%,
+    #000000cc
+  );
+}
+
+.hall-screen-overlay p {
+  color: var(--project-accent);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.hall-screen-overlay h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 50px);
+  font-weight: 400;
+}
+
+.hall-guide {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 30px;
+  background: #101827;
+  border: 1px solid #ffffff15;
+}
+
+.guide-symbol {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  border: 1px solid var(--project-accent);
+  color: var(--project-accent);
+  font-size: 55px;
+}
+
+.guide-label {
+  color: var(--project-accent);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.hall-guide h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.hall-guide p:last-child {
+  color: #b9c4d4;
+  line-height: 1.8;
+}
+
+.hall-progress {
+  height: 3px;
+  background: #ffffff20;
+  margin-top: 25px;
+}
+
+.hall-progress div {
+  height: 100%;
+  background: var(--project-accent);
+  transition: width 0.5s ease;
+}
+
+.hall-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px 0;
+}
+
+.hall-controls button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.hall-chapters {
+  margin-top: 45px;
+}
+
+.chapter-button {
+  display: grid;
+  grid-template-columns: 45px 1fr 25px;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 22px;
+  text-align: left;
+  background: transparent;
+  color: #c5cfdf;
+  border: none;
+  border-bottom: 1px solid #ffffff15;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.chapter-button:hover,
+.chapter-button.selected {
+  color: var(--project-accent);
+  background: #ffffff08;
+}
+
+.hall-overview {
+  padding: clamp(25px, 5vw, 60px);
+  background: #101827;
+  border: 1px solid #ffffff15;
+}
+
+.hall-overview h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 5vw, 55px);
+  font-weight: 400;
+  color: var(--project-accent);
+  margin-bottom: 25px;
+}
+
+.hall-overview p {
+  color: #c5cfdf;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+.hall-overview h3 {
+  margin: 35px 0 20px;
+  font-size: 24px;
+  color: var(--project-accent);
+}
+
+.hall-link {
+  display: inline-block;
+  padding: 15px 25px;
+  border: 1px solid var(--project-accent);
+  margin-top: 25px;
+}
+
+@media (max-width: 768px) {
+  .hall-intro {
+    padding: 40px 15px;
+  }
+
+  .hall-screen {
+    aspect-ratio: 4 / 5;
+  }
+
+  .hall-screen-overlay {
+    padding: 20px;
+  }
+
+  .hall-guide {
+    padding: 20px;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .guide-symbol {
+    width: 50px;
+    height: 50px;
+    font-size: 32px;
+  }
+
+  .chapter-button {
+    padding: 18px 10px;
+    grid-template-columns: 25px 1fr 20px;
+  }
+
+  .hall-controls button {
+    padding: 10px 14px;
+  }
+}
+
+/* =========================================
+   SIGNATURE EXHIBITION COLOUR THEMES
+   ========================================= */
+
+/* Project-specific background */
+
+.themed-exhibition {
+  background: var(--project-background);
+  border-color: var(--project-accent);
+}
+
+/* Image background — preserve original image */
+
+.themed-exhibition .exhibition-visual {
+  background: var(--project-background);
+}
+
+.themed-exhibition .exhibition-visual img {
+  object-fit: contain;
+}
+
+/* Project information background */
+
+.themed-exhibition .exhibition-information {
+  background: var(--project-background);
+  color: var(--project-text);
+}
+
+/* Project title */
+
+.themed-exhibition .exhibition-information h2 {
+  color: var(--project-text);
+}
+
+/* Project subtitle */
+
+.themed-exhibition .exhibition-information p {
+  color: var(--project-text);
+}
+
+/* Category tags */
+
+.themed-exhibition .exhibition-tags span {
+  color: var(--project-text);
+  border: 1px solid var(--project-accent);
+  background: transparent;
+}
+
+/* Navigation arrow */
+
+.themed-exhibition .exhibition-arrow {
+  color: var(--project-text);
+}
+
+/* Exhibition number */
+
+.themed-exhibition .exhibition-number {
+  background: var(--project-background);
+  color: var(--project-text);
+  border-color: var(--project-accent);
+}
+
+/* Explore button */
+
+.themed-exhibition .exhibition-enter {
+  background: var(--project-background);
+  color: var(--project-text);
+  border-color: var(--project-accent);
+}
+
+.themed-exhibition:hover .exhibition-enter {
+  background: var(--project-background);
+  color: var(--project-text);
+  transform: scale(1.08);
+}
+
+/* Project-specific hover effect */
+
+.themed-exhibition:hover {
+  border-color: var(--project-accent);
+  box-shadow: 0 15px 45px #00000050;
+}
+
+/* Preserve original Nefertiti Royale styling */
+/* No overrides applied to original-exhibition */

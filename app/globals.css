@@ -686,3 +686,64 @@ nav a {
     animation: none;
   }
 }
+/* Entrance Styling Correction */
+
+.cinematic-hero .entrance-content {
+  position: absolute;
+  top: auto;
+  bottom: 8%;
+  left: 5%;
+  right: 5%;
+  z-index: 10;
+  text-align: center;
+}
+
+.entrance-content .entrance-eyebrow {
+  color: #f3d68a;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.cinematic-hero .entrance-content h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 3vw, 42px);
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 2px 15px #000000;
+}
+
+.entrance-content .entrance-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.entrance-actions .enter-button,
+.entrance-actions .return-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin: 0;
+  padding: 16px 28px;
+  background: rgba(5, 11, 24, 0.8);
+  color: #ffffff;
+  border: 1px solid #d4b76e;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.entrance-actions .return-button:hover,
+.entrance-actions .enter-button:hover {
+  background: #d4b76e;
+  color: #050b18;
+}
