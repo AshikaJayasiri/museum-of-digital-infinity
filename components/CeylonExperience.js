@@ -17,7 +17,8 @@ const scenes = [
   {
     title: "The Sapphire Grand Hall",
     subtitle: "Seven Chapters. Seven Experiences. One Heritage.",
-    image: `${basePath}/scenes/grand-hall.webp`
+    image: `${basePath}/scenes/grand-hall.webp`,
+    video: `${basePath}/videos/grand-hall-welcome.mp4`
   }
 ];
 
