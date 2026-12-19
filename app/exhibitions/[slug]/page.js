@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { exhibitions } from "../../../data/exhibitions";
 import NefertitiExperience from "../../../components/NefertitiExperience";
+import CeylonExperience from "../../../components/CeylonExperience";
 import ExhibitionNavigation from "../../../components/ExhibitionNavigation";
 import "../exhibitions.css";
 
@@ -86,6 +87,7 @@ function ExhibitionContent({ slug }) {
   }
 
   const isNefertiti = slug === "nefertiti-royale";
+  const isCeylon = slug === "blue-sapphire";
 
   const chapters = exhibitionChapters[slug] || [
     "Introduction",
@@ -134,7 +136,7 @@ function ExhibitionContent({ slug }) {
           EXHIBITION {project.id}
         </p>
 
-        {!(isNefertiti && viewMode === "immersive") && (
+        {!((isNefertiti || isCeylon) && viewMode === "immersive") && (
           <>
             <h1>{project.title}</h1>
 
@@ -177,7 +179,11 @@ function ExhibitionContent({ slug }) {
 
       {/* STANDARD EXPERIENCE — OTHER EXHIBITIONS */}
 
-      {viewMode === "immersive" && !isNefertiti && (
+      {viewMode === "immersive" && isCeylon && (
+        <CeylonExperience />
+      )}
+
+      {viewMode === "immersive" && !isNefertiti && !isCeylon && (
         <section className="hall-experience">
           <div className="hall-screen">
             <img

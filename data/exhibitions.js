@@ -72,6 +72,7 @@ export const exhibitions = [
   "subtitle": "Stories Without Creative Boundaries",
   "categories": [
     "AI Films",
+    "Advertising",
     "Branding"
   ],
   "cover": "",
@@ -129,7 +130,7 @@ export const exhibitions = [
     slug: "luxury-resort",
     title: "Luxury Resort Advertisement",
     subtitle: "Above the Ordinary",
-    categories: ["AI Films", "Branding"],
+    categories: ["AI Films", "Advertising", "Branding"],
     cover: "/exhibitions/luxury-resort/cover.png",
     accent: "#D4B77C",
     background: "#183B2B",
@@ -142,7 +143,7 @@ export const exhibitions = [
     slug: "nefertiti-royale",
     title: "Nefertiti Royale",
     subtitle: "The Art of Royal Luxury",
-    categories: ["AI Films", "Websites", "Branding"],
+    categories: ["AI Films", "Advertising", "Websites", "Branding"],
     cover: "/exhibitions/nefertiti-royale/cover.png",
     accent: "#D4A44C",
     background: "#171412",
@@ -181,7 +182,7 @@ export const exhibitions = [
     slug: "blue-sapphire",
     title: "Blue Sapphire",
     subtitle: "Where Elegance Meets Instinct",
-    categories: ["AI Films", "Branding"],
+    categories: ["AI Films", "Advertising", "Branding"],
     cover: "/exhibitions/blue-sapphire/cover.png",
     accent: "#A5C8FF",
     background: "#142B80",
@@ -220,6 +221,7 @@ export const exhibitions = [
 export const categories = [
   "All",
   "AI Films",
+  "Advertising",
   "Websites",
   "Branding",
   "Automation",

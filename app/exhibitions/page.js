@@ -31,6 +31,7 @@ export default function ExhibitionsPage() {
   const galleryCategories = [
     "All",
     "AI Films",
+    "Advertising",
     "Brand & Motion",
     "Websites",
     "Apps",
@@ -226,6 +227,44 @@ export default function ExhibitionsPage() {
             </div>
           </Link>
         ))}
+
+        {activeTimeline === "Yesterday" &&
+          (activeCategory === "All" || activeCategory === "Advertising") && (
+          <article
+            className="christmas-gift-video"
+            style={{
+              background: "#0b1423",
+              border: "1px solid #c5a059",
+              padding: "20px",
+              borderRadius: "12px",
+              color: "#f1eee8",
+              overflow: "hidden"
+            }}
+          >
+            <video
+              src="/advertisements/Christmas%20gift%20AI%20Animation%20advertisment.mp4"
+              controls
+              playsInline
+              preload="metadata"
+              aria-label="Christmas Gift AI Animated Advertisement"
+              style={{
+                width: "100%",
+                maxHeight: "500px",
+                background: "#050b18",
+                borderRadius: "8px"
+              }}
+            />
+            <h2 style={{
+              color: "#c5a059",
+              fontFamily: "Georgia, serif",
+              marginTop: "20px"
+            }}>
+              Christmas Gift
+            </h2>
+            <p>AI Animated Advertisement</p>
+            <small>Advertising</small>
+          </article>
+        )}
       </section>
 
       {/* THE UNWRITTEN FUTURE */}
