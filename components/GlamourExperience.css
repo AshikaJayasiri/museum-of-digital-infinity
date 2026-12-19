@@ -1,0 +1,138 @@
+/* Glamour identity overrides.
+   Layout and interaction inherit the Nefertiti master design. */
+
+.royal-experience.glamour-theme {
+  --royal-gold: #b99580;
+  --royal-champagne: #f1e5da;
+  --royal-ivory: #faf9f5;
+  --royal-black: #21151c;
+  --royal-blue: #653b40;
+
+  background: radial-gradient(
+    ellipse at top,
+    #653b40 0%,
+    #38232d 45%,
+    #21151c 100%
+  );
+}
+
+.glamour-theme .royal-screen,
+.glamour-theme .royal-scene-video {
+  background: #21151c;
+}
+
+.glamour-theme .royal-exhibit-card {
+  background: linear-gradient(
+    145deg,
+    #653b40,
+    #301e29
+  );
+}
+
+.glamour-theme .royal-exhibit-card:hover,
+.glamour-theme .royal-exhibit-card.active {
+  background: linear-gradient(
+    145deg,
+    #87565c,
+    #4a2d38
+  );
+}
+
+.glamour-theme .royal-exhibits > p:not(.royal-eyebrow) {
+  color: #e5cfc5;
+}
+
+.glamour-theme .royal-chapter-preview,
+.glamour-theme .royal-design-frame {
+  background: #301e29;
+}
+
+.glamour-theme .chapter-navigation button,
+.glamour-theme .chapter-skills span,
+.glamour-theme .royal-sound-button,
+.glamour-theme .royal-play-button {
+  background: #653b40;
+}
+
+.glamour-theme .chapter-navigation button:hover {
+  background: #87565c;
+}
+
+.glamour-theme .chapter-content p {
+  color: #f1e5da;
+}
+
+.glamour-theme .royal-progress-step::after {
+  background: #76545a;
+}
+
+.glamour-theme .royal-progress-step.active::after {
+  background: var(--royal-gold);
+}
+
+/* Glamour-specific QR interaction */
+
+.glamour-theme .glamour-robot-qr {
+  position: absolute;
+  left: 58.3%;
+  top: 62%;
+  width: 2.8%;
+  padding: 2px;
+  background: white;
+  border-radius: 2px;
+  z-index: 8;
+}
+
+.glamour-theme .glamour-robot-qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.glamour-theme .glamour-qr-station {
+  max-width: 360px;
+  margin: 35px auto;
+  padding: 25px;
+  border: 1px solid var(--royal-gold);
+  border-radius: 12px;
+  background: #301e29;
+  text-align: center;
+}
+
+.glamour-theme .glamour-qr-station img {
+  display: block;
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+  margin: 20px auto;
+  padding: 10px;
+  background: white;
+  image-rendering: pixelated;
+}
+
+.glamour-theme .glamour-qr-station p {
+  margin: 18px 0;
+}
+
+.glamour-theme .glamour-live-link {
+  display: inline-block;
+  margin: 15px auto;
+  padding: 12px 22px;
+  border: 1px solid var(--royal-gold);
+  border-radius: 6px;
+  background: #653b40;
+  color: #faf9f5;
+  text-decoration: none;
+}
+
+.glamour-theme .glamour-live-link:hover {
+  background: #87565c;
+}
+
+/* GLAMOUR — FIVE CHAPTER DESKTOP GRID */
+
+@media (min-width: 1025px) {
+  .glamour-theme .royal-exhibit-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

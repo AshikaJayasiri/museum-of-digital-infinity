@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { exhibitions } from "../../../data/exhibitions";
 import NefertitiExperience from "../../../components/NefertitiExperience";
 import CeylonExperience from "../../../components/CeylonExperience";
+import GlamourExperience from "../../../components/GlamourExperience";
 import ExhibitionNavigation from "../../../components/ExhibitionNavigation";
 import "../exhibitions.css";
 
@@ -32,11 +33,11 @@ const exhibitionChapters = {
   ],
 
   "glamour-dubai": [
-    "Project Introduction",
-    "The Digital Concept",
-    "QR Code Development",
-    "User Experience",
-    "Project Demonstration",
+    "The Glamour Experience",
+    "Brand & Visual Design",
+    "QR Code Digital Solution",
+    "Web Development & Admin Interface",
+    "The Final Digital Experience"
   ],
 
   "blue-sapphire": [
@@ -88,6 +89,7 @@ function ExhibitionContent({ slug }) {
 
   const isNefertiti = slug === "nefertiti-royale";
   const isCeylon = slug === "blue-sapphire";
+  const isGlamour = slug === "glamour-dubai";
 
   const chapters = exhibitionChapters[slug] || [
     "Introduction",
@@ -136,7 +138,7 @@ function ExhibitionContent({ slug }) {
           EXHIBITION {project.id}
         </p>
 
-        {!((isNefertiti || isCeylon) && viewMode === "immersive") && (
+        {!((isNefertiti || isCeylon || isGlamour) && viewMode === "immersive") && (
           <>
             <h1>{project.title}</h1>
 
@@ -183,7 +185,11 @@ function ExhibitionContent({ slug }) {
         <CeylonExperience />
       )}
 
-      {viewMode === "immersive" && !isNefertiti && !isCeylon && (
+      {viewMode === "immersive" && isGlamour && (
+        <GlamourExperience />
+      )}
+
+      {viewMode === "immersive" && !isNefertiti && !isCeylon && !isGlamour && (
         <section className="hall-experience">
           <div className="hall-screen">
             <img
