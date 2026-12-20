@@ -49,6 +49,19 @@ function WelcomeVideo({ scene, onEnded }) {
   );
 }
 
+export function ProBrandzCredits({ liveUrl }) {
+  return (
+    <div className="pb-credits">
+      <p><strong>Website Design &amp; Development:</strong> Ashika N. Jayasiri</p>
+      <p><strong>Photography:</strong> Amila Basura / ProBrandz Photography</p>
+      <a className="pb-website" href={liveUrl} target="_blank" rel="noopener noreferrer">
+        <img src={`${assets}/website-qr.svg`} width="148" height="148" alt="Scan to visit ProBrandz Photography" />
+        <span className="hall-link">Live Website ↗</span>
+      </a>
+    </div>
+  );
+}
+
 export default function ProBrandzExperience({ project }) {
   const [scene, setScene] = useState(0);
   const [selected, setSelected] = useState(null);
@@ -123,6 +136,7 @@ export default function ProBrandzExperience({ project }) {
               </button>
             ))}
           </div>
+          {!chapter && <ProBrandzCredits liveUrl={project.liveUrl} />}
           {chapter && (
             <article tabIndex={-1} key={chapter.id} className="royal-chapter-preview">
               <nav className="chapter-navigation" aria-label="Chapter navigation">
@@ -133,7 +147,7 @@ export default function ProBrandzExperience({ project }) {
               <h2>{chapter.title}</h2>
               <p className="chapter-subtitle">{chapter.subtitle}</p>
               <a href={chapter.image} target="_blank" rel="noopener noreferrer">
-                <img className="chapter-visual" src={chapter.image} alt={chapter.alt} />
+                <img className={chapter.isLogo ? "chapter-visual pb-logo" : "chapter-visual"} src={chapter.image} alt={chapter.alt} />
                 View Full Resolution ↗
               </a>
               <div className="chapter-content">
@@ -146,6 +160,7 @@ export default function ProBrandzExperience({ project }) {
                   {chapter.skills.map(skill => <span key={skill}>{skill}</span>)}
                 </div>
               </div>
+              {selected === chapters.length - 1 && <ProBrandzCredits liveUrl={project.liveUrl} />}
             </article>
           )}
         </section>

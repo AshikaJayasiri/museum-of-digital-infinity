@@ -115,6 +115,7 @@ export const exhibitions = [
   {
     id: "008",
     slug: "probrandz-photography",
+    liveUrl: "https://probrandz-photography.vercel.app",
     title: "ProBrandz Photography",
     subtitle: "Every Frame Tells a Story",
     categories: ["Websites"],

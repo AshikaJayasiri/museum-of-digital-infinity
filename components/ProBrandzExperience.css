@@ -111,3 +111,33 @@
     grid-column: 1 / -1;
   }
 }
+
+.probrandz-theme .royal-chapter-preview .pb-logo {
+  width: min(70%, 400px);
+  height: auto;
+  margin: clamp(48px, 7vw, 100px) auto;
+}
+
+.pb-credits {
+  margin-top: 40px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.pb-credits strong {
+  color: var(--project-accent);
+}
+
+.pb-credits .pb-website {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  color: white;
+}
+
+.pb-credits .pb-website img {
+  width: 148px;
+  height: auto;
+  border-radius: 0;
+}

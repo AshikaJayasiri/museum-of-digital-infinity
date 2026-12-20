@@ -14,6 +14,7 @@ export const proBrandzChapters = [
   {
     id: "02",
     title: "Visual Identity",
+    isLogo: true,
     subtitle: "A signature in coral and white",
     image: `${assets}/_logo.webp`,
     alt: "ProBrandz wordmark in white and coral above widely spaced white Photography lettering on black",

@@ -8,7 +8,7 @@ import { exhibitions } from "../../../data/exhibitions";
 import NefertitiExperience from "../../../components/NefertitiExperience";
 import CeylonExperience from "../../../components/CeylonExperience";
 import GlamourExperience from "../../../components/GlamourExperience";
-import ProBrandzExperience from "../../../components/ProBrandzExperience";
+import ProBrandzExperience, { ProBrandzCredits } from "../../../components/ProBrandzExperience";
 import { proBrandzChapters } from "../../../data/proBrandzChapters";
 import ExhibitionNavigation from "../../../components/ExhibitionNavigation";
 import "../exhibitions.css";
@@ -336,6 +336,7 @@ function ExhibitionContent({ slug }) {
 
           {isProBrandz && (
             <>
+              <p>Ashika N. Jayasiri designed and developed the ProBrandz Photography website, from the opening slideshow to the portfolio navigation and photographer profile.</p>
               <h3>Creative Objective</h3>
               <p>Introduce Amila Basura through his photographs, help clients explore five specialities and make it easy to enquire about a shoot.</p>
               <h3>Skills</h3>
@@ -360,7 +361,9 @@ function ExhibitionContent({ slug }) {
             </p>
           ))}
 
-          {project.liveUrl && (
+          {isProBrandz ? (
+            <ProBrandzCredits liveUrl={project.liveUrl} />
+          ) : project.liveUrl && (
             <a
               className="hall-link"
               href={project.liveUrl}
