@@ -120,8 +120,8 @@ export const exhibitions = [
     categories: ["Websites"],
     cover: "/exhibitions/probrandz-photography/cover.png",
     accent: "#E85D65",
-    background: "#131923",
-    textColor: "#F5F0E8",
+    background: "#121212",
+    textColor: "#FFFFFF",
     description: "A cinematic photography portfolio website designed to showcase brand, fashion, architectural, food and event photography through immersive visual storytelling."
   },
 

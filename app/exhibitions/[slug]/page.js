@@ -8,10 +8,14 @@ import { exhibitions } from "../../../data/exhibitions";
 import NefertitiExperience from "../../../components/NefertitiExperience";
 import CeylonExperience from "../../../components/CeylonExperience";
 import GlamourExperience from "../../../components/GlamourExperience";
+import ProBrandzExperience from "../../../components/ProBrandzExperience";
+import { proBrandzChapters } from "../../../data/proBrandzChapters";
 import ExhibitionNavigation from "../../../components/ExhibitionNavigation";
 import "../exhibitions.css";
 
 const exhibitionChapters = {
+  "probrandz-photography": proBrandzChapters.map(({ title }) => title),
+
   "nefertiti-royale": [
     "Royal Welcome Hall",
     "Royal Perfume Gallery",
@@ -91,6 +95,9 @@ function ExhibitionContent({ slug }) {
   const isCeylon = slug === "blue-sapphire";
   const isGlamour = slug === "glamour-dubai";
 
+  const isProBrandz = slug === "probrandz-photography";
+  const hasCustomExperience = isNefertiti || isCeylon || isGlamour || isProBrandz;
+
   const chapters = exhibitionChapters[slug] || [
     "Introduction",
     "Creative Process",
@@ -138,7 +145,7 @@ function ExhibitionContent({ slug }) {
           EXHIBITION {project.id}
         </p>
 
-        {!((isNefertiti || isCeylon || isGlamour) && viewMode === "immersive") && (
+        {!(hasCustomExperience && viewMode === "immersive") && (
           <>
             <h1>{project.title}</h1>
 
@@ -189,7 +196,11 @@ function ExhibitionContent({ slug }) {
         <GlamourExperience />
       )}
 
-      {viewMode === "immersive" && !isNefertiti && !isCeylon && !isGlamour && (
+      {viewMode === "immersive" && isProBrandz && (
+        <ProBrandzExperience project={project} />
+      )}
+
+      {viewMode === "immersive" && !hasCustomExperience && (
         <section className="hall-experience">
           <div className="hall-screen">
             <img
@@ -322,6 +333,22 @@ function ExhibitionContent({ slug }) {
               <span key={category}>{category}</span>
             ))}
           </div>
+
+          {isProBrandz && (
+            <>
+              <h3>Creative Objective</h3>
+              <p>Introduce Amila Basura through his photographs, help clients explore five specialities and make it easy to enquire about a shoot.</p>
+              <h3>Skills</h3>
+              <div className="exhibition-tags">
+                {[...new Set(proBrandzChapters.flatMap(item => item.skills))].map(skill => (
+                  <span key={skill}>{skill}</span>
+                ))}
+              </div>
+              <a href={proBrandzChapters[0].image} target="_blank" rel="noopener noreferrer" className="hall-link">
+                View Homepage Design ↗
+              </a>
+            </>
+          )}
 
           <h3>The Creative Process</h3>
 
