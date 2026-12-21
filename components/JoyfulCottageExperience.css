@@ -1,0 +1,173 @@
+.royal-experience.cottage-theme {
+  --royal-gold: #e9cd96;
+  --royal-champagne: #f6c8d4;
+  --royal-ivory: #fff9f5;
+  --royal-black: #260b18;
+  background: radial-gradient(ellipse at top, #69233e, #310f21 52%, #180911);
+}
+
+.cottage-theme .royal-heading h1 {
+  background-image: linear-gradient(135deg, #fff9f5, #f6c8d4, #e9cd96);
+}
+
+.cottage-status {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cottage-theme .royal-screen,
+.cottage-theme .royal-chapter-preview,
+.cottage-theme .chapter-navigation button,
+.cottage-theme .chapter-skills span {
+  background: var(--royal-black);
+}
+
+.cottage-theme .royal-exhibit-card {
+  background: linear-gradient(145deg, #602039, #300e20);
+}
+
+.cottage-theme .royal-exhibit-card:hover,
+.cottage-theme .chapter-navigation button:hover:not(:disabled) {
+  background: #752d49;
+}
+
+.cottage-theme .royal-chapter-preview a,
+.cottage-theme .chapter-content p,
+.cottage-theme .cottage-details {
+  color: var(--royal-ivory);
+}
+
+.cottage-theme .cottage-details {
+  margin-top: 36px;
+}
+
+.cake-panels {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.cake-panels span {
+  position: absolute;
+  left: 47.8%;
+  top: 28%;
+  transform: translate(-50%, -50%) rotate(4deg);
+  font: 2.5cqw Georgia, serif;
+  color: #ffe2a3;
+  text-shadow: 0 1px 4px #310f21;
+}
+
+.cake-panels button {
+  position: absolute;
+  background: transparent;
+  border: 0;
+  border-radius: 8%;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: box-shadow 200ms;
+}
+
+.cake-panels button:is(:hover, :focus-visible) {
+  outline: 3px solid var(--royal-ivory);
+  box-shadow: 0 0 24px #ff95ba, inset 0 0 35px #ffe6ac88;
+}
+
+.cottage-theme .royal-screen:has(.cake-panels, video) .royal-screen-overlay {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  clip-path: inset(50%);
+}
+
+.cottage-theme .royal-chapter-preview .pb-logo {
+  width: min(64%, 224px);
+  height: auto;
+  margin: 24px auto;
+  padding: 18px;
+  background: var(--royal-ivory);
+}
+
+.cottage-media {
+  max-width: 1040px;
+  margin: 28px auto;
+  line-height: 1.6;
+}
+
+.cottage-media p {
+  max-width: 700px;
+  margin: 0 auto 20px;
+}
+
+.cottage-theme .cottage-media video {
+  max-width: 820px;
+  margin: auto;
+}
+
+.cottage-gallery strong {
+  color: var(--royal-gold);
+}
+
+.cottage-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.cottage-theme .cottage-gallery img {
+  width: 100%;
+  height: auto;
+  margin: 0 auto 10px;
+}
+
+@media (min-width: 1100px) {
+  .cottage-theme .royal-exhibit-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .cake-panels button {
+    display: none;
+  }
+
+  .cottage-theme .royal-exhibits {
+    margin-top: 20px;
+  }
+
+  .cottage-gallery,
+  .cottage-theme .royal-exhibit-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cottage-theme .royal-exhibit-card {
+    min-height: 0;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cottage-theme .royal-controls,
+  .cottage-theme .chapter-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cottage-theme .royal-controls button,
+  .cottage-theme .chapter-navigation button {
+    padding: 10px 4px;
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .cottage-theme .chapter-navigation button:first-child,
+  .cottage-theme .royal-controls button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}

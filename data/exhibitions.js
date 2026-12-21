@@ -100,7 +100,7 @@ export const exhibitions = [
   "description": "A proposed business automation platform for lead management, marketing and customer engagement."
 },
   {
-    id: "009",
+    id: "002",
     slug: "museum-of-digital-infinity",
     title: "The Museum of Digital Infinity",
     subtitle: "Beyond Time. Beyond Limits.",
@@ -153,17 +153,19 @@ export const exhibitions = [
     liveUrl: "https://nefertiti-royale.vercel.app/",
   },
   {
-    id: "002",
+    id: "009",
     slug: "joyful-cottage",
     title: "Joyful Cottage",
-    subtitle: "Where Creativity Blooms",
-    categories: ["Websites", "Branding", "Automation"],
-    cover: "/exhibitions/joyful-cottage/cover.png",
-    accent: "#B65C80",
-    background: "#F8C8DC",
+    subtitle: "The Art of Sweet Creation",
+    discipline: "Website Design & Development",
+    status: "Client Review",
+    categories: ["Websites"],
+    cover: "/exhibitions/joyful-cottage/facade.webp",
+    accent: "#F1B9C9",
+    background: "#FFF9F5",
     textColor: "#70344E",
     description:
-      "A creative cake studio experience combining website design, visual storytelling and marketing automation.",
+      "Ashika N. Jayasiri designed and developed the website for Joyful Cottage. Chathuri Madureshika creates the cakes and teaches the baking classes.",
   },
   {
     id: "003",

@@ -9,6 +9,8 @@ import NefertitiExperience from "../../../components/NefertitiExperience";
 import CeylonExperience from "../../../components/CeylonExperience";
 import GlamourExperience from "../../../components/GlamourExperience";
 import ProBrandzExperience, { ProBrandzCredits } from "../../../components/ProBrandzExperience";
+import JoyfulCottageExperience from "../../../components/JoyfulCottageExperience";
+import { joyfulCottageChapters } from "../../../data/joyfulCottageChapters";
 import { proBrandzChapters } from "../../../data/proBrandzChapters";
 import ExhibitionNavigation from "../../../components/ExhibitionNavigation";
 import "../exhibitions.css";
@@ -27,14 +29,7 @@ const exhibitionChapters = {
     "The Final Creation",
   ],
 
-  "joyful-cottage": [
-    "Project Introduction",
-    "Brand Identity",
-    "Creative Direction",
-    "Website Design",
-    "Marketing Automation",
-    "The Final Experience",
-  ],
+  "joyful-cottage": joyfulCottageChapters.map(({ title }) => title),
 
   "glamour-dubai": [
     "The Glamour Experience",
@@ -91,12 +86,13 @@ function ExhibitionContent({ slug }) {
     notFound();
   }
 
+  const isCottage = slug === "joyful-cottage";
   const isNefertiti = slug === "nefertiti-royale";
   const isCeylon = slug === "blue-sapphire";
   const isGlamour = slug === "glamour-dubai";
 
   const isProBrandz = slug === "probrandz-photography";
-  const hasCustomExperience = isNefertiti || isCeylon || isGlamour || isProBrandz;
+  const hasCustomExperience = isNefertiti || isCeylon || isGlamour || isProBrandz || isCottage;
 
   const chapters = exhibitionChapters[slug] || [
     "Introduction",
@@ -130,7 +126,7 @@ function ExhibitionContent({ slug }) {
         </Link>
 
         <nav>
-          <Link href="/exhibitions">
+          <Link href={isCottage ? "/exhibitions?era=today" : "/exhibitions"}>
             ← All Exhibitions
           </Link>
 
@@ -142,7 +138,7 @@ function ExhibitionContent({ slug }) {
 
       <section className="hall-intro">
         <p className="gallery-eyebrow">
-          EXHIBITION {project.id}
+          EXHIBITION {project.id}{isCottage && " · TODAY"}
         </p>
 
         {!(hasCustomExperience && viewMode === "immersive") && (
@@ -153,6 +149,13 @@ function ExhibitionContent({ slug }) {
               {project.subtitle}
             </p>
           </>
+        )}
+
+        {isCottage && viewMode === "overview" && (
+          <div className="cottage-details">
+            <p>{project.discipline} · {project.status}</p>
+            <p>{project.description}</p>
+          </div>
         )}
 
         <div className="hall-view-modes">
@@ -198,6 +201,10 @@ function ExhibitionContent({ slug }) {
 
       {viewMode === "immersive" && isProBrandz && (
         <ProBrandzExperience project={project} />
+      )}
+
+      {viewMode === "immersive" && isCottage && (
+        <JoyfulCottageExperience project={project} />
       )}
 
       {viewMode === "immersive" && !hasCustomExperience && (
@@ -326,13 +333,30 @@ function ExhibitionContent({ slug }) {
 
           <h2>{project.title}</h2>
 
-          <p>{project.description}</p>
+          <p>{isCottage
+            ? "The site serves customers ordering a celebration cake and students choosing a class. Both paths end in a reviewable WhatsApp draft. The website takes no payments and stores no submissions."
+            : project.description}</p>
 
           <div className="exhibition-tags">
             {project.categories.map((category) => (
               <span key={category}>{category}</span>
             ))}
           </div>
+
+          {isCottage && (
+            <>
+              <h3>Design & Development</h3>
+              <p>Responsive layouts in HTML and CSS, JavaScript navigation with shareable page links, and form validation for cake and class enquiries.</p>
+              <a className="hall-link" href={`/exhibitions/joyful-cottage/${joyfulCottageChapters[1].screenshots[0][0]}`}
+                target="_blank" rel="noopener noreferrer">View V2 homepage screenshot ↗</a>
+              <h3>Skills</h3>
+              <div className="exhibition-tags">
+                {joyfulCottageChapters.flatMap(item => item.skills).map(skill => (
+                  <span key={skill}>{skill}</span>
+                ))}
+              </div>
+            </>
+          )}
 
           {isProBrandz && (
             <>
