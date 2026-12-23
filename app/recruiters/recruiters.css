@@ -1,0 +1,28 @@
+.recruiter-page {
+  padding-bottom: 48px;
+}
+
+.recruiter-page .about-identity,
+.recruiter-page .about-section {
+  width: min(88%, 1150px);
+  margin: 36px auto 0;
+}
+
+.recruiter-page .about-section {
+  padding-top: 16px;
+}
+
+.recruiter-page .about-section h2 {
+  margin: 20px 0;
+}
+
+.recruiter-page .about-expertise h3 {
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+
+.recruiter-page h3 a {
+  text-decoration: underline;
+  text-decoration-color: #c5a059;
+  text-underline-offset: 4px;
+}

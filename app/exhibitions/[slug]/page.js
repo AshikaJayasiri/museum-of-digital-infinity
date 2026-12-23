@@ -4,6 +4,7 @@
 import { useState, use } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { exhibitionTimeline, overviewOnly, timelines } from "../../../data/exhibitionAccess";
 import { exhibitions } from "../../../data/exhibitions";
 import NefertitiExperience from "../../../components/NefertitiExperience";
 import CeylonExperience from "../../../components/CeylonExperience";
@@ -68,15 +69,20 @@ const exhibitionChapters = {
   ],
 };
 
-export default function ExhibitionPage({ params }) {
+export default function ExhibitionPage({ params, searchParams }) {
   const { slug } = use(params);
 
-  return <ExhibitionContent key={slug} slug={slug} />;
+  const { era } = use(searchParams);
+  const origin = timelines.find(item => item.toLowerCase() === era);
+  const timeline = origin ?? exhibitionTimeline(slug);
+
+  return <ExhibitionContent key={slug} slug={slug} era={timeline.toLowerCase()} />;
 }
 
-function ExhibitionContent({ slug }) {
+function ExhibitionContent({ slug, era }) {
+  const restriction = overviewOnly[slug];
   const [activeChapter, setActiveChapter] = useState(0);
-  const [viewMode, setViewMode] = useState("immersive");
+  const [viewMode, setViewMode] = useState(restriction ? "overview" : "immersive");
 
   const project = exhibitions.find(
     (item) => item.slug === slug
@@ -126,7 +132,7 @@ function ExhibitionContent({ slug }) {
         </Link>
 
         <nav>
-          <Link href={isCottage ? "/exhibitions?era=today" : "/exhibitions"}>
+          <Link href={`/exhibitions?era=${era}`}>
             ← All Exhibitions
           </Link>
 
@@ -139,6 +145,7 @@ function ExhibitionContent({ slug }) {
       <section className="hall-intro">
         <p className="gallery-eyebrow">
           EXHIBITION {project.id}{isCottage && " · TODAY"}
+          {isProBrandz && ` · ${project.status} · Development Preview`}
         </p>
 
         {!(hasCustomExperience && viewMode === "immersive") && (
@@ -158,27 +165,31 @@ function ExhibitionContent({ slug }) {
           </div>
         )}
 
-        <div className="hall-view-modes">
-          <button
-            className={
-              viewMode === "immersive" ? "selected" : ""
-            }
-            aria-pressed={viewMode === "immersive"}
-            onClick={() => setViewMode("immersive")}
-          >
-            Immersive Experience
-          </button>
+        {restriction ? (
+          <p className="gallery-eyebrow">{restriction}</p>
+        ) : (
+          <div className="hall-view-modes">
+            <button
+              className={
+                viewMode === "immersive" ? "selected" : ""
+              }
+              aria-pressed={viewMode === "immersive"}
+              onClick={() => setViewMode("immersive")}
+            >
+              Immersive Experience
+            </button>
 
-          <button
-            className={
-              viewMode === "overview" ? "selected" : ""
-            }
-            aria-pressed={viewMode === "overview"}
-            onClick={() => setViewMode("overview")}
-          >
-            Quick Project Overview
-          </button>
-        </div>
+            <button
+              className={
+                viewMode === "overview" ? "selected" : ""
+              }
+              aria-pressed={viewMode === "overview"}
+              onClick={() => setViewMode("overview")}
+            >
+              Quick Project Overview
+            </button>
+          </div>
+        )}
       </section>
 
       {/* NEFERTITI ROYALE — CUSTOM EXPERIENCE */}
@@ -328,10 +339,10 @@ function ExhibitionContent({ slug }) {
       {viewMode === "overview" && (
         <section className="hall-overview">
           <p className="gallery-eyebrow">
-            PROJECT OVERVIEW
+            {restriction ? "QUICK PROJECT OVERVIEW" : "PROJECT OVERVIEW"}
           </p>
 
-          <h2>{project.title}</h2>
+          {!restriction && <h2>{project.title}</h2>}
 
           <p>{isCottage
             ? "The site serves customers ordering a celebration cake and students choosing a class. Both paths end in a reviewable WhatsApp draft. The website takes no payments and stores no submissions."
@@ -370,20 +381,26 @@ function ExhibitionContent({ slug }) {
                 ))}
               </div>
               <a href={proBrandzChapters[0].image} target="_blank" rel="noopener noreferrer" className="hall-link">
-                View Homepage Design ↗
+                View Homepage Preview ↗
               </a>
             </>
           )}
 
-          <h3>The Creative Process</h3>
+          {restriction ? (
+            <img className="overview-cover" src={project.cover} alt={project.title} />
+          ) : (
+            <>
+              <h3>The Creative Process</h3>
 
-          {chapters.map((chapter, index) => (
-            <p key={chapter}>
-              {String(index + 1).padStart(2, "0")}
-              {" — "}
-              {chapter}
-            </p>
-          ))}
+              {chapters.map((chapter, index) => (
+                <p key={chapter}>
+                  {String(index + 1).padStart(2, "0")}
+                  {" — "}
+                  {chapter}
+                </p>
+              ))}
+            </>
+          )}
 
           {isProBrandz ? (
             <ProBrandzCredits liveUrl={project.liveUrl} />
@@ -400,7 +417,7 @@ function ExhibitionContent({ slug }) {
         </section>
       )}
 
-      <ExhibitionNavigation slug={slug} />
+      <ExhibitionNavigation slug={slug} era={era} />
     </main>
   );
 }

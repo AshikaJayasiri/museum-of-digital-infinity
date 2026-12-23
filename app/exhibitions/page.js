@@ -4,6 +4,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { exhibitions } from "../../data/exhibitions";
+import { exhibitionTimeline, overviewOnly, timelines } from "../../data/exhibitionAccess";
 import "./exhibitions.css";
 
 export default function ExhibitionsPage() {
@@ -13,20 +14,9 @@ export default function ExhibitionsPage() {
   useEffect(() => {
     const era = new URLSearchParams(window.location.search).get("era");
 
-    const timelines = {
-      yesterday: "Yesterday",
-      today: "Today",
-      tomorrow: "Tomorrow",
-    };
-
-    if (era && Object.hasOwn(timelines, era)) {
-      setActiveTimeline(timelines[era]);
-      setActiveCategory("All");
-    }
+    const selected = timelines.find(item => item.toLowerCase() === era);
+    if (selected) setActiveTimeline(selected);
   }, []);
-
-
-  const timelines = ["Yesterday", "Today", "Tomorrow"];
 
   const galleryCategories = [
     "All",
@@ -41,28 +31,8 @@ export default function ExhibitionsPage() {
     "Digital Solutions",
   ];
 
-  const completedProjects = [
-    "nefertiti-royale",
-    "glamour-dubai",
-    "blue-sapphire",
-    "luxury-resort",
-  ];
-
-  const futureProjects = [
-    "gastrosphere",
-    "estatevision",
-    "personalab",
-    "commerce-beyond",
-    "motionverse",
-    "brandflow-ai",
-  ];
-
   const filteredExhibitions = exhibitions.filter((project) => {
-    const timeline = completedProjects.includes(project.slug)
-      ? "Yesterday"
-      : futureProjects.includes(project.slug)
-      ? "Tomorrow"
-      : "Today";
+    const timeline = exhibitionTimeline(project.slug);
 
     const projectCategories = project.categories.map(
       (category) => category === "Branding"
@@ -100,7 +70,7 @@ export default function ExhibitionsPage() {
         <nav>
           <Link href="/">Museum</Link>
 
-          <Link href="/#contact">Contact</Link>
+          <a href="mailto:ashikanuwanthi.jayasiri@gmail.com">Contact</a>
 
           <a
             href="https://github.com/AshikaJayasiri"
@@ -109,6 +79,8 @@ export default function ExhibitionsPage() {
           >
             GitHub
           </a>
+          <Link href="/motion-gallery">Motion Gallery</Link>
+          <Link href="/creative-studio">Creative Studio</Link>
           <a href="/about">About</a>
         </nav>
       </header>
@@ -130,6 +102,7 @@ export default function ExhibitionsPage() {
             }`}
             aria-pressed={activeTimeline === timeline}
             onClick={() => {
+              window.history.replaceState(null, "", `?era=${timeline.toLowerCase()}`);
               setActiveTimeline(timeline);
               setActiveCategory("All");
             }}
@@ -172,7 +145,7 @@ export default function ExhibitionsPage() {
           .map((project) => (
           <Link
             key={project.slug}
-            href={`/exhibitions/${project.slug}`}
+            href={`/exhibitions/${project.slug}?era=${activeTimeline.toLowerCase()}`}
             className="exhibition-card"
             style={{
               "--project-accent": project.accent,
@@ -211,6 +184,7 @@ export default function ExhibitionsPage() {
                 <h2>{project.title}</h2>
 
                 <p>{project.subtitle}</p>
+                {overviewOnly[project.slug] && <p>{overviewOnly[project.slug]}</p>}
 
                 <div className="exhibition-tags">
                   {project.categories.map((category) => (
@@ -269,35 +243,14 @@ export default function ExhibitionsPage() {
 
       {/* THE UNWRITTEN FUTURE */}
 
-      <footer className="gallery-footer">
-        <p className="gallery-eyebrow">
-          THE UNWRITTEN FUTURE
-        </p>
 
-        <h2>Every Ending Is a New Beginning.</h2>
-
-        <p>More exhibitions. Infinite possibilities.</p>
-
-        <h3>Let's Create Something Extraordinary.</h3>
-
-        <p>ASHIKA N. JAYASIRI</p>
-
-        <p>AI Creative Technologist</p>
-
-        <a
-          href="https://github.com/AshikaJayasiri"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Explore My GitHub ↗
-        </a>
-
-        <Link href="/">
-          ← Back to the Museum
-        </Link>
-
-        <small>Beyond Time. Beyond Limits.</small>
-      </footer>
+<footer className="gallery-footer">
+  <p className="gallery-eyebrow">THE UNWRITTEN FUTURE</p>
+  <h2>Every Ending Is a New Beginning.</h2>
+  <p>More exhibitions. Infinite possibilities.</p>
+  <Link href="/">Back to the Museum</Link>
+  <Link href="/exit">Exit Museum →</Link>
+</footer>
 
     </main>
   );

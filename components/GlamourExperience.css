@@ -72,20 +72,38 @@
 
 /* Glamour-specific QR interaction */
 
+/* Match the contained grand-hall.webp, excluding the screen's letterboxing. */
+.glamour-theme .glamour-hall-plane {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  aspect-ratio: 1699 / 926;
+  width: 100%;
+  pointer-events: none;
+  animation: royalFadeIn 1.2s ease;
+  z-index: 8;
+}
+
 .glamour-theme .glamour-robot-qr {
   position: absolute;
-  left: 58.3%;
-  top: 62%;
-  width: 2.8%;
-  padding: 2px;
-  background: white;
-  border-radius: 2px;
-  z-index: 8;
+  pointer-events: auto;
+  /* Inner screen starts at (1006, 577). Its axes run (42, -2) and (7, 46). */
+  left: calc(100% * 1006 / 1699);
+  top: calc(100% * 577 / 926);
+  width: calc(100% * 42 / 1699);
+  aspect-ratio: 42 / 46;
+  transform-origin: top left;
+  transform: matrix(1, -0.04762, 0.15217, 1, 0, 0);
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border-radius: 5%;
+  overflow: hidden;
 }
 
 .glamour-theme .glamour-robot-qr img {
   display: block;
-  width: 100%;
+  width: 90%;
   height: auto;
 }
 

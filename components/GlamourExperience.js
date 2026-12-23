@@ -151,18 +151,20 @@ export default function GlamourExperience({ onSelectChapter }) {
         )}
 
         {isLastScene && (
-          <a
-            className="glamour-robot-qr"
-            href={liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Explore Glamour Salon website"
-          >
-            <img
-              src={`${basePath}/scenes/qr-code.webp`}
-              alt="Scan to Explore"
-            />
-          </a>
+          <div className="glamour-hall-plane">
+            <a
+              className="glamour-robot-qr"
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Explore Glamour Salon website"
+            >
+              <img
+                src={`${basePath}/scenes/qr-code.webp`}
+                alt="Scan to Explore"
+              />
+            </a>
+          </div>
         )}
 
         <div className="royal-screen-overlay">

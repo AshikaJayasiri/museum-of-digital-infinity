@@ -1,50 +1,99 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import WelcomeEntrance from "./WelcomeEntrance";
+
+import { useEffect, useRef, useState } from "react";
+
+function IntroductionFilm() {
+  const dialog = useRef(null);
+  const video = useRef(null);
+
+  function openFilm() {
+    dialog.current.showModal();
+    video.current.play().catch(() => {
+      // Native controls remain available if the browser requires another tap.
+    });
+  }
+
+  function stopFilm() {
+    video.current.pause();
+    video.current.currentTime = 0;
+  }
+
+  return (
+    <>
+      <button className="film-trigger" aria-haspopup="dialog" onClick={openFilm}>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" />
+          <path d="M10 7.5v9l7-4.5z" fill="currentColor" />
+        </svg>
+        Watch Introduction Film
+      </button>
+      <dialog
+        ref={dialog}
+        className="film-dialog"
+        aria-label="Museum Introduction Film"
+        onClose={stopFilm}
+      >
+        <button
+          className="film-close"
+          aria-label="Close introduction film"
+          onClick={() => dialog.current.close()}
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+        <figure>
+          <video
+            ref={video}
+            src="/videos/museum-introduction.mp4"
+            controls
+            playsInline
+            preload="none"
+          />
+          <figcaption>AI Digital Host · Ashika Jayasiri</figcaption>
+        </figure>
+      </dialog>
+    </>
+  );
+}
 
 export default function Home() {
-  const [mode, setMode] = useState("auto");
-  const [isNight, setIsNight] = useState(true);
-  const [initialized, setInitialized] = useState(false);
+  // Keep server output neutral until the visitor's clock is available.
+  const [appearance, setAppearance] = useState(null);
   const [entranceStage, setEntranceStage] = useState("exterior");
+  const [welcomeComplete, setWelcomeComplete] = useState(false);
 
-  // Restore visitor preference
   useEffect(() => {
-    try {
-      const savedMode = localStorage.getItem("museum-mode");
-
-      if (["day", "night", "auto"].includes(savedMode)) {
-        setMode(savedMode);
-      }
-    } catch {}
-
-    setInitialized(true);
+    if (new URLSearchParams(window.location.search).get("view") === "museum") {
+      setWelcomeComplete(true);
+    }
   }, []);
 
-  // Day and Night System
-  useEffect(() => {
-    if (!initialized) return;
 
-    function updateAppearance() {
-      if (mode === "auto") {
-        const hour = new Date().getHours();
-        setIsNight(hour < 6 || hour >= 18);
-      } else {
-        setIsNight(mode === "night");
-      }
+  useEffect(() => {
+    let timer;
+
+    function syncAppearance() {
+      clearTimeout(timer);
+      const now = new Date();
+      const hour = now.getHours();
+      setAppearance(hour >= 6 && hour < 18 ? "day" : "night");
+
+      // Align to local minute boundaries and pick up device clock changes.
+      const delay = 60000 - now.getSeconds() * 1000 - now.getMilliseconds();
+      timer = setTimeout(syncAppearance, delay);
     }
 
-    updateAppearance();
-
-    try {
-      localStorage.setItem("museum-mode", mode);
-    } catch {}
-
-    const timer = setInterval(updateAppearance, 60000);
-
-    return () => clearInterval(timer);
-  }, [mode, initialized]);
+    syncAppearance();
+    document.addEventListener("visibilitychange", syncAppearance);
+    window.addEventListener("pageshow", syncAppearance);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", syncAppearance);
+      window.removeEventListener("pageshow", syncAppearance);
+    };
+  }, []);
 
   // Preload entrance images
   useEffect(() => {
@@ -81,8 +130,19 @@ export default function Home() {
     setEntranceStage("exterior");
   }
 
+  if (!welcomeComplete) {
+    return (
+      <WelcomeEntrance onEnter={() => {
+        setWelcomeComplete(true);
+        window.scrollTo(0, 0);
+      }}>
+        <IntroductionFilm />
+      </WelcomeEntrance>
+    );
+  }
+
   return (
-    <main className={`museum ${isNight ? "night-mode" : "day-mode"}`}>
+    <main className={appearance ? `museum ${appearance}-mode` : "museum"}>
 
       <header className="museum-header">
 
@@ -98,37 +158,19 @@ export default function Home() {
           <a href="/exhibitions?era=yesterday">Yesterday</a>
           <a href="/exhibitions?era=today">Today</a>
           <a href="/exhibitions?era=tomorrow">Tomorrow</a>
+          <a href="/motion-gallery">Motion Gallery</a>
+          <a href="/creative-studio">Creative Studio</a>
           <a href="/about">About</a>
+          <a href="/recruiters">Recruiters</a>
         </nav>
 
-        <div
-          className="theme-switcher"
-          aria-label="Museum appearance"
-        >
-          <button
-            className={mode === "day" ? "active" : ""}
-            aria-pressed={mode === "day"}
-            onClick={() => setMode("day")}
-          >
-            ☀ Day
-          </button>
-
-          <button
-            className={mode === "auto" ? "active" : ""}
-            aria-pressed={mode === "auto"}
-            onClick={() => setMode("auto")}
-          >
-            ◷ Auto
-          </button>
-
-          <button
-            className={mode === "night" ? "active" : ""}
-            aria-pressed={mode === "night"}
-            onClick={() => setMode("night")}
-          >
-            ☾ Night
-          </button>
-        </div>
+        <span className="museum-auto" title="Exterior follows your local time">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor">
+            <circle cx="8" cy="8" r="6.5" />
+            <path d="M8 4v4l3 1.5" strokeLinecap="round" />
+          </svg>
+          AUTO
+        </span>
 
       </header>
 
@@ -138,28 +180,28 @@ export default function Home() {
 
         <div
           className={`museum-background day-background ${
-            !isNight ? "visible" : ""
+            appearance === "day" ? "visible" : ""
           }`}
         />
 
         <div
           className={`museum-background night-background ${
-            isNight ? "visible" : ""
+            appearance === "night" ? "visible" : ""
           }`}
         />
 
         <div
-          className={`entrance-background entrance-day ${
-            entranceStage === "entrance" && !isNight
-              ? "entrance-visible"
+          className={`museum-background entrance-day ${
+            entranceStage === "entrance" && appearance === "day"
+              ? "visible"
               : ""
           }`}
         />
 
         <div
-          className={`entrance-background entrance-night ${
-            entranceStage === "entrance" && isNight
-              ? "entrance-visible"
+          className={`museum-background entrance-night ${
+            entranceStage === "entrance" && appearance === "night"
+              ? "visible"
               : ""
           }`}
         />
@@ -184,12 +226,15 @@ export default function Home() {
               One Soul. Different Identities.
             </p>
 
-            <button
-              className="enter-button"
-              onClick={enterMuseum}
-            >
-              Enter the Museum →
-            </button>
+            <div className="exterior-actions">
+              <button
+                className="enter-button"
+                onClick={enterMuseum}
+              >
+                Enter the Museum →
+              </button>
+              <IntroductionFilm />
+            </div>
 
           </div>
         )}
@@ -207,7 +252,7 @@ export default function Home() {
               YOUR JOURNEY BEGINS
             </p>
 
-            <h2>Welcome to Digital Infinity</h2>
+            <h2>Welcome to the Museum of Digital Infinity</h2>
 
             <div className="entrance-actions">
 
@@ -228,14 +273,14 @@ export default function Home() {
         )}
 
         <div className="experience-label">
-          {isNight ? "NIGHT EXPERIENCE" : "DAY EXPERIENCE"}
+          {appearance && `${appearance.toUpperCase()} EXPERIENCE`}
         </div>
 
       </section>
 
       <section id="timeline" className="timeline">
 
-        <article id="yesterday" className="chapter">
+        <a id="yesterday" className="chapter" href="/exhibitions?era=yesterday" style={{ display: "block", textDecoration: "none", color: "inherit", cursor: "pointer" }}>
           <span>01</span>
           <h2>Yesterday</h2>
           <h3>The Origins</h3>
@@ -243,9 +288,9 @@ export default function Home() {
             Every creation begins with curiosity.
             Discover the beginning of my creative journey.
           </p>
-        </article>
+        </a>
 
-        <article id="today" className="chapter">
+        <a id="today" className="chapter" href="/exhibitions?era=today" style={{ display: "block", textDecoration: "none", color: "inherit", cursor: "pointer" }}>
           <span>02</span>
           <h2>Today</h2>
           <h3>The Evolution</h3>
@@ -253,9 +298,9 @@ export default function Home() {
             Explore my digital experiences, AI creations,
             cinematic storytelling and creative innovations.
           </p>
-        </article>
+        </a>
 
-        <article id="tomorrow" className="chapter">
+        <a id="tomorrow" className="chapter" href="/exhibitions?era=tomorrow" style={{ display: "block", textDecoration: "none", color: "inherit", cursor: "pointer" }}>
           <span>03</span>
           <h2>Tomorrow</h2>
           <h3>The Unwritten Future</h3>
@@ -263,13 +308,16 @@ export default function Home() {
             A universe of possibilities waiting to be imagined,
             designed and brought to life.
           </p>
-        </article>
+        </a>
 
       </section>
 
       <footer>
         <p>Created by Ashika N. Jayasiri</p>
         <p>One Soul. Infinite Possibilities.</p>
+        <a href="/exit" style={{color:"#c5a059"}}>
+          Exit Museum →
+        </a>
       </footer>
 
     </main>

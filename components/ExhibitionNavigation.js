@@ -2,7 +2,7 @@ import Link from "next/link";
 import { exhibitions } from "../data/exhibitions";
 import "./ExhibitionNavigation.css";
 
-export default function ExhibitionNavigation({ slug }) {
+export default function ExhibitionNavigation({ slug, era }) {
   const ordered = [...exhibitions].sort(
     (a, b) => Number(a.id) - Number(b.id)
   );
@@ -25,7 +25,7 @@ export default function ExhibitionNavigation({ slug }) {
       <nav aria-label="Exhibition navigation">
 
         {previous ? (
-          <Link href={`/exhibitions/${previous.slug}`}>
+          <Link href={`/exhibitions/${previous.slug}?era=${era}`}>
             <span>← Previous Exhibit</span>
             <small>{previous.title}</small>
           </Link>
@@ -35,13 +35,13 @@ export default function ExhibitionNavigation({ slug }) {
           </span>
         )}
 
-        <Link href="/exhibitions">
+        <Link href={`/exhibitions?era=${era}`}>
           <span>◇ Back to Gallery</span>
           <small>Explore All Exhibitions</small>
         </Link>
 
         {next ? (
-          <Link href={`/exhibitions/${next.slug}`}>
+          <Link href={`/exhibitions/${next.slug}?era=${era}`}>
             <span>Next Exhibit →</span>
             <small>{next.title}</small>
           </Link>

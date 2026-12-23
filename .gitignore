@@ -162,3 +162,8 @@ vite.config.ts.timestamp-*
 .DS_Store
 *.bak
 *.gallery-backup
+
+# Museum local working assets and backups
+/generated_images/
+*.backup
+*.before-*

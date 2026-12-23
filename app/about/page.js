@@ -1,3 +1,4 @@
+import { expertise, tools } from "../../data/profile";
 import Link from "next/link";
 import "./about.css";
 
@@ -5,39 +6,6 @@ export const metadata = {
   title: "About Ashika N. Jayasiri | Museum of Digital Infinity",
   description: "Meet the creator behind the Museum of Digital Infinity.",
 };
-
-const expertise = [
-  {
-    number: "01",
-    title: "AI Creative Production",
-    description: "Cinematic storytelling, AI-generated visuals, video production and creative advertising.",
-  },
-  {
-    number: "02",
-    title: "UI/UX & Web Development",
-    description: "Responsive websites, intuitive interfaces and immersive digital experiences.",
-  },
-  {
-    number: "03",
-    title: "Digital Marketing",
-    description: "Content strategy, social media campaigns and customer-focused communication.",
-  },
-  {
-    number: "04",
-    title: "Marketing Automation",
-    description: "Exploring intelligent workflows, lead management and connected digital solutions.",
-  },
-  {
-    number: "05",
-    title: "Brand Development",
-    description: "Visual identity, creative direction and meaningful brand storytelling.",
-  },
-  {
-    number: "06",
-    title: "AI & Prompt Engineering",
-    description: "Structured prompting, creative AI workflows and digital tool development.",
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -52,7 +20,8 @@ export default function AboutPage() {
         <nav aria-label="About page navigation">
           <Link href="/">Museum</Link>
           <Link href="/exhibitions">Exhibitions</Link>
-          <Link href="/#contact">Contact</Link>
+          <Link href="/creative-studio">Creative Studio</Link>
+          <a href="mailto:ashikanuwanthi.jayasiri@gmail.com">Contact</a>
         </nav>
       </header>
 
@@ -96,6 +65,7 @@ export default function AboutPage() {
           </p>
 
           <div className="about-actions">
+            <Link href="/recruiters">Recruiter Quick Overview</Link>
             <Link href="/exhibitions">
               Explore My Work
             </Link>
@@ -130,13 +100,7 @@ export default function AboutPage() {
         <h2>Tools & Technologies</h2>
 
         <div className="about-tools">
-          {[
-            "ChatGPT", "Google Flow", "Canva",
-            "CapCut", "ElevenLabs", "HTML",
-            "CSS", "JavaScript", "React",
-            "Next.js", "GitHub", "VS Code",
-            "Vercel"
-          ].map((tool) => (
+          {tools.map((tool) => (
             <span key={tool}>{tool}</span>
           ))}
         </div>
@@ -163,7 +127,7 @@ export default function AboutPage() {
           digital projects.
         </p>
         <div className="about-actions">
-          <Link href="/#contact">Let's Connect ↗</Link>
+          <a href="mailto:ashikanuwanthi.jayasiri@gmail.com">Let's Connect ↗</a>
           <Link href="/exhibitions">Explore Exhibitions</Link>
         </div>
       </section>

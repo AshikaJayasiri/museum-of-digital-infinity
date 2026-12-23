@@ -118,6 +118,7 @@ nav a:hover {
 }
 
 .enter-button {
+  color: inherit;
   display: inline-block;
   margin-top: 45px;
   padding: 18px 35px;
@@ -296,35 +297,17 @@ footer {
   flex-wrap: wrap;
 }
 
-/* Day and Night Controls */
-
-.theme-switcher {
-  display: flex;
-  gap: 5px;
-  padding: 5px;
+.museum-auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
   border: 1px solid #ffffff30;
   border-radius: 30px;
   background: #050b1880;
-}
-
-.theme-switcher button {
-  background: transparent;
-  border: none;
-  border-radius: 25px;
-  padding: 10px 15px;
-  color: #a5b5cc;
+  color: #dce4ef;
   font-size: 12px;
-  cursor: pointer;
-  transition: all 0.4s ease;
-}
-
-.theme-switcher button:hover {
-  color: white;
-}
-
-.theme-switcher button.active {
-  background: #dce4ef;
-  color: #050b18;
+  letter-spacing: 2px;
 }
 
 /* Cinematic Museum Exterior */
@@ -355,6 +338,23 @@ footer {
 
 .night-background {
   background-image: url("/images/museum-night.png");
+}
+
+.entrance-day {
+  background-image: url("/images/museum-entrance-day.png");
+}
+
+.entrance-night {
+  background-image: url("/images/museum-entrance-night.png");
+}
+
+.journey-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-shadow: 0 2px 8px #050b18;
 }
 
 .museum-background.visible {
@@ -411,9 +411,8 @@ footer {
 
 /* Day Mode */
 
-.day-mode .theme-switcher button.active {
-  background: #d4af37;
-  color: #050b18;
+.day-mode .museum-auto {
+  color: #e4c77a;
 }
 
 .day-mode .enter-button {
@@ -437,7 +436,7 @@ footer {
     padding: 15px;
   }
 
-  .theme-switcher button {
+  .museum-auto {
     padding: 8px 12px;
     font-size: 11px;
   }
@@ -681,8 +680,24 @@ nav a {
   }
 }
 
+@media (max-width: 375px) and (max-height: 600px) {
+  .cinematic-hero .hero-content {
+    min-height: calc(100svh - 180px);
+    padding-block: 16px 0;
+  }
+
+  .hero-content .philosophy {
+    padding-top: 120px;
+  }
+
+  .hero-content .enter-button {
+    margin-block: 14px 20px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .museum-background {
+    transition: none;
     animation: none;
   }
 }
@@ -746,4 +761,125 @@ nav a {
 .entrance-actions .enter-button:hover {
   background: #d4b76e;
   color: #050b18;
+}
+.museum-header nav,
+.exhibition-gallery .gallery-header nav:has(a[href="/motion-gallery"]) {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 1100px) {
+  .museum-header nav {
+    gap: 12px;
+    padding-inline: 10px;
+  }
+
+  .museum-header nav a {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Homepage introduction film */
+.exterior-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.film-trigger,
+.film-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f4dfad;
+  border: 1px solid #e4c77a80;
+  background: rgba(5, 11, 24, 0.72);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.film-trigger {
+  gap: 12px;
+  padding: 12px 22px;
+  border-radius: 4px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+}
+
+.film-trigger:hover,
+.film-close:hover {
+  background: #e4c77a;
+  color: #050b18;
+}
+
+body:has(.film-dialog[open]) {
+  overflow: hidden;
+}
+
+.film-dialog {
+  width: min(1120px, 94vw, calc((100dvh - 120px) * 16 / 9));
+  max-width: none;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f4dfad;
+}
+
+.film-dialog::backdrop {
+  background: rgba(2, 5, 12, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.film-close {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 10px auto;
+  border-radius: 50%;
+  font: 26px/1 Georgia, serif;
+}
+
+.film-dialog figure {
+  margin: 0;
+}
+
+.film-dialog video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: black;
+  outline: 1px solid #e4c77a55;
+  outline-offset: -1px;
+}
+
+.film-dialog figcaption {
+  padding: 16px 0;
+  font: 14px/1.4 Georgia, serif;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .exterior-actions {
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 22px;
+  }
+
+  .exterior-actions .enter-button {
+    margin-bottom: 12px;
+  }
+
+  .film-trigger {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    padding: 10px 14px;
+  }
 }
