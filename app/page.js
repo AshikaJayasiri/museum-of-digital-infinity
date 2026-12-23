@@ -315,7 +315,7 @@ export default function Home() {
       <footer>
         <p>Created by Ashika N. Jayasiri</p>
         <p>One Soul. Infinite Possibilities.</p>
-        <a href="/exit" style={{color:"#c5a059"}}>
+        <a href="/exit" className="museum-exit-button">
           Exit Museum →
         </a>
       </footer>

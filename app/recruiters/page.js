@@ -49,6 +49,10 @@ export default function RecruiterOverview() {
         <p>My work brings together AI-assisted film production, brand identity and responsive web development.</p>
         <div className="about-actions">
           <a href="mailto:ashikanuwanthi.jayasiri@gmail.com">Contact Me ↗</a>
+          <a href="https://www.linkedin.com/in/ashika-jayasiri/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/AshikaJayasiri" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://wa.me/971585691178" target="_blank" rel="noopener noreferrer">WhatsApp · +971 58 569 1178 ↗</a>
+          <a href="tel:+971501966441">Call · +971 50 196 6441</a>
           <Link href="/exhibitions">Explore Exhibitions →</Link>
           <Link href="/motion-gallery">Watch Motion Gallery →</Link>
         </div>

@@ -52,15 +52,15 @@ export default function ExhibitionsPage() {
   });
 
   const videoCategories = {
-    "AI Advertising": "Advertising",
-    "Cinematic Brand Films": "Brand & Motion",
-    "Reels": "Brand & Motion",
+    "AI Advertising": ["Advertising", "Brand & Motion"],
+    "Cinematic Brand Films": ["Brand & Motion"],
+    "Reels": ["Brand & Motion"],
   };
 
   const yesterdayVideos = activeTimeline === "Yesterday"
     ? Object.entries(motionProjects).flatMap(([category, works]) =>
         activeCategory === "All" ||
-        activeCategory === videoCategories[category]
+        videoCategories[category]?.includes(activeCategory)
           ? works.map(work => ({ ...work, category }))
           : []
       )
@@ -270,7 +270,7 @@ export default function ExhibitionsPage() {
   <h2>Every Ending Is a New Beginning.</h2>
   <p>More exhibitions. Infinite possibilities.</p>
   <Link href="/">Back to the Museum</Link>
-  <Link href="/exit">Exit Museum →</Link>
+  <Link href="/exit" className="museum-exit-button">Exit Museum →</Link>
 </footer>
 
     </main>

@@ -883,3 +883,37 @@ body:has(.film-dialog[open]) {
     padding: 10px 14px;
   }
 }
+
+
+/* Museum prominent exit button */
+a.museum-exit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 15px 30px;
+  margin: 18px 8px;
+  border: 1px solid #c5a059;
+  border-radius: 6px;
+  background: #0b1423;
+  color: #e8cf96;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+a.museum-exit-button:hover,
+a.museum-exit-button:focus-visible {
+  background: #c5a059;
+  color: #07101e;
+}
+
+@media (max-width: 600px) {
+  a.museum-exit-button {
+    min-height: 50px;
+    padding: 14px 24px;
+    font-size: 15px;
+  }
+}
