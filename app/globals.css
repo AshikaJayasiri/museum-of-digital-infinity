@@ -333,19 +333,19 @@ footer {
 }
 
 .day-background {
-  background-image: url("/images/museum-day.png");
+  background-image: url("/images/museum-day.webp");
 }
 
 .night-background {
-  background-image: url("/images/museum-night.png");
+  background-image: url("/images/museum-night.webp");
 }
 
 .entrance-day {
-  background-image: url("/images/museum-entrance-day.png");
+  background-image: url("/images/museum-entrance-day.webp");
 }
 
 .entrance-night {
-  background-image: url("/images/museum-entrance-night.png");
+  background-image: url("/images/museum-entrance-night.webp");
 }
 
 .journey-message {
@@ -916,4 +916,15 @@ a.museum-exit-button:focus-visible {
     padding: 14px 24px;
     font-size: 15px;
   }
+}
+
+
+/* Load only the architecture required for the current scene. */
+.museum:not(.day-mode) .day-background,
+.museum:not(.night-mode) .night-background,
+.museum:not(.day-mode) .entrance-day,
+.museum:not(.night-mode) .entrance-night,
+.stage-exterior .entrance-day,
+.stage-exterior .entrance-night {
+  background-image: none;
 }

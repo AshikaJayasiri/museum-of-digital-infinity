@@ -3,11 +3,11 @@
 import { useRef } from "react";
 
 export default function CampaignVideo({ title, file, onPlay }) {
-  const preview = useRef(null);
   const dialog = useRef(null);
   const fullVideo = useRef(null);
 
   const source = `/advertisements/${encodeURIComponent(file)}`;
+  const poster = `/advertisements/posters/${encodeURIComponent(file.replace(/\.mp4$/i, ".webp"))}`;
 
   function openVideo() {
     document.querySelectorAll("video").forEach(video => video.pause());
@@ -25,15 +25,22 @@ export default function CampaignVideo({ title, file, onPlay }) {
   return (
     <>
       <div className="campaign-video-visual">
-        <video
-          ref={preview}
-          src={`${source}#t=0.001`}
-          controls
-          playsInline
-          preload="metadata"
-          aria-label={title}
-          onPlay={onPlay}
-        />
+        <button
+          type="button"
+          className="campaign-poster-button"
+          aria-label={`Play ${title}`}
+          onClick={openVideo}
+        >
+          <img
+            src={poster}
+            alt={title}
+            loading="lazy"
+            decoding="async"
+          />
+          <span className="campaign-poster-play" aria-hidden="true">
+            ▶
+          </span>
+        </button>
         <button
           type="button"
           className="exhibition-enter campaign-video-enter"

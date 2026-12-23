@@ -95,16 +95,14 @@ export default function Home() {
     };
   }, []);
 
-  // Preload entrance images
+  // Prepare only the relevant entrance during the journey.
   useEffect(() => {
-    [
-      "/images/museum-entrance-day.png",
-      "/images/museum-entrance-night.png"
-    ].forEach((src) => {
-      const image = new Image();
-      image.src = src;
-    });
-  }, []);
+    if (!welcomeComplete || !appearance ||
+        entranceStage !== "approaching") return;
+
+    const image = new Image();
+    image.src = `/images/museum-entrance-${appearance}.webp`;
+  }, [welcomeComplete, appearance, entranceStage]);
 
   // Cinematic entrance transition
   useEffect(() => {
