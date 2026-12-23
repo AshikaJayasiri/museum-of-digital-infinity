@@ -1,5 +1,7 @@
 "use client";
 
+import ProjectDocumentation from "./ProjectDocumentation";
+
 import { useState, useRef } from "react";
 import { glamourChapters } from "../data/glamourChapters";
 import "./NefertitiExperience.css";
@@ -384,6 +386,8 @@ export default function GlamourExperience({ onSelectChapter }) {
           )}
         </section>
       )}
+
+      {isLastScene && <ProjectDocumentation slug="glamour-dubai" />}
 
       <footer className="royal-footer">
         <p>ONE SOUL. DIFFERENT IDENTITIES.</p>

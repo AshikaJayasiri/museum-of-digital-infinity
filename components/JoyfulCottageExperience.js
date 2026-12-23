@@ -1,5 +1,7 @@
 "use client";
 
+import ProjectDocumentation from "./ProjectDocumentation";
+
 import WebsiteExperience from "./WebsiteExperience";
 import { joyfulCottageChapters as chapters } from "../data/joyfulCottageChapters";
 import "./JoyfulCottageExperience.css";
@@ -97,7 +99,10 @@ export default function JoyfulCottageExperience({ project }) {
       chapters={chapters} exhibitsTitle="Explore Joyful Cottage"
       HallPanels={HallPanels} ChapterMedia={ChapterMedia}
       details={<p className="cottage-status">{project.discipline} · {project.status}</p>}
-      credits={<p className="cottage-details">{project.description}</p>}
+      credits={<>
+          <p className="cottage-details">{project.description}</p>
+          <ProjectDocumentation slug="joyful-cottage" />
+        </>}
     />
   );
 }

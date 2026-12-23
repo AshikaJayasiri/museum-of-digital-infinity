@@ -1,6 +1,8 @@
 
 "use client";
 
+import ProjectDocumentation from "./ProjectDocumentation";
+
 import { useState, useRef } from "react";
 import { nefertitiChapters } from "../data/nefertitiChapters";
 import "./NefertitiExperience.css";
@@ -515,6 +517,8 @@ export default function NefertitiExperience({ onSelectChapter }) {
 
         </section>
       )}
+
+      {isLastScene && <ProjectDocumentation slug="nefertiti-royale" />}
 
       <footer className="royal-footer">
         <p>ASHIKA · DIGITAL SOUL</p>
