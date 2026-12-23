@@ -27,11 +27,26 @@ export function ProBrandzCredits({ liveUrl }) {
   );
 }
 
+function ProBrandzChapterMedia({ chapter }) {
+  if (!chapter.pdf) return null;
+  return (
+    <div className="pb-document-actions">
+      <a href={chapter.pdf} target="_blank" rel="noopener noreferrer">
+        View Case Study PDF ↗
+      </a>
+      <a href={chapter.pdf} download="ProBrandz-Case-Study.pdf">
+        Download PDF ↓
+      </a>
+    </div>
+  );
+}
+
 export default function ProBrandzExperience({ project }) {
   return (
     <WebsiteExperience
       project={project} assets={assets} scenes={scenes} chapters={chapters}
       theme="probrandz-theme" exhibitsTitle="Explore the ProBrandz Exhibits"
+      ChapterMedia={ProBrandzChapterMedia}
       credits={<ProBrandzCredits liveUrl={project.liveUrl} />}
     />
   );

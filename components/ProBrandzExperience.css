@@ -141,3 +141,29 @@
   height: auto;
   border-radius: 0;
 }
+
+
+/* Project documentation */
+.pb-document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 32px 0;
+}
+
+.pb-document-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 14px 24px;
+  border: 1px solid #ff737a;
+  border-radius: 6px;
+  text-decoration: none;
+  background: #121212;
+}
+
+.pb-document-actions a:hover {
+  background: #291719;
+}
