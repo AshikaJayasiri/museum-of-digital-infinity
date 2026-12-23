@@ -2,38 +2,56 @@
 export const motionProjects = {
   "AI Advertising": [
     {
-      title: "Christmas Gift AI Advertisement",
+      title: "THE GIFT OF WARMTH",
+      file: "christmas thermo bottle.mp4",
+      tagline: "A Little Warmth in Every Sip.",
+      description: "More than just a bottle, it's a little warmth wrapped in love. Make every sip special this Christmas! ❤️",
+    },
+    {
+      title: "FROSTED WITH LOVE",
+      file: "Christmas cookies.mp4",
+      tagline: "Baked with Love, Sprinkled with Christmas Magic.",
+      description: "A little sweetness, a lot of love, and endless Christmas magic.",
+    },
+    {
+      title: "A COZY CHRISTMAS HUG",
       file: "Christmas gift AI Animation advertisment.mp4",
-      description: "A Christmas ad concept uses character expressions and warm lighting to tell a family story around the tree.",
+      tagline: "Wrap Yourself in Comfort, Warmth & Love.",
+      description: "Because comfort is the sweetest gift of all. Bring home a little extra support, relaxation, and love this Christmas! ❤️",
     },
     {
-      title: "ROSÉLORIA — A Drop of Paradise",
+      title: "ROSÉLORIA — A DROP OF PARADISE",
       file: "Rose Purfume.mp4",
-      description: "This fragrance concept pairs coastal scenery with a question about scent, inviting viewers to imagine paradise through roses.",
+      tagline: "Unveil Your Elegance, One Drop at a Time.",
+      description: "A touch of luxury, a hint of nature, and a world of beauty in every drop. 🌸",
     },
     {
-      title: "Travel Ad",
+      title: "PACK YOUR DREAMS",
       file: "Travel Ad.mp4",
-      description: "A gold suitcase and a sweep of purple fabric turn a travel accessory into a promise of adventure in this ad concept.",
+      tagline: "Your Adventure Begins Here.",
+      description: "Pack your dreams, explore the world, and make every journey unforgettable! ✈️🌍💜",
     },
     {
-      title: "Creative Video Advertisement",
+      title: "A WONDER CALLED SRI LANKA",
       file: "Creative Video Advertisment for Travel Company.mp4",
-      description: "This travel ad concept pairs a miniature Sigiriya with a direct question about what makes viewers stop scrolling.",
+      tagline: "Sri Lanka in Every Frame — Endless Wonders.",
+      description: "Some places take your breath away. Discover the magic of Sri Lanka, one wonder at a time! 🇱🇰❤️",
     },
   ],
   "Cinematic Brand Films": [
     {
-      title: "Beyond Time",
+      title: "THE ART OF TIME",
       file: "Beyond Time.mp4",
-      description: "Flowing gold against dark rock gives this brand film a visual rhythm built on contrasting textures and light.",
+      tagline: "Every Second Tells a Story.",
+      description: "Beyond every second lies timeless beauty. Crafted to leave a lasting impression. 🖤✨",
     },
   ],
   Reels: [
     {
-      title: "Dubai — Beyond the Frame",
+      title: "BEYOND THE FRAME",
       file: "Dubai-Beyond-the-Frame-Facebook-Reel.mp4",
-      description: "This reel introduces a Dubai photography website concept through editorial typography and a skyline portrait.",
+      tagline: "Your Vision. Your Story. Your Digital Portfolio.",
+      description: "Capturing Dubai through a unique lens. A personal portfolio website designed to showcase creativity, passion, and unforgettable moments. 📸🌆",
     },
   ],
 };

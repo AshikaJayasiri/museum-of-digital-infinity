@@ -130,14 +130,14 @@ export const exhibitions = [
   {
     id: "007",
     slug: "luxury-resort",
-    title: "Luxury Resort Advertisement",
-    subtitle: "Above the Ordinary",
+    title: "A Haven in the Hills",
+    subtitle: "Where every stay feels extraordinary.",
     categories: ["AI Films", "Advertising", "Branding"],
     cover: "/exhibitions/luxury-resort/cover.png",
     accent: "#D4B77C",
     background: "#183B2B",
     textColor: "#F5F0E5",
-    description: "A cinematic AI-powered luxury travel advertisement inspired by Sri Lanka's misty tea plantations, sunrise landscapes and hot air balloon experiences."
+    description: "Leave the ordinary behind and escape into a world of breathtaking views, peaceful moments, and unforgettable luxury. 🌿🏡✨"
   },
 
   {

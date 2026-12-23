@@ -975,3 +975,102 @@
   color: var(--project-accent);
   margin-bottom: 10px;
 }
+
+
+/* FINAL CAMPAIGN VIDEO EXPERIENCE */
+
+.campaign-video-visual {
+  position: relative;
+  --project-accent: #c5a059;
+}
+
+.campaign-video-visual video {
+  display: block;
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  background: #050b18;
+  border-radius: 8px;
+}
+
+.campaign-video-enter {
+  cursor: pointer;
+  bottom: 55px;
+  font-size: 24px;
+  z-index: 2;
+}
+
+.campaign-video-enter:hover,
+.campaign-video-enter:focus-visible {
+  transform: scale(1.08);
+  background: #050b18c0;
+}
+
+.campaign-video-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 1000px);
+  max-height: 94dvh;
+  overflow: auto;
+  background: #0b1423;
+  color: #f1eee8;
+  border: 1px solid #c5a059;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.campaign-video-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.campaign-dialog-content {
+  position: relative;
+  text-align: center;
+}
+
+.campaign-dialog-content h2 {
+  color: #c5a059;
+  font-family: Georgia, serif;
+  font-size: clamp(16px, 3vw, 26px);
+  padding: 12px 40px 20px;
+}
+
+.campaign-dialog-content video {
+  display: block;
+  width: 100%;
+  max-height: 75dvh;
+  object-fit: contain;
+  background: #050b18;
+}
+
+.campaign-video-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #c5a059;
+  background: #050b18;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .campaign-video-enter {
+    width: 65px;
+    height: 65px;
+    right: 12px;
+    bottom: 50px;
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campaign-video-enter {
+    transition: none;
+  }
+}

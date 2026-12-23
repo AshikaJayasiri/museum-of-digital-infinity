@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import CampaignVideo from "./CampaignVideo";
 import { motionProjects } from "../data/motionProjects";
 
 const categories = Object.keys(motionProjects);
@@ -35,18 +36,21 @@ export default function MotionGallery() {
       </div>
       <section className="motion-grid" aria-label={filter ?? "All Works"}>
         {(filter ? [filter] : categories).flatMap(category =>
-          motionProjects[category].map(({ title, file, description }) => (
+          motionProjects[category].map(({ title, file, tagline, description }) => (
             <article key={file}>
-              <video
-                src={`/advertisements/${encodeURIComponent(file)}#t=0.001`}
-                controls
-                playsInline
-                preload="metadata"
-                aria-label={title}
+              <CampaignVideo
+                title={title}
+                file={file}
                 onPlay={playOne}
               />
               <p>{category}</p>
               <h2>{title}</h2>
+              <p style={{
+                color: "#c5a059",
+                fontStyle: "italic",
+                lineHeight: 1.5,
+                marginBottom: "10px"
+              }}>{tagline}</p>
               <p className="project-description">{description}</p>
             </article>
           ))

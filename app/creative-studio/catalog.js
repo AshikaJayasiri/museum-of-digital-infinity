@@ -1,5 +1,4 @@
 import { exhibitions } from "../../data/exhibitions";
-import { motionProjects } from "../../data/motionProjects";
 import { nefertitiChapters } from "../../data/nefertitiChapters";
 import { glamourChapters } from "../../data/glamourChapters";
 import { joyfulCottageChapters } from "../../data/joyfulCottageChapters";
@@ -45,19 +44,11 @@ const projects = exhibitions.map(({slug, title, cover, description, liveUrl, sta
     href: '/exhibitions/' + slug };
 }).sort((a,b) => Number(Boolean(b.cover)) - Number(Boolean(a.cover)));
 
-const shorts = Object.entries(motionProjects).flatMap(([group, works]) =>
-  works.map(({title, description, file}) => ({
-    title, description, status: group, href: '/motion-gallery',
-    cover: '/creative-studio/' + file.replace(/\.mp4$/, '.jpg'),
-    media: [{video: '/advertisements/' + encodeURIComponent(file), label: title}],
-  }))
-);
-
 const select = slugs => projects.filter(p => slugs.includes(p.slug));
 
 export const collections = [
   { name: 'Website Development', works: select(['museum-of-digital-infinity', 'probrandz-photography', 'joyful-cottage', 'memory-loom']) },
-  { name: 'AI Cinematic Films', works: [...shorts, ...select(['luxury-resort'])] },
+  { name: 'AI Cinematic Films', works: select(['luxury-resort']) },
   { name: 'Brand & Visual Design', works: select(['nefertiti-royale', 'glamour-dubai', 'blue-sapphire']) },
   { name: 'Museum Exhibitions', works: projects },
 ];

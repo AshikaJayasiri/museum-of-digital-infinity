@@ -5,6 +5,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { exhibitions } from "../../data/exhibitions";
 import { exhibitionTimeline, overviewOnly, timelines } from "../../data/exhibitionAccess";
+import { motionProjects } from "../../data/motionProjects";
+import CampaignVideo from "../../components/CampaignVideo";
 import "./exhibitions.css";
 
 export default function ExhibitionsPage() {
@@ -48,6 +50,21 @@ export default function ExhibitionsPage() {
       (activeCategory === "All" ||
         projectCategories.includes(activeCategory));
   });
+
+  const videoCategories = {
+    "AI Advertising": "Advertising",
+    "Cinematic Brand Films": "Brand & Motion",
+    "Reels": "Brand & Motion",
+  };
+
+  const yesterdayVideos = activeTimeline === "Yesterday"
+    ? Object.entries(motionProjects).flatMap(([category, works]) =>
+        activeCategory === "All" ||
+        activeCategory === videoCategories[category]
+          ? works.map(work => ({ ...work, category }))
+          : []
+      )
+    : [];
 
   return (
     <main className="exhibition-gallery">
@@ -133,7 +150,7 @@ export default function ExhibitionsPage() {
       {/* EXHIBITION COLLECTION */}
 
       <section className="exhibition-list">
-        {filteredExhibitions.length === 0 && (
+        {filteredExhibitions.length === 0 && yesterdayVideos.length === 0 && (
           <p className="gallery-empty">
             {activeTimeline === "Tomorrow" && activeCategory === "All"
               ? "Future concepts coming soon."
@@ -202,9 +219,9 @@ export default function ExhibitionsPage() {
           </Link>
         ))}
 
-        {activeTimeline === "Yesterday" &&
-          (activeCategory === "All" || activeCategory === "Advertising") && (
+        {yesterdayVideos.map(({ title, file, tagline, description, category }) => (
           <article
+            key={file}
             className="christmas-gift-video"
             style={{
               background: "#0b1423",
@@ -215,17 +232,14 @@ export default function ExhibitionsPage() {
               overflow: "hidden"
             }}
           >
-            <video
-              src="/advertisements/Christmas%20gift%20AI%20Animation%20advertisment.mp4"
-              controls
-              playsInline
-              preload="metadata"
-              aria-label="Christmas Gift AI Animated Advertisement"
-              style={{
-                width: "100%",
-                maxHeight: "500px",
-                background: "#050b18",
-                borderRadius: "8px"
+            <CampaignVideo
+              title={title}
+              file={file}
+              onPlay={(event) => {
+                document.querySelectorAll(".campaign-video-visual video")
+                  .forEach(video => {
+                    if (video !== event.currentTarget) video.pause();
+                  });
               }}
             />
             <h2 style={{
@@ -233,12 +247,19 @@ export default function ExhibitionsPage() {
               fontFamily: "Georgia, serif",
               marginTop: "20px"
             }}>
-              Christmas Gift
+              {title}
             </h2>
-            <p>AI Animated Advertisement</p>
-            <small>Advertising</small>
+            <p style={{
+              color: "#c5a059",
+              fontStyle: "italic",
+              lineHeight: 1.5,
+              margin: "10px 0"
+            }}>{tagline}</p>
+            <p>{description}</p>
+            <small>{category}</small>
           </article>
-        )}
+        ))}
+
       </section>
 
       {/* THE UNWRITTEN FUTURE */}
