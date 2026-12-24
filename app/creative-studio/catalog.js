@@ -1,4 +1,5 @@
 import { exhibitions } from "../../data/exhibitions";
+import { marketingCampaigns } from "../../data/marketingCampaigns";
 import { nefertitiChapters } from "../../data/nefertitiChapters";
 import { glamourChapters } from "../../data/glamourChapters";
 import { joyfulCottageChapters } from "../../data/joyfulCottageChapters";
@@ -50,5 +51,23 @@ export const collections = [
   { name: 'Website Development', works: select(['museum-of-digital-infinity', 'probrandz-photography', 'joyful-cottage', 'memory-loom']) },
   { name: 'AI Cinematic Films', works: select(['luxury-resort']) },
   { name: 'Brand & Visual Design', works: select(['nefertiti-royale', 'glamour-dubai', 'blue-sapphire']) },
+  {
+    name: 'Digital Marketing',
+    works: marketingCampaigns.map(campaign => ({
+      slug: campaign.slug,
+      title: campaign.title,
+      description: campaign.overview,
+      status: 'Independent Concept Campaign',
+      categories: ['Digital Marketing'],
+      cover: campaign.image,
+      href: '/digital-marketing/' + campaign.slug,
+      media: [
+        { image: campaign.image, label: 'Social Media Artwork' },
+        ...(campaign.video ? [
+          { video: campaign.video, label: 'Promotional Film' }
+        ] : [])
+      ]
+    }))
+  },
   { name: 'Museum Exhibitions', works: projects },
 ];

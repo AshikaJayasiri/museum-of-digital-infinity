@@ -38,6 +38,7 @@ export default function RecruiterOverview() {
           <Link href="/about">About</Link>
           <Link href="/exhibitions">Exhibitions</Link>
           <Link href="/motion-gallery">Motion Gallery</Link>
+          <Link href="/digital-marketing">Digital Marketing</Link>
           <Link href="/creative-studio">Creative Studio</Link>
         </nav>
       </header>
@@ -46,7 +47,7 @@ export default function RecruiterOverview() {
         <h1>Ashika N. Jayasiri</h1>
         <h2>AI Creative Technologist</h2>
         <p className="about-location">Dubai, United Arab Emirates</p>
-        <p>My work brings together AI-assisted film production, brand identity and responsive web development.</p>
+        <p>My work brings together AI-assisted film production, brand identity, responsive web development and creative digital marketing strategies.</p>
         <div className="about-actions">
           <a href="mailto:ashikanuwanthi.jayasiri@gmail.com">Contact Me ↗</a>
           <a href="https://www.linkedin.com/in/ashika-jayasiri/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -55,6 +56,7 @@ export default function RecruiterOverview() {
           <a href="tel:+971501966441">Call · +971 50 196 6441</a>
           <Link href="/exhibitions">Explore Exhibitions →</Link>
           <Link href="/motion-gallery">Watch Motion Gallery →</Link>
+          <Link href="/digital-marketing">Explore Marketing Campaigns →</Link>
         </div>
       </section>
       <section className="about-section">
@@ -73,7 +75,17 @@ export default function RecruiterOverview() {
         </div>
       </section>
       <section className="about-section">
-        <h2>Core Expertise</h2>
+        <h2>Digital Marketing &amp; Social Media Campaigns</h2>
+          <p>
+            Five independent concept campaigns exploring luxury real estate,
+            fragrance, watches, photography and personal branding through
+            AI-assisted creative production, social media copywriting,
+            audience positioning and proposed content calendars.
+          </p>
+          <div className="about-actions">
+            <Link href="/digital-marketing">View Campaign Collection →</Link>
+          </div>
+          <h2>Core Expertise</h2>
         <p>{expertise.map(item => item.title === "Marketing Automation"
           ? "Marketing Automation (exploring)" : item.title).join(" · ")}</p>
         <h2>Tools &amp; Technologies</h2>

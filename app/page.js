@@ -2,59 +2,75 @@
 "use client";
 
 import WelcomeEntrance from "./WelcomeEntrance";
+import CinematicShowcase from "./CinematicShowcase";
 
 import { useEffect, useRef, useState } from "react";
 
-function IntroductionFilm() {
+function IntroductionFilm({ filmRef, onComplete }) {
   const dialog = useRef(null);
   const video = useRef(null);
 
-  function openFilm() {
-    dialog.current.showModal();
-    video.current.play().catch(() => {
-      // Native controls remain available if the browser requires another tap.
-    });
-  }
+  useEffect(() => {
+    filmRef.current = () => {
+      if (!dialog.current || !video.current) {
+        onComplete();
+        return;
+      }
 
-  function stopFilm() {
-    video.current.pause();
-    video.current.currentTime = 0;
+      if (!dialog.current.open) {
+        dialog.current.showModal();
+      }
+
+      video.current.play().catch(() => {
+        // Native controls allow manual playback if required.
+      });
+    };
+
+    return () => {
+      filmRef.current = null;
+    };
+  }, [filmRef, onComplete]);
+
+  function finishFilm() {
+    video.current?.pause();
+
+    if (dialog.current?.open) {
+      dialog.current.close();
+    }
+
+    onComplete();
   }
 
   return (
-    <>
-      <button className="film-trigger" aria-haspopup="dialog" onClick={openFilm}>
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" />
-          <path d="M10 7.5v9l7-4.5z" fill="currentColor" />
-        </svg>
-        Watch Introduction Film
-      </button>
-      <dialog
-        ref={dialog}
-        className="film-dialog"
-        aria-label="Museum Introduction Film"
-        onClose={stopFilm}
-      >
-        <button
-          className="film-close"
-          aria-label="Close introduction film"
-          onClick={() => dialog.current.close()}
-        >
-          <span aria-hidden="true">×</span>
+    <dialog
+      ref={dialog}
+      className="intro-journey-dialog"
+      aria-label="Museum Introduction Film"
+      onCancel={(event) => {
+        event.preventDefault();
+        finishFilm();
+      }}
+    >
+      <div className="intro-journey-actions">
+        <button type="button" onClick={finishFilm} aria-label="Close introduction and enter museum" title="Continue to Museum">
+          ×
         </button>
-        <figure>
-          <video
-            ref={video}
-            src="/videos/museum-introduction.mp4"
-            controls
-            playsInline
-            preload="none"
-          />
-          <figcaption>AI Digital Host · Ashika Jayasiri</figcaption>
-        </figure>
-      </dialog>
-    </>
+      </div>
+
+      <figure>
+        <video
+          ref={video}
+          src="/videos/museum-introduction.mp4"
+          controls
+          playsInline
+          preload="none"
+          onEnded={finishFilm}
+        />
+        <figcaption>
+          AI Digital Host · Ashika Jayasiri
+        </figcaption>
+      </figure>
+    </dialog>
   );
 }
 
@@ -63,6 +79,7 @@ export default function Home() {
   const [appearance, setAppearance] = useState(null);
   const [entranceStage, setEntranceStage] = useState("exterior");
   const [welcomeComplete, setWelcomeComplete] = useState(false);
+  const filmRef = useRef(null);
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("view") === "museum") {
@@ -128,13 +145,27 @@ export default function Home() {
     setEntranceStage("exterior");
   }
 
+  function completeWelcome() {
+    setWelcomeComplete(true);
+    window.scrollTo(0, 0);
+  }
+
   if (!welcomeComplete) {
     return (
-      <WelcomeEntrance onEnter={() => {
-        setWelcomeComplete(true);
-        window.scrollTo(0, 0);
-      }}>
-        <IntroductionFilm />
+      <WelcomeEntrance
+        onEnter={() => {
+          if (filmRef.current) {
+            filmRef.current();
+          } else {
+            completeWelcome();
+          }
+        }}
+
+      >
+        <IntroductionFilm
+          filmRef={filmRef}
+          onComplete={completeWelcome}
+        />
       </WelcomeEntrance>
     );
   }
@@ -157,6 +188,7 @@ export default function Home() {
           <a href="/exhibitions?era=today">Today</a>
           <a href="/exhibitions?era=tomorrow">Tomorrow</a>
           <a href="/motion-gallery">Motion Gallery</a>
+          <a href="/digital-marketing">Digital Marketing</a>
           <a href="/creative-studio">Creative Studio</a>
           <a href="/about">About</a>
           <a href="/recruiters">Recruiters</a>
@@ -229,9 +261,9 @@ export default function Home() {
                 className="enter-button"
                 onClick={enterMuseum}
               >
-                Enter the Museum →
+                Let's Explore the Museum →
               </button>
-              <IntroductionFilm />
+
             </div>
 
           </div>
@@ -244,30 +276,7 @@ export default function Home() {
         )}
 
         {entranceStage === "entrance" && (
-          <div className="entrance-content">
-
-            <p className="entrance-eyebrow">
-              YOUR JOURNEY BEGINS
-            </p>
-
-            <h2>Welcome to the Museum of Digital Infinity</h2>
-
-            <div className="entrance-actions">
-
-              <a href="/exhibitions" className="enter-button">
-                Explore the Museum →
-              </a>
-
-              <button
-                className="return-button"
-                onClick={returnOutside}
-              >
-                ← Return Outside
-              </button>
-
-            </div>
-
-          </div>
+          <CinematicShowcase />
         )}
 
         <div className="experience-label">

@@ -10,7 +10,7 @@ export default function CreativeHost() {
   useEffect(() => {
     const canvas = overlay.current;
     const studio = canvas.closest("[data-paused]");
-    const eligible = matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const eligible = matchMedia("(prefers-reduced-motion: no-preference)");
     let session;
     function sync() {
       session?.abort();

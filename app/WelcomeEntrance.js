@@ -21,7 +21,8 @@ export default function WelcomeEntrance({ onEnter, children }) {
         <nav>
           <a href="/about">About</a>
           <a href="mailto:ashikanuwanthi.jayasiri@gmail.com">Say Hello</a>
-          <a href="/recruiters">Recruiters</a>
+          <a href="/digital-marketing">Digital Marketing</a>
+            <a href="/recruiters">Recruiters</a>
         </nav>
       </header>
 
@@ -51,9 +52,7 @@ export default function WelcomeEntrance({ onEnter, children }) {
       </section>
 
       <footer className={styles.footer}>
-        <button onClick={onEnter}>
-          Skip Introduction →
-        </button>
+
 
         <div className={styles.controls}>
           <a href="/exit">Exit Museum</a>

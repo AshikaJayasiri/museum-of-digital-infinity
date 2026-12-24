@@ -1,0 +1,180 @@
+.cinema {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 88svh;
+  min-height: 440px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #05080e;
+  color: #f5efe4;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1.4s ease,
+    visibility 1.4s;
+  overflow: hidden;
+}
+
+.slide.visible {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+.backdrop {
+  position: absolute;
+  inset: -5%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) brightness(.42);
+}
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.visible .artwork {
+  animation: cinematicMovement 6s ease-out both;
+}
+
+@keyframes cinematicMovement {
+  from { transform: scale(.97); }
+  to { transform: scale(1); }
+}
+
+.cinema[data-paused="true"] .artwork {
+  animation-play-state: paused;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.55),
+    transparent 23%,
+    transparent 65%,
+    rgba(0,0,0,.85)
+  );
+}
+
+.brand {
+  position: absolute;
+  z-index: 3;
+  top: 28px;
+  left: 20px;
+  right: 20px;
+  text-align: center;
+  color: #ead4a7;
+  font-size: 11px;
+  letter-spacing: .25em;
+}
+
+.identity {
+  position: absolute;
+  bottom: 9%;
+  left: 5%;
+  right: 5%;
+  text-align: center;
+}
+
+.identity p {
+  color: #dfc38e;
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.identity h2 {
+  font-size: clamp(28px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+  text-shadow: 0 3px 24px #000;
+}
+
+.progress {
+  position: absolute;
+  z-index: 4;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+}
+
+.progress span {
+  width: 22px;
+  height: 2px;
+  background: rgba(255,255,255,.3);
+}
+
+.progress span.selected {
+  background: #d7b779;
+}
+
+.motion {
+  position: absolute;
+  z-index: 5;
+  bottom: 16px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(215,183,121,.6);
+  color: #ead4a7;
+  background: rgba(5,8,14,.6);
+  cursor: pointer;
+}
+
+.motion:focus-visible {
+  outline: 2px solid #ead4a7;
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .cinema {
+    height: 75svh;
+    min-height: 400px;
+  }
+
+  .brand {
+    font-size: 9px;
+    letter-spacing: .14em;
+  }
+
+  .identity p {
+    font-size: 10px;
+  }
+
+  .identity {
+    bottom: 12%;
+  }
+
+  .progress span {
+    width: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+
+  .visible .artwork {
+    animation: none;
+  }
+}

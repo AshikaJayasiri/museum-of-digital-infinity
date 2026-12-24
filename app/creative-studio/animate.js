@@ -119,7 +119,21 @@ export async function startRig(canvas, original, signal) {
     return Math.sign(d)*Math.min(1,Math.max(0,(Math.abs(d)-.04)/.30));
   }
   function follow(e) {
-    if(e.pointerType==='touch') return;
+    if(e.pointerType==='touch'){
+      if(!e.isPrimary || e.buttons===0) return;
+      const rect=canvas.getBoundingClientRect();
+      if(!rect.width || !rect.height) return;
+      if(e.clientX<rect.left || e.clientX>rect.right ||
+         e.clientY<rect.top || e.clientY>rect.bottom){
+        reset();
+        return;
+      }
+      outside=false;
+      horizontal.target=axis((e.clientX-rect.left)/rect.width);
+      vertical.target=axis((e.clientY-rect.top)/rect.height);
+      wake();
+      return;
+    }
     outside=false;
     horizontal.target=axis(e.clientX/innerWidth);
     vertical.target=axis(e.clientY/innerHeight);
@@ -135,6 +149,15 @@ export async function startRig(canvas, original, signal) {
   }
   const options={signal,passive:true,capture:true};
   window.addEventListener('pointermove',follow,options);
+  window.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch') follow(e);
+  },options);
+  window.addEventListener('pointerup',e=>{
+    if(e.pointerType==='touch') reset();
+  },options);
+  window.addEventListener('pointercancel',e=>{
+    if(e.pointerType==='touch') reset();
+  },options);
   window.addEventListener('pointerout',e=>{if(!e.relatedTarget)reset()},options);
   window.addEventListener('blur',reset,options);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()},options);
