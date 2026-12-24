@@ -120,7 +120,7 @@ export async function startRig(canvas, original, signal) {
   }
   function follow(e) {
     if(e.pointerType==='touch'){
-      if(!e.isPrimary || e.buttons===0) return;
+      if(!e.isPrimary) return;
       const rect=canvas.getBoundingClientRect();
       if(!rect.width || !rect.height) return;
       if(e.clientX<rect.left || e.clientX>rect.right ||
@@ -148,6 +148,15 @@ export async function startRig(canvas, original, signal) {
     wake();
   }
   const options={signal,passive:true,capture:true};
+  canvas.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'){
+      try {
+        canvas.setPointerCapture(e.pointerId);
+      } catch {}
+      follow(e);
+    }
+  },options);
+
   window.addEventListener('pointermove',follow,options);
   window.addEventListener('pointerdown',e=>{
     if(e.pointerType==='touch') follow(e);
