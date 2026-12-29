@@ -3,3 +3,22 @@
 .kicker{color:#d9b773;letter-spacing:.16em;font-size:11px}.header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.header{border-bottom:1px solid #d9b77344;padding-bottom:20px;margin-bottom:24px}.header>div:last-child,.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .root a{color:#d9b773}.root button{border:1px solid #b69b6b;background:#121e30;color:#f1eee8;cursor:pointer;border-radius:6px;padding:10px 14px;font:inherit}.root button:disabled{opacity:.5;cursor:not-allowed}.root .primary{background:#d9b773;color:#08101c;font-weight:700}.root :focus-visible{outline:2px solid #d9b773;outline-offset:3px}.root input,.root textarea,.root select{width:100%;background:#08101b;color:#f1eee8;border:1px solid #34465d;border-radius:6px;font:inherit;padding:10px}.root label{display:grid;gap:5px;color:#d6dce7;margin:14px 0}.root textarea{resize:vertical}.login,.editor,.sidebar{background:#111d2d;border:1px solid #34465d;border-radius:10px;padding:clamp(16px,3vw,26px)}.login{max-width:460px;margin:50px auto}.workspace{display:grid;grid-template-columns:minmax(200px,290px) minmax(0,1fr);gap:20px;align-items:start}.sidebar{display:grid;gap:10px}.sidebar .project{display:grid;gap:3px;text-align:left}.sidebar .project[aria-current=true]{border-color:#d9b773;background:#233248}.sidebar .project small,.muted{color:#b0bed0;font-size:13px}.editor{min-width:0}.file{border-bottom:1px solid #34465d;padding-bottom:10px}.file>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.status{color:#d9b773;text-transform:uppercase;font-size:13px}.actions{position:sticky;bottom:0;background:#111d2d;padding:18px 0;margin-top:16px;border-top:1px solid #34465d;z-index:3}.error,.message{padding:12px 15px;border-radius:6px;border:1px solid #e18e8e;background:#39202a;color:#ffe0e0}.message{border-color:#74c9a7;background:#17332c;color:#b8f3d4}
 @media(max-width:760px){.workspace{grid-template-columns:1fr}.actions{position:static}}
+
+/* Accessible drop targets retain a standard file picker for keyboard and mobile. */
+.root .dropZone{display:grid;gap:7px;border:1px dashed #687d96;border-radius:9px;background:#0b1525;padding:17px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.root .dropZone[data-hover=true]{border:2px dashed #d9b773;background:#243347;padding:16px}
+.root .dropZone[data-disabled=true]{opacity:.6;cursor:not-allowed}
+.root .dropZone strong{color:#f1eee8;text-align:left}
+.dropHint{color:#d9b773;font-weight:600;font-size:18px;padding:9px 0 0}
+.root .dropZone input{max-width:100%;margin-top:5px;text-align:left}
+.root .dropZone input::file-selector-button{border:1px solid #b69b6b;border-radius:5px;background:#17263a;color:#f1eee8;padding:7px 10px;margin-right:10px;cursor:pointer}
+.root .dropZone input:disabled::file-selector-button{cursor:not-allowed}
+.attachment{padding:4px 0 8px}
+.fileSaved,.uploadStatus,.fileError{overflow-wrap:anywhere;font-size:14px}
+.fileSaved{color:#a1e9c9}
+.fileSaved small{display:block;color:#b0bed0}
+.uploadStatus{color:#d9b773}
+.fileError{color:#ffc9c9;background:#39202a;border:1px solid #e18e8e;border-radius:6px;padding:9px}
+/* The chosen name is shown in upload feedback, not in the reset native input. */
+.root .dropZone input[type=file]{color:transparent}
+.group{border:1px solid #34465d;border-radius:9px;padding:16px;margin:18px 0;min-width:0}.group legend{color:#d9b773;font-size:19px;padding:0 8px}.galleryRow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px;border:1px solid #34465d;border-radius:8px;margin:10px 0}.galleryRow img{max-width:200px;max-height:160px;object-fit:contain}.galleryActions{display:flex;flex-wrap:wrap;gap:8px}
