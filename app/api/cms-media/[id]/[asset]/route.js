@@ -1,4 +1,4 @@
-import { assetFields, cmsConfig, readPublished, signAsset, validId } from '../../../../../lib/museum-cms';
+import { assetFields, cmsConfig, readPublished, readGalleryChild, signAsset, validId } from '../../../../../lib/museum-cms';
 import {cleanGallery} from '../../../../../lib/case-study';
 const mime={cover:'image/*',video:'video/*',pdf:'application/pdf',excel:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',csv:'text/csv'};
 const ext={cover:'webp',video:'mp4',pdf:'pdf',excel:'xlsx',csv:'csv'};
@@ -7,9 +7,11 @@ export async function GET(request,{params}){
  const gallery=asset.startsWith('gallery-');
  if(!validId(id)||(!gallery&&!Object.hasOwn(assetFields,asset)))return new Response('Not found',{status:404});
  const [p]=await readPublished(null,id),config=cmsConfig();
- const path=gallery?cleanGallery(id,p?.gallery).find(g=>g.path.split('/')[1]===asset.slice(8))?.path:p?.[assetFields[asset]];
- if(!config||!path||!path.startsWith(id+'/'))return new Response('Not found',{status:404});
+ const item=gallery?cleanGallery(id,p?.gallery).find(g=>g.path.split('/')[1]===asset.slice(8)):null;
+ const path=gallery?item?.path:p?.[assetFields[asset]];
+ if(!config||!path||!path.startsWith((item?.childId||id)+'/'))return new Response('Not found',{status:404});
  try{
+  if(item?.childId){const child=await readGalleryChild(id,item.childId,config);if(!child||child.cover_path!==path)return new Response('Not found',{status:404});}
   const u=await signAsset(path,config,null);
   const q=new URL(request.url).searchParams;
   if(q.has('preview')&&['csv','excel'].includes(asset)){

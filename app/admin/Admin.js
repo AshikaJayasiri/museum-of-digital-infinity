@@ -5,7 +5,8 @@ import CaseEditor from './CaseEditor';
 import {CaseStudySections} from '../portfolio/CaseStudySections';
 import {marketingCampaigns} from '../../data/marketingCampaigns';
 import {legacyDraft,legacy,cleanCase,cleanGallery} from '../../lib/case-study';
-import {sections,assetFields,encodePath,rest,safeHttps,signAsset} from '../../lib/museum-cms';
+import {decodeRecord,encodeRecord,isGalleryRecord,listQuery,galleryTitle,legacyIds,statusIds} from '../../lib/cms-records';
+import {sections,assetFields,encodePath,rest,safeHttps,signAsset,readGalleryChild} from '../../lib/museum-cms';
 const blank={section:'research',title:'',summary:'',details:'',live_url:'',status:'draft',chart_title:'',chart_unit:'',chart_source:'',chart_data:[]};
 const specs={
  cover:{name:'Cover image',extensions:['jpg','jpeg','png','webp'],mimes:['image/jpeg','image/jpeg','image/png','image/webp']},
@@ -16,7 +17,7 @@ const specs={
 };
 function chartRows(text){if(!text.trim())return [];const rows=text.split(/\r?\n/).filter(s=>s.trim());if(rows.length>30)throw Error('Maximum 30 chart rows.');return rows.map(s=>{const i=s.lastIndexOf(',');const label=s.slice(0,i).trim(),value=Number(s.slice(i+1).trim());if(i<1||!label||!s.slice(i+1).trim()||!Number.isFinite(value)||value<0||label.length>100)throw Error('Use label,value (non-negative numeric value), one per line.');return {label,value}})}
 export default function Admin({config}){
- const [preview,setPreview]=useState(null),[v2,setV2]=useState(false);
+ const [preview,setPreview]=useState(null),[v2,setV2]=useState(true);
  const [fileState,setFileState]=useState({}),[fileNames,setFileNames]=useState({}),[hover,setHover]=useState(null);
  const actionLock=useRef(false);
  function fileFeedback(kind,value){setFileState(previous=>({...previous,[kind]:value}))}
@@ -28,19 +29,44 @@ export default function Admin({config}){
   try{await fn()}catch(e){const msg=e.message==='CMS request failed (401)'?'Session expired. Save your text locally, sign out and sign in again.':e.message||'Request failed.';setError(msg);onError?.(msg)}
   finally{actionLock.current=false;setBusy(false)}
  }
- async function load(token){const r=await rest('/rest/v1/cms_projects?select=*&order=updated_at.desc&limit=500',config,{token});setList(await r.json());try{await rest('/rest/v1/cms_projects?select=case_study,gallery,legacy_slug&limit=1',config,{token});setV2(true)}catch{setV2(false)}}
+ async function load(token){const q=listQuery({select:'*',order:'updated_at.desc',limit:'500'});const r=await rest('/rest/v1/cms_projects?'+q,config,{token});setList((await r.json()).filter(p=>!isGalleryRecord(p)).map(decodeRecord));setV2(true)}
  async function login(e){e.preventDefault();await action(async()=>{const r=await rest('/auth/v1/token?grant_type=password',config,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});const s=await r.json();if(!s.access_token)throw Error('Login failed');const check=await rest('/rest/v1/rpc/cms_is_admin',config,{token:s.access_token,method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(await check.json()!==true)throw Error('This account is not an approved Museum administrator.');await load(s.access_token);setSession(s.access_token);setPw('');setMessage('Signed in.')});setPw('')}
  function edit(p){setFileState({});setHover(null);setPreview(null);setEditor({...p,case_study:p.case_study||{},gallery:p.gallery||[]});setChartText((p.chart_data||[]).map(x=>x.label+','+x.value).join('\n'));setMessage('');setError('')}
  function field(n,v){setPreview(null);setEditor(p=>({...p,[n]:v}))}
- async function save(status){
-  const p=editor;if(!p.title.trim())throw Error('A title is required.');const live=p.live_url?.trim()?safeHttps(p.live_url.trim()):null;if(p.live_url?.trim()&&!live)throw Error('Use a valid HTTPS website URL.');
+ async function setGalleryStatus(parentId,gallery,status){
+  // Update parent and its validated gallery children in one database statement.
+  const children=gallery.filter(g=>g.childId);
+  for(const g of children){const child=await readGalleryChild(parentId,g.childId,config,session);if(!child||child.cover_path!==g.path)throw Error('A gallery image could not be verified. Refresh or replace it before publishing.');}
+  const ids=statusIds(parentId,gallery),q=new URLSearchParams({id:'in.('+ids.join(',')+')'});
+  const r=await rest('/rest/v1/cms_projects?'+q,config,{token:session,method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({status,updated_at:new Date().toISOString()})});
+  const rows=await r.json();if(rows.length!==ids.length||rows.some(x=>x.status!==status))throw Error('Not all project records were updated. Refresh projects before trying again.');
+  return decodeRecord(rows.find(x=>x.id===parentId));
+ }
+ async function save(status,source=editor){
+  const p=source;if(!p.title.trim())throw Error('A title is required.');if(isGalleryRecord({title:p.title.trim()}))throw Error('Choose a different project title.');
+  const live=p.live_url?.trim()?safeHttps(p.live_url.trim()):null;if(p.live_url?.trim()&&!live)throw Error('Use a valid HTTPS website URL.');
   const chart_data=chartRows(chartText);if(chart_data.length&&(!p.chart_title?.trim()||!p.chart_source?.trim()))throw Error('Charts require a title and source.');
-  const data={section:p.section,title:p.title.trim(),summary:p.summary||'',details:p.details||'',live_url:live,chart_title:p.chart_title||'',chart_unit:p.chart_unit||'',chart_source:p.chart_source||'',chart_data,status,updated_at:new Date().toISOString()};
-  if(v2){data.case_study=cleanCase(p.section,p.case_study);data.gallery=cleanGallery(p.id,p.gallery);data.legacy_slug=p.legacy_slug||null;}
+  const id=p.id||legacyIds[p.legacy_slug]||crypto.randomUUID(),gallery=cleanGallery(id,p.gallery);
+  const data={section:p.section,title:p.title.trim(),summary:p.summary||'',details:p.details||'',live_url:live,chart_title:p.chart_title||'',chart_unit:p.chart_unit||'',chart_source:p.chart_source||'',chart_data:encodeRecord({chart_data,case_study:cleanCase(p.section,p.case_study),gallery,legacy_slug:p.legacy_slug||null}),status:p.status==='published'&&status==='published'?'published':'draft',updated_at:new Date().toISOString()};
   if(status==='published'&&!p.summary.trim())throw Error('A public project requires a short summary.');
-  if(p.id){for(const f of Object.values(assetFields))data[f]=p[f]||null;}
-  const r=await rest('/rest/v1/cms_projects'+(p.id?'?id=eq.'+p.id:''),config,{token:session,method:p.id?'PATCH':'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(data)});
-  const saved=(await r.json())[0];if(!saved)throw Error('Project not saved. Check permissions.');edit(saved);await load(session);setMessage(status==='published'?'Published — visible in Museum.':status==='archived'?'Archived — removed from the public listings.':'Draft saved.');return saved;
+  if(p.id){for(const f of Object.values(assetFields))data[f]=p[f]||null;}else data.id=id;
+  let expected=p.status;
+  if(p.id){
+    const current=await (await rest('/rest/v1/cms_projects?id=eq.'+id,config,{token:session})).json(),prior=decodeRecord(current[0]);
+    if(!prior||prior.status!==p.status)throw Error('Project status changed. Refresh projects before editing.');
+    if(p.status==='published'){
+     const priorGallery=cleanGallery(id,prior.gallery);
+     if(JSON.stringify(priorGallery)!==JSON.stringify(gallery))throw Error('Unpublish the project before editing gallery images.');
+     if(status!=='published'){
+      await setGalleryStatus(id,priorGallery,'draft');
+      expected='draft';setEditor(old=>({...old,status:'draft'}));
+     }
+    }
+  }
+  const r=await rest('/rest/v1/cms_projects'+(p.id?'?id=eq.'+p.id+'&status=eq.'+expected:''),config,{token:session,method:p.id?'PATCH':'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(data)});
+  let saved=decodeRecord((await r.json())[0]);if(!saved)throw Error('Project not saved. Check permissions.');
+  if(status!==saved.status){edit(saved);saved=await setGalleryStatus(id,gallery,status);}
+  edit(saved);await load(session);setMessage(status==='published'?'Published — visible in Museum.':status==='archived'?'Archived — removed from public listings.':'Draft saved.');return saved;
  }
  async function upload(kind,files){
   if(!files?.length||actionLock.current)return;
@@ -62,7 +88,7 @@ export default function Admin({config}){
    const r=await rest('/rest/v1/cms_projects?id=eq.'+project.id+'&status=neq.published',config,{token:session,method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({[assetField]:path,updated_at:new Date().toISOString()})});
    const saved=(await r.json())[0];if(!saved||saved[assetField]!==path)throw Error('File uploaded but could not be attached. Check project permissions and status.');
    setFileNames(previous=>({...previous,[path]:file.name}));
-   field(assetField,path);setList(previous=>previous.map(p=>p.id===saved.id?saved:p));
+   field(assetField,path);setList(previous=>previous.map(p=>p.id===saved.id?decodeRecord(saved):p));
    fileFeedback(kind,{phase:'saved',name:file.name});
    setMessage(spec.name+' attached and saved privately. Save draft for other text edits.');
   },msg=>fileFeedback(kind,{phase:'error',name:file.name,message:msg}));
@@ -71,7 +97,7 @@ export default function Admin({config}){
  async function uploadGallery(files,replaceIndex=null){
   if(!files?.length||actionLock.current)return;
   await action(async()=>{
-    if(!v2||editor.status==='published')throw Error('Enable CMS V2 and save as draft first.');
+    if(!v2||editor.status==='published')throw Error('Save as draft before editing the gallery.');
     if(!editor.title.trim())throw Error('Enter a project title first.');
     const existing=editor.gallery||[];
     if(replaceIndex!==null&&files.length!==1)throw Error('Choose one replacement image.');
@@ -80,15 +106,19 @@ export default function Admin({config}){
     const project=editor.id?editor:await save('draft');
     const updated=[...existing];
     for(const f of files){
-      const ext=f.name.split('.').pop().toLowerCase(),path=project.id+'/'+crypto.randomUUID()+'.'+ext;
+      const ext=f.name.split('.').pop().toLowerCase(),childId=crypto.randomUUID(),path=childId+'/'+crypto.randomUUID()+'.'+ext;
       fileFeedback('gallery',{phase:'uploading',name:f.name});
+      // Child remains private until the project and all attached children publish together.
+      const create=await rest('/rest/v1/cms_projects',config,{token:session,method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({id:childId,section:project.section,title:galleryTitle(project.id),status:'draft'})});
+      if(!(await create.json())[0])throw Error('Could not create a private image record.');
       await rest('/storage/v1/object/museum-cms/'+encodePath(path),config,{token:session,method:'POST',headers:{'Content-Type':specs.cover.mimes[specs.cover.extensions.indexOf(ext)],'x-upsert':'false'},body:f});
-      const item={path,name:f.name.slice(0,160),caption:replaceIndex===null?'':updated[replaceIndex]?.caption||''};
+      const attach=await rest('/rest/v1/cms_projects?id=eq.'+childId+'&status=eq.draft',config,{token:session,method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({cover_path:path,updated_at:new Date().toISOString()})});
+      if((await attach.json())[0]?.cover_path!==path)throw Error('Could not attach the private image.');
+      const item={path,childId,name:f.name.slice(0,160),caption:replaceIndex===null?'':updated[replaceIndex]?.caption||''};
       if(replaceIndex===null)updated.push(item);else updated[replaceIndex]=item;
     }
-    const r=await rest('/rest/v1/cms_projects?id=eq.'+project.id+'&status=neq.published',config,{token:session,method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({gallery:cleanGallery(project.id,updated),updated_at:new Date().toISOString()})});
-    const saved=(await r.json())[0];if(!saved)throw Error('Images uploaded but could not be attached.');
-    field('gallery',saved.gallery);setList(previous=>previous.map(p=>p.id===saved.id?saved:p));fileFeedback('gallery',{phase:'saved'});setMessage('Product images attached privately.');
+    await save('draft',{...project,...editor,id:project.id,gallery:updated});
+    fileFeedback('gallery',{phase:'saved'});setMessage('Product images attached privately. Publish when ready.');
   },msg=>fileFeedback('gallery',{phase:'error',message:msg}));
  }
  function dropFile(e,kind){
@@ -107,12 +137,12 @@ export default function Admin({config}){
     <button disabled={busy} onClick={()=>action(()=>load(session))}>Refresh projects</button>
     <p className={css.muted}>{list.length} CMS projects · Original source files remain unchanged.</p>
     {v2&&<><h3>Original campaigns</h3>{marketingCampaigns.filter(c=>filter==='all'||filter==='creative').map(c=><button disabled={busy} key={c.slug} className={css.project} onClick={()=>edit(list.find(p=>p.legacy_slug===c.slug)||legacyDraft(c))}>{c.title}<small>Edit existing campaign</small></button>)}</>}
-    {!v2&&<p className={css.muted}>CMS V2 database setup is required for case study fields and galleries. Standard media uploads remain available.</p>}
+    
     {list.filter(p=>!p.legacy_slug&&(filter==='all'||p.section===filter)).map(p=><button disabled={busy} className={css.project} key={p.id} onClick={()=>edit(p)} aria-current={editor?.id===p.id?'true':undefined}><strong>{p.title}</strong><small>{sections[p.section]?.title} · {p.status}</small></button>)}
   </aside>
   <section className={css.editor}>{!editor?<><h2>Choose or create a project</h2><p>Manage new research, creative campaigns and website projects individually.</p></>:<>
     <div className={css.row}><h2>{editor.id?'Edit project':'New project'}</h2><span className={css.status}>{editor.status}</span></div>
-    <label>Collection<select disabled={busy||!!editor.legacy_slug} value={editor.section} onChange={e=>field('section',e.target.value)}>{Object.entries(sections).map(([k,v])=><option key={k} value={k}>{v.title}</option>)}</select></label>
+    <label>Collection<select disabled={busy||!!editor.legacy_slug||!!editor.gallery?.length} value={editor.section} onChange={e=>field('section',e.target.value)}>{Object.entries(sections).map(([k,v])=><option key={k} value={k}>{v.title}</option>)}</select></label>
     <label>Title<input disabled={busy} maxLength={160} value={editor.title} onChange={e=>field('title',e.target.value)}/></label>
     <label>Short summary<textarea disabled={busy} maxLength={600} rows={3} value={editor.summary} onChange={e=>field('summary',e.target.value)}/></label>
     <label>Project details<textarea disabled={busy} maxLength={20000} rows={9} value={editor.details} onChange={e=>field('details',e.target.value)}/></label>
