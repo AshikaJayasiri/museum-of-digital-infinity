@@ -1,4 +1,6 @@
 "use client";
+import {T as MuseumText} from "./LanguageSwitch";
+
 
 import { useState } from "react";
 import CreativeHost from "./creative-studio/CreativeHost";
@@ -17,34 +19,28 @@ export default function WelcomeEntrance({ onEnter, children }) {
       <div className={styles.shade} aria-hidden="true" />
 
       <header className={styles.header}>
-        <span>ASHIKA N. JAYASIRI</span>
+        <span><MuseumText>{"ASHIKA N. JAYASIRI"}</MuseumText></span>
         <nav>
-          <a href="/about">About</a>
-          <a href="mailto:ashikanuwanthi.jayasiri@gmail.com">Say Hello</a>
-          <a href="/digital-marketing">Digital Marketing</a>
-            <a href="/recruiters">Recruiters</a>
+          <a href="/about"><MuseumText>{"About"}</MuseumText></a>
+          <a href="mailto:ashikanuwanthi.jayasiri@gmail.com"><MuseumText>{"Say Hello"}</MuseumText></a>
+          <a href="/digital-marketing"><MuseumText>{"Digital Marketing"}</MuseumText></a>
+            <a href="/recruiters"><MuseumText>{"Recruiters"}</MuseumText></a>
         </nav>
       </header>
 
       <section className={styles.content}>
-        <p className={styles.eyebrow}>WELCOME TO THE</p>
+        <p className={styles.eyebrow}><MuseumText>{"WELCOME TO THE"}</MuseumText></p>
 
-        <h1>Museum of<br />Digital Infinity</h1>
+        <h1><MuseumText>{"Museum of"}</MuseumText><br /><MuseumText>{"Digital Infinity"}</MuseumText></h1>
 
-        <p className={styles.tagline}>
-          Beyond Time. Beyond Limits.
-        </p>
+        <p className={styles.tagline}><MuseumText>{"Beyond Time. Beyond Limits."}</MuseumText></p>
 
-        <p className={styles.philosophy}>
-          One Soul. Different Identities.
-        </p>
+        <p className={styles.philosophy}><MuseumText>{"One Soul. Different Identities."}</MuseumText></p>
 
         <button
           className={styles.enter}
           onClick={onEnter}
-        >
-          Enter the Museum →
-        </button>
+        ><MuseumText>{"Enter the Museum →"}</MuseumText></button>
 
         <div className={styles.film}>
           {children}
@@ -55,12 +51,12 @@ export default function WelcomeEntrance({ onEnter, children }) {
 
 
         <div className={styles.controls}>
-          <a href="/exit">Exit Museum</a>
+          <a href="/exit"><MuseumText>{"Exit Museum"}</MuseumText></a>
           <button
             aria-pressed={paused}
             onClick={() => setPaused(!paused)}
           >
-            {paused ? "▶ Resume Motion" : "Ⅱ Pause Motion"}
+            <MuseumText>{paused ? "▶ Resume Motion" : "Ⅱ Pause Motion"}</MuseumText>
           </button>
         </div>
       </footer>
@@ -68,3 +64,4 @@ export default function WelcomeEntrance({ onEnter, children }) {
     </main>
   );
 }
+

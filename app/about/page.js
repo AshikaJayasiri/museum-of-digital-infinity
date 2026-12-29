@@ -1,3 +1,5 @@
+
+import {T as MuseumText} from "../LanguageSwitch";
 import { expertise, tools } from "../../data/profile";
 import Link from "next/link";
 import "./about.css";
@@ -18,10 +20,10 @@ export default function AboutPage() {
           />
         </Link>
         <nav aria-label="About page navigation">
-          <Link href="/">Museum</Link>
-          <Link href="/exhibitions">Exhibitions</Link>
-          <Link href="/creative-studio">Creative Studio</Link>
-          <a href="mailto:ashikanuwanthi.jayasiri@gmail.com">Contact</a>
+          <Link href="/"><MuseumText>{"Museum"}</MuseumText></Link>
+          <Link href="/exhibitions"><MuseumText>{"Exhibitions"}</MuseumText></Link>
+          <Link href="/creative-studio"><MuseumText>{"Creative Studio"}</MuseumText></Link>
+          <a href="mailto:ashikanuwanthi.jayasiri@gmail.com"><MuseumText>{"Contact"}</MuseumText></a>
         </nav>
       </header>
 
@@ -34,108 +36,79 @@ export default function AboutPage() {
         </div>
 
         <div className="about-identity">
-          <p className="about-eyebrow">
-            THE CREATOR BEHIND THE MUSEUM
-          </p>
+          <p className="about-eyebrow"><MuseumText>{"THE CREATOR BEHIND THE MUSEUM"}</MuseumText></p>
 
-          <h1>Ashika N. Jayasiri</h1>
-          <h2>AI Creative Technologist</h2>
+          <h1><MuseumText>{"Ashika N. Jayasiri"}</MuseumText></h1>
+          <h2><MuseumText>{"AI Creative Technologist"}</MuseumText></h2>
 
-          <p className="about-location">
-            Based in Dubai, United Arab Emirates
-          </p>
+          <p className="about-location"><MuseumText>{"Based in Dubai, United Arab Emirates"}</MuseumText></p>
 
-          <p>
-            I bring creativity, technology and human
-            imagination together to create meaningful
-            digital experiences.
-          </p>
+          <p><MuseumText>{"I bring creativity, technology and human imagination together to create meaningful digital experiences."}</MuseumText></p>
 
-          <p>
-            My work explores artificial intelligence,
-            cinematic storytelling, brand identity,
-            web design and digital marketing.
-          </p>
+          <p><MuseumText>{"My work explores artificial intelligence, cinematic storytelling, brand identity, web design and digital marketing."}</MuseumText></p>
 
-          <p>
-            With a background in sales and a passion
-            for continuous learning, I am developing
-            digital solutions that connect businesses,
-            technology and people.
-          </p>
+          <p><MuseumText>{"With a background in sales and a passion for continuous learning, I am developing digital solutions that connect businesses, technology and people."}</MuseumText></p>
 
           <div className="about-actions">
-            <Link href="/recruiters">Recruiter Quick Overview</Link>
-            <Link href="/exhibitions">
-              Explore My Work
-            </Link>
+            <Link href="/recruiters"><MuseumText>{"Recruiter Quick Overview"}</MuseumText></Link>
+            <Link href="/exhibitions"><MuseumText>{"Explore My Work"}</MuseumText></Link>
             <a
               href="https://github.com/AshikaJayasiri"
               target="_blank"
               rel="noopener noreferrer"
-            >
-              GitHub Profile ↗
-            </a>
+            ><MuseumText>{"GitHub Profile ↗"}</MuseumText></a>
           </div>
         </div>
       </section>
 
       <section className="about-section">
-        <p className="about-eyebrow">MULTIDISCIPLINARY CREATIVITY</p>
-        <h2>Core Expertise</h2>
+        <p className="about-eyebrow"><MuseumText>{"MULTIDISCIPLINARY CREATIVITY"}</MuseumText></p>
+        <h2><MuseumText>{"Core Expertise"}</MuseumText></h2>
 
         <div className="about-expertise">
           {expertise.map((item) => (
             <article key={item.number}>
-              <span>{item.number}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+              <span><MuseumText>{item.number}</MuseumText></span>
+              <h3><MuseumText>{item.title}</MuseumText></h3>
+              <p><MuseumText>{item.description}</MuseumText></p>
             </article>
           ))}
         </div>
       </section>
 
       <section className="about-section">
-        <p className="about-eyebrow">MY CREATIVE TOOLKIT</p>
-        <h2>Tools & Technologies</h2>
+        <p className="about-eyebrow"><MuseumText>{"MY CREATIVE TOOLKIT"}</MuseumText></p>
+        <h2><MuseumText>{"Tools & Technologies"}</MuseumText></h2>
 
         <div className="about-tools">
           {tools.map((tool) => (
-            <span key={tool}>{tool}</span>
+            <span key={tool}><MuseumText>{tool}</MuseumText></span>
           ))}
         </div>
       </section>
 
       <section className="about-section about-philosophy">
-        <p className="about-eyebrow">MY CREATIVE PHILOSOPHY</p>
+        <p className="about-eyebrow"><MuseumText>{"MY CREATIVE PHILOSOPHY"}</MuseumText></p>
         <div className="about-infinity">∞</div>
-        <h2>One Soul. Different Identities.</h2>
-        <p>
-          Every project represents a different expression
-          of creativity. The museum brings these identities
-          together through one continuous journey of
-          exploration, learning and innovation.
-        </p>
+        <h2><MuseumText>{"One Soul. Different Identities."}</MuseumText></h2>
+        <p><MuseumText>{"Every project represents a different expression of creativity. The museum brings these identities together through one continuous journey of exploration, learning and innovation."}</MuseumText></p>
       </section>
 
       <section className="about-section about-connect">
-        <p className="about-eyebrow">THE NEXT CHAPTER</p>
-        <h2>Let's Create Something Extraordinary.</h2>
-        <p>
-          Open to creative career opportunities,
-          professional collaborations and meaningful
-          digital projects.
-        </p>
+        <p className="about-eyebrow"><MuseumText>{"THE NEXT CHAPTER"}</MuseumText></p>
+        <h2><MuseumText>{"Let's Create Something Extraordinary."}</MuseumText></h2>
+        <p><MuseumText>{"Open to creative career opportunities, professional collaborations and meaningful digital projects."}</MuseumText></p>
         <div className="about-actions">
-          <a href="mailto:ashikanuwanthi.jayasiri@gmail.com">Let's Connect ↗</a>
-          <Link href="/exhibitions">Explore Exhibitions</Link>
+          <a href="mailto:ashikanuwanthi.jayasiri@gmail.com"><MuseumText>{"Let's Connect ↗"}</MuseumText></a>
+          <Link href="/exhibitions"><MuseumText>{"Explore Exhibitions"}</MuseumText></Link>
         </div>
       </section>
 
       <footer className="about-footer">
-        <p>THE MUSEUM OF DIGITAL INFINITY</p>
-        <small>Beyond Time. Beyond Limits.</small>
+        <p><MuseumText>{"THE MUSEUM OF DIGITAL INFINITY"}</MuseumText></p>
+        <small><MuseumText>{"Beyond Time. Beyond Limits."}</MuseumText></small>
       </footer>
     </main>
   );
 }
+

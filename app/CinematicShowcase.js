@@ -1,4 +1,6 @@
 "use client";
+import {T as MuseumText} from "./LanguageSwitch";
+
 
 import { useEffect, useState } from "react";
 import { entranceGallery } from "../data/entranceGallery";
@@ -66,15 +68,13 @@ export default function CinematicShowcase() {
           <div className={styles.shade} />
 
           <div className={styles.identity}>
-            <p>{item.category}</p>
-            <h2>{item.title}</h2>
+            <p><MuseumText>{item.category}</MuseumText></p>
+            <h2><MuseumText>{item.title}</MuseumText></h2>
           </div>
         </div>
       ))}
 
-      <div className={styles.brand}>
-        THE MUSEUM OF DIGITAL INFINITY
-      </div>
+      <div className={styles.brand}><MuseumText>{"THE MUSEUM OF DIGITAL INFINITY"}</MuseumText></div>
 
       <div className={styles.progress}>
         {entranceGallery.map((item, index) => (
@@ -95,9 +95,10 @@ export default function CinematicShowcase() {
             paused ? "Resume slideshow" : "Pause slideshow"
           }
         >
-          {paused ? "▶" : "Ⅱ"}
+          <MuseumText>{paused ? "▶" : "Ⅱ"}</MuseumText>
         </button>
       )}
     </section>
   );
 }
+

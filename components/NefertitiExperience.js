@@ -1,5 +1,7 @@
 
 "use client";
+import {T as MuseumText} from "../app/LanguageSwitch";
+
 
 import ProjectDocumentation from "./ProjectDocumentation";
 
@@ -129,15 +131,11 @@ export default function NefertitiExperience({ onSelectChapter }) {
     <section className={`royal-experience ${selectedChapter !== null ? "chapter-open" : ""}`}>
 
       <div className="royal-heading">
-        <p className="royal-eyebrow">
-          THE MUSEUM OF DIGITAL INFINITY
-        </p>
+        <p className="royal-eyebrow"><MuseumText>{"THE MUSEUM OF DIGITAL INFINITY"}</MuseumText></p>
 
-        <h1>Nefertiti Royale</h1>
+        <h1><MuseumText>{"Nefertiti Royale"}</MuseumText></h1>
 
-        <p className="royal-tagline">
-          The Art of Royal Luxury
-        </p>
+        <p className="royal-tagline"><MuseumText>{"The Art of Royal Luxury"}</MuseumText></p>
       </div>
 
       <div className="royal-screen">
@@ -182,7 +180,7 @@ export default function NefertitiExperience({ onSelectChapter }) {
           aria-pressed={soundEnabled}
           disabled={!!failedVideos[activeScene]}
         >
-          {soundEnabled ? "🔊 Sound On" : "🔇 Enable Sound"}
+          <MuseumText>{soundEnabled ? "🔊 Sound On" : "🔇 Enable Sound"}</MuseumText>
         </button>
 
         {playbackBlocked && !failedVideos[activeScene] && (
@@ -190,19 +188,16 @@ export default function NefertitiExperience({ onSelectChapter }) {
             type="button"
             className="royal-play-button"
             onClick={playVideo}
-          >
-            ▶ Play Scene
-          </button>
+          ><MuseumText>{"▶ Play Scene"}</MuseumText></button>
         )}
 
         <div className="royal-screen-overlay">
-          <span>
-            SCENE {String(activeScene + 1).padStart(2, "0")}
+          <span><MuseumText>{"SCENE "}</MuseumText><MuseumText>{String(activeScene + 1).padStart(2, "0")}</MuseumText>
             {" / 04"}
           </span>
 
-          <h2>{scene.title}</h2>
-          <p>{scene.subtitle}</p>
+          <h2><MuseumText>{scene.title}</MuseumText></h2>
+          <p><MuseumText>{scene.subtitle}</MuseumText></p>
         </div>
 
       </div>
@@ -232,32 +227,24 @@ export default function NefertitiExperience({ onSelectChapter }) {
           type="button"
           disabled={activeScene === 0}
           onClick={() => goToScene(activeScene - 1)}
-        >
-          ← Previous
-        </button>
+        ><MuseumText>{"← Previous"}</MuseumText></button>
 
         <button
           type="button"
           onClick={replayScene}
-        >
-          ↻ Replay
-        </button>
+        ><MuseumText>{"↻ Replay"}</MuseumText></button>
 
         {!isLastScene && (
           <>
             <button
               type="button"
               onClick={() => goToScene(scenes.length - 1)}
-            >
-              Skip Intro
-            </button>
+            ><MuseumText>{"Skip Intro"}</MuseumText></button>
 
             <button
               type="button"
               onClick={() => goToScene(activeScene + 1)}
-            >
-              Continue →
-            </button>
+            ><MuseumText>{"Continue →"}</MuseumText></button>
           </>
         )}
 
@@ -265,9 +252,7 @@ export default function NefertitiExperience({ onSelectChapter }) {
           <button
             type="button"
             onClick={() => goToScene(0)}
-          >
-            Restart Journey
-          </button>
+          ><MuseumText>{"Restart Journey"}</MuseumText></button>
         )}
 
       </div>
@@ -275,15 +260,11 @@ export default function NefertitiExperience({ onSelectChapter }) {
       {isLastScene && (
         <section className="royal-exhibits">
 
-          <p className="royal-eyebrow">
-            ONE SOUL. DIFFERENT IDENTITIES.
-          </p>
+          <p className="royal-eyebrow"><MuseumText>{"ONE SOUL. DIFFERENT IDENTITIES."}</MuseumText></p>
 
-          <h2>Explore the Royal Exhibits</h2>
+          <h2><MuseumText>{"Explore the Royal Exhibits"}</MuseumText></h2>
 
-          <p>
-            Select a chapter to discover the creative journey.
-          </p>
+          <p><MuseumText>{"Select a chapter to discover the creative journey."}</MuseumText></p>
 
           <div className="royal-exhibit-grid">
             {chapters.map((chapter, index) => (
@@ -298,12 +279,12 @@ export default function NefertitiExperience({ onSelectChapter }) {
                 onClick={() => selectChapter(index)}
               >
                 <span>
-                  {String(index + 1).padStart(2, "0")}
+                  <MuseumText>{String(index + 1).padStart(2, "0")}</MuseumText>
                 </span>
 
-                <h3>{chapter}</h3>
+                <h3><MuseumText>{chapter}</MuseumText></h3>
 
-                <small>Explore Chapter →</small>
+                <small><MuseumText>{"Explore Chapter →"}</MuseumText></small>
               </button>
             ))}
           </div>
@@ -314,41 +295,29 @@ export default function NefertitiExperience({ onSelectChapter }) {
         <button onClick={() => {
           setSelectedChapter(null);
           window.scrollTo(0, 0);
-        }}>
-          ← Back to Exhibits
-        </button>
+        }}><MuseumText>{"← Back to Exhibits"}</MuseumText></button>
         <button
           disabled={selectedChapter === 0}
           onClick={() => selectChapter(selectedChapter - 1)}
-        >
-          ← Previous
-        </button>
+        ><MuseumText>{"← Previous"}</MuseumText></button>
         <button
           disabled={selectedChapter === chapters.length - 1}
           onClick={() => selectChapter(selectedChapter + 1)}
-        >
-          Next Chapter →
-        </button>
+        ><MuseumText>{"Next Chapter →"}</MuseumText></button>
       </nav>
       <nav className="chapter-navigation">
         <button onClick={() => {
           setSelectedChapter(null);
           window.scrollTo(0, 0);
-        }}>
-          ← Back to Exhibits
-        </button>
+        }}><MuseumText>{"← Back to Exhibits"}</MuseumText></button>
         <button
           disabled={selectedChapter === 0}
           onClick={() => selectChapter(selectedChapter - 1)}
-        >
-          ← Previous
-        </button>
+        ><MuseumText>{"← Previous"}</MuseumText></button>
         <button
           disabled={selectedChapter === chapters.length - 1}
           onClick={() => selectChapter(selectedChapter + 1)}
-        >
-          Next Chapter →
-        </button>
+        ><MuseumText>{"Next Chapter →"}</MuseumText></button>
       </nav>
               
 {[0, 2, 7].includes(selectedChapter) && (
@@ -365,10 +334,10 @@ export default function NefertitiExperience({ onSelectChapter }) {
   />
 )}
 
-<h3>{chapters[selectedChapter]}</h3>
+<h3><MuseumText>{chapters[selectedChapter]}</MuseumText></h3>
               
               <p className="chapter-subtitle">
-                {nefertitiChapters[selectedChapter].subtitle}
+                <MuseumText>{nefertitiChapters[selectedChapter].subtitle}</MuseumText>
               </p>
 
               <img
@@ -380,23 +349,23 @@ export default function NefertitiExperience({ onSelectChapter }) {
 
               <div className="chapter-content">
 
-                <h4>Project Overview</h4>
+                <h4><MuseumText>{"Project Overview"}</MuseumText></h4>
                 <p>
-                  {nefertitiChapters[selectedChapter].description}
+                  <MuseumText>{nefertitiChapters[selectedChapter].description}</MuseumText>
                 </p>
 
-                <h4>Creative Objective</h4>
+                <h4><MuseumText>{"Creative Objective"}</MuseumText></h4>
                 <p>
-                  {nefertitiChapters[selectedChapter].objective}
+                  <MuseumText>{nefertitiChapters[selectedChapter].objective}</MuseumText>
                 </p>
 
                 {nefertitiChapters[selectedChapter].collection && (
                   <>
-                    <h4>The Fragrance Collection</h4>
+                    <h4><MuseumText>{"The Fragrance Collection"}</MuseumText></h4>
                     <div className="chapter-skills">
                       {nefertitiChapters[selectedChapter].collection.map(
                         (product) => (
-                          <span key={product}>{product}</span>
+                          <span key={product}><MuseumText>{product}</MuseumText></span>
                         )
                       )}
                     </div>
@@ -408,13 +377,11 @@ export default function NefertitiExperience({ onSelectChapter }) {
   <section className="royal-design-gallery">
 
     <h4>
-      {selectedChapter === 2
+      <MuseumText>{selectedChapter === 2
         ? "Architectural Research & Design"
-        : "Royal Product Design"}
+        : "Royal Product Design"}</MuseumText>
     </h4>
-    <p className="royal-design-caption">
-      Concept Development & Design References
-    </p>
+    <p className="royal-design-caption"><MuseumText>{"Concept Development & Design References"}</MuseumText></p>
 
     {nefertitiChapters[selectedChapter].designSheets.map((sheet) => (
       <figure className="royal-design-frame" key={sheet.image}>
@@ -435,7 +402,7 @@ export default function NefertitiExperience({ onSelectChapter }) {
           <path d="M25 42 H75"/>
         </svg>
 
-        <figcaption>{sheet.title}</figcaption>
+        <figcaption><MuseumText>{sheet.title}</MuseumText></figcaption>
 
         <a href={sheet.image}
            target="_blank"
@@ -447,7 +414,7 @@ export default function NefertitiExperience({ onSelectChapter }) {
           />
         </a>
 
-        <small>Click to explore full-resolution image</small>
+        <small><MuseumText>{"Click to explore full-resolution image"}</MuseumText></small>
 
       </figure>
     ))}
@@ -455,12 +422,12 @@ export default function NefertitiExperience({ onSelectChapter }) {
   </section>
 )}
 
-<h4>Skills Demonstrated</h4>
+<h4><MuseumText>{"Skills Demonstrated"}</MuseumText></h4>
 
                 <div className="chapter-skills">
                   {nefertitiChapters[selectedChapter].skills.map(
                     (skill) => (
-                      <span key={skill}>{skill}</span>
+                      <span key={skill}><MuseumText>{skill}</MuseumText></span>
                     )
                   )}
                 </div>
@@ -479,9 +446,7 @@ export default function NefertitiExperience({ onSelectChapter }) {
 {selectedChapter === 5 && (
   <section className="royal-design-gallery">
     <figure className="royal-design-frame">
-      <figcaption>
-        FILM 02 — Nefertiti Royale Brand Film
-      </figcaption>
+      <figcaption><MuseumText>{"FILM 02 — Nefertiti Royale Brand Film"}</MuseumText></figcaption>
 
       <video
         className="chapter-visual"
@@ -492,9 +457,7 @@ export default function NefertitiExperience({ onSelectChapter }) {
         style={{ width: "100%", height: "auto" }}
       />
 
-      <small>
-        Luxury Advertising · AI Cinematography · Brand Storytelling
-      </small>
+      <small><MuseumText>{"Luxury Advertising · AI Cinematography · Brand Storytelling"}</MuseumText></small>
     </figure>
   </section>
 )}
@@ -505,9 +468,7 @@ export default function NefertitiExperience({ onSelectChapter }) {
                     href={nefertitiChapters[selectedChapter].liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    Explore Live Website
-                  </a>
+                  ><MuseumText>{"Explore Live Website"}</MuseumText></a>
                 )}
 
               </div>
@@ -521,10 +482,11 @@ export default function NefertitiExperience({ onSelectChapter }) {
       {isLastScene && <ProjectDocumentation slug="nefertiti-royale" />}
 
       <footer className="royal-footer">
-        <p>ASHIKA · DIGITAL SOUL</p>
-        <p>Beyond Time. Beyond Limits.</p>
+        <p><MuseumText>{"ASHIKA · DIGITAL SOUL"}</MuseumText></p>
+        <p><MuseumText>{"Beyond Time. Beyond Limits."}</MuseumText></p>
       </footer>
 
     </section>
   );
 }
+

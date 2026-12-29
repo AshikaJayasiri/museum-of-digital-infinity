@@ -1,4 +1,6 @@
 "use client";
+import {T as MuseumText} from "../app/LanguageSwitch";
+
 
 import { useRef } from "react";
 
@@ -71,7 +73,7 @@ export default function CampaignVideo({ title, file, onPlay }) {
           >
             ×
           </button>
-          <h2>{title}</h2>
+          <h2><MuseumText>{title}</MuseumText></h2>
           <video
             ref={fullVideo}
             controls
@@ -84,3 +86,4 @@ export default function CampaignVideo({ title, file, onPlay }) {
     </>
   );
 }
+

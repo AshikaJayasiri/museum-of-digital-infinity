@@ -1,4 +1,6 @@
 "use client";
+import {T as MuseumText} from "../app/LanguageSwitch";
+
 
 import WebsiteExperience from "./WebsiteExperience";
 import { proBrandzChapters as chapters } from "../data/proBrandzChapters";
@@ -16,12 +18,12 @@ const scenes = [
 export function ProBrandzCredits({ liveUrl }) {
   return (
     <div className="pb-credits">
-      <p><strong>Website Design &amp; Development:</strong> Ashika N. Jayasiri</p>
-      <p><strong>Photography:</strong> Amila Basura / ProBrandz Photography</p>
-      <p>The Studio is in the development preview only. The QR code and link open the published website.</p>
+      <p><strong><MuseumText>{"Website Design & Development:"}</MuseumText></strong><MuseumText>{" Ashika N. Jayasiri"}</MuseumText></p>
+      <p><strong><MuseumText>{"Photography:"}</MuseumText></strong><MuseumText>{" Amila Basura / ProBrandz Photography"}</MuseumText></p>
+      <p><MuseumText>{"The Studio is in the development preview only. The QR code and link open the published website."}</MuseumText></p>
       <a className="pb-website" href={liveUrl} target="_blank" rel="noopener noreferrer">
         <img src={`${assets}/website-qr.svg`} width="148" height="148" alt="Scan to visit ProBrandz Photography" />
-        <span className="hall-link">Published Website ↗</span>
+        <span className="hall-link"><MuseumText>{"Published Website ↗"}</MuseumText></span>
       </a>
     </div>
   );
@@ -31,12 +33,8 @@ function ProBrandzChapterMedia({ chapter }) {
   if (!chapter.pdf) return null;
   return (
     <div className="pb-document-actions">
-      <a href={chapter.pdf} target="_blank" rel="noopener noreferrer">
-        View Case Study PDF ↗
-      </a>
-      <a href={chapter.pdf} download="ProBrandz-Case-Study.pdf">
-        Download PDF ↓
-      </a>
+      <a href={chapter.pdf} target="_blank" rel="noopener noreferrer"><MuseumText>{"View Case Study PDF ↗"}</MuseumText></a>
+      <a href={chapter.pdf} download="ProBrandz-Case-Study.pdf"><MuseumText>{"Download PDF ↓"}</MuseumText></a>
     </div>
   );
 }
@@ -51,3 +49,4 @@ export default function ProBrandzExperience({ project }) {
     />
   );
 }
+

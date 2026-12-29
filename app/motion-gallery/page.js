@@ -1,3 +1,5 @@
+
+import {T as MuseumText} from "../LanguageSwitch";
 import Link from "next/link";
 import MotionGallery from "../../components/MotionGallery";
 import "../exhibitions/exhibitions.css";
@@ -16,18 +18,19 @@ export default function MotionGalleryPage() {
           <img src="/images/museum-logo.png" alt="Museum of Digital Infinity" />
         </Link>
         <nav>
-          <Link href="/">Museum</Link>
-          <Link href="/exhibitions">Exhibitions</Link>
-          <Link href="/creative-studio">Creative Studio</Link>
-          <Link href="/#contact">Contact</Link>
+          <Link href="/"><MuseumText>{"Museum"}</MuseumText></Link>
+          <Link href="/exhibitions"><MuseumText>{"Exhibitions"}</MuseumText></Link>
+          <Link href="/creative-studio"><MuseumText>{"Creative Studio"}</MuseumText></Link>
+          <Link href="/#contact"><MuseumText>{"Contact"}</MuseumText></Link>
         </nav>
       </header>
       <section className="gallery-intro">
-        <p className="gallery-eyebrow">ASHIKA N. JAYASIRI</p>
-        <h1>The Motion Gallery</h1>
-        <p className="gallery-philosophy">Where Creativity Comes to Life.</p>
+        <p className="gallery-eyebrow"><MuseumText>{"ASHIKA N. JAYASIRI"}</MuseumText></p>
+        <h1><MuseumText>{"The Motion Gallery"}</MuseumText></h1>
+        <p className="gallery-philosophy"><MuseumText>{"Where Creativity Comes to Life."}</MuseumText></p>
       </section>
       <MotionGallery />
     </main>
   );
 }
+

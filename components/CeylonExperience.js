@@ -1,4 +1,6 @@
 "use client";
+import {T as MuseumText} from "../app/LanguageSwitch";
+
 
 import { useState, useRef } from "react";
 import { ceylonChapters } from "../data/ceylonChapters";
@@ -82,15 +84,11 @@ export default function CeylonExperience({ onSelectChapter }) {
     }`}>
 
       <div className="royal-heading">
-        <p className="royal-eyebrow">
-          THE MUSEUM OF DIGITAL INFINITY
-        </p>
+        <p className="royal-eyebrow"><MuseumText>{"THE MUSEUM OF DIGITAL INFINITY"}</MuseumText></p>
 
-        <h1>CEYLON — The Crown of Blue</h1>
+        <h1><MuseumText>{"CEYLON — The Crown of Blue"}</MuseumText></h1>
 
-        <p className="royal-tagline">
-          The Sri Lankan Gem Heritage
-        </p>
+        <p className="royal-tagline"><MuseumText>{"The Sri Lankan Gem Heritage"}</MuseumText></p>
       </div>
 
       <div className="royal-screen">
@@ -130,7 +128,7 @@ export default function CeylonExperience({ onSelectChapter }) {
             onClick={toggleSound}
             aria-pressed={soundEnabled}
           >
-            {soundEnabled ? "Sound On" : "Enable Sound"}
+            <MuseumText>{soundEnabled ? "Sound On" : "Enable Sound"}</MuseumText>
           </button>
         )}
 
@@ -139,20 +137,17 @@ export default function CeylonExperience({ onSelectChapter }) {
             type="button"
             className="royal-play-button"
             onClick={playVideo}
-          >
-            ▶ Play Scene
-          </button>
+          ><MuseumText>{"▶ Play Scene"}</MuseumText></button>
         )}
 
         <div className="royal-screen-overlay">
-          <span>
-            SCENE {String(activeScene + 1).padStart(2, "0")}
+          <span><MuseumText>{"SCENE "}</MuseumText><MuseumText>{String(activeScene + 1).padStart(2, "0")}</MuseumText>
             {" / "}
-            {String(scenes.length).padStart(2, "0")}
+            <MuseumText>{String(scenes.length).padStart(2, "0")}</MuseumText>
           </span>
 
-          <h2>{scene.title}</h2>
-          <p>{scene.subtitle}</p>
+          <h2><MuseumText>{scene.title}</MuseumText></h2>
+          <p><MuseumText>{scene.subtitle}</MuseumText></p>
         </div>
       </div>
 
@@ -180,48 +175,34 @@ export default function CeylonExperience({ onSelectChapter }) {
           type="button"
           disabled={activeScene === 0}
           onClick={() => goToScene(activeScene - 1)}
-        >
-          ← Previous
-        </button>
+        ><MuseumText>{"← Previous"}</MuseumText></button>
 
         <button
           type="button"
           onClick={() => goToScene(activeScene)}
-        >
-          ↻ Replay
-        </button>
+        ><MuseumText>{"↻ Replay"}</MuseumText></button>
 
         {!isLastScene && (
           <>
-            <button onClick={() => goToScene(1)}>
-              Skip Intro
-            </button>
+            <button onClick={() => goToScene(1)}><MuseumText>{"Skip Intro"}</MuseumText></button>
 
-            <button onClick={() => goToScene(1)}>
-              Continue →
-            </button>
+            <button onClick={() => goToScene(1)}><MuseumText>{"Continue →"}</MuseumText></button>
           </>
         )}
 
         {isLastScene && (
-          <button onClick={() => goToScene(0)}>
-            Restart Journey
-          </button>
+          <button onClick={() => goToScene(0)}><MuseumText>{"Restart Journey"}</MuseumText></button>
         )}
       </div>
 
       {isLastScene && (
         <section className="royal-exhibits">
 
-          <p className="royal-eyebrow">
-            ONE SOUL. DIFFERENT IDENTITIES.
-          </p>
+          <p className="royal-eyebrow"><MuseumText>{"ONE SOUL. DIFFERENT IDENTITIES."}</MuseumText></p>
 
-          <h2>Explore the Sapphire Exhibits</h2>
+          <h2><MuseumText>{"Explore the Sapphire Exhibits"}</MuseumText></h2>
 
-          <p>
-            Select a chapter to discover the creative journey.
-          </p>
+          <p><MuseumText>{"Select a chapter to discover the creative journey."}</MuseumText></p>
 
           <div className="royal-exhibit-grid">
             {ceylonChapters.map((item, index) => (
@@ -231,9 +212,9 @@ export default function CeylonExperience({ onSelectChapter }) {
                 className="royal-exhibit-card"
                 onClick={() => selectChapter(index)}
               >
-                <span>{item.id}</span>
-                <h3>{item.title}</h3>
-                <small>Explore Chapter →</small>
+                <span><MuseumText>{item.id}</MuseumText></span>
+                <h3><MuseumText>{item.title}</MuseumText></h3>
+                <small><MuseumText>{"Explore Chapter →"}</MuseumText></small>
               </button>
             ))}
           </div>
@@ -242,18 +223,14 @@ export default function CeylonExperience({ onSelectChapter }) {
             <div className="royal-chapter-preview">
 
               <nav className="chapter-navigation">
-                <button onClick={backToExhibits}>
-                  ← Back to Exhibits
-                </button>
+                <button onClick={backToExhibits}><MuseumText>{"← Back to Exhibits"}</MuseumText></button>
 
                 <button
                   disabled={selectedChapter === 0}
                   onClick={() =>
                     selectChapter(selectedChapter - 1)
                   }
-                >
-                  ← Previous
-                </button>
+                ><MuseumText>{"← Previous"}</MuseumText></button>
 
                 <button
                   disabled={
@@ -262,15 +239,13 @@ export default function CeylonExperience({ onSelectChapter }) {
                   onClick={() =>
                     selectChapter(selectedChapter + 1)
                   }
-                >
-                  Next Chapter →
-                </button>
+                ><MuseumText>{"Next Chapter →"}</MuseumText></button>
               </nav>
 
-              <h3>{chapter.title}</h3>
+              <h3><MuseumText>{chapter.title}</MuseumText></h3>
 
               <p className="chapter-subtitle">
-                {chapter.subtitle}
+                <MuseumText>{chapter.subtitle}</MuseumText>
               </p>
 
               {chapter.image && (
@@ -283,62 +258,31 @@ export default function CeylonExperience({ onSelectChapter }) {
               )}
 
               <div className="chapter-content">
-                <h4>Project Overview</h4>
-                <p>{chapter.description}</p>
+                <h4><MuseumText>{"Project Overview"}</MuseumText></h4>
+                <p><MuseumText>{chapter.description}</MuseumText></p>
 
                 {chapter.id === "01" && (
                   <section className="ceylon-origin-heritage">
 
-                    <h4>The Island of Gemstones</h4>
+                    <h4><MuseumText>{"The Island of Gemstones"}</MuseumText></h4>
                     <p>
-                      <em>Rathna-Dweepa — A Legacy Written in Stone</em>
+                      <em><MuseumText>{"Rathna-Dweepa — A Legacy Written in Stone"}</MuseumText></em>
                     </p>
 
-                    <h4>The Geological Origins</h4>
-                    <p>
-                      Situated in the Indian Ocean, south of India,
-                      Sri Lanka possesses an extraordinary geological
-                      heritage. Nearly 90% of the island is underlain
-                      by ancient Precambrian crystalline rocks,
-                      including the Highland, Vijayan and Wanni
-                      geological complexes.
-                    </p>
+                    <h4><MuseumText>{"The Geological Origins"}</MuseumText></h4>
+                    <p><MuseumText>{"Situated in the Indian Ocean, south of India, Sri Lanka possesses an extraordinary geological heritage. Nearly 90% of the island is underlain by ancient Precambrian crystalline rocks, including the Highland, Vijayan and Wanni geological complexes."}</MuseumText></p>
 
-                    <h4>From Ancient Rock to Precious Gem</h4>
-                    <p>
-                      Natural weathering and erosion release gemstones
-                      from their original host rocks. Streams transport
-                      these minerals into valleys, where they accumulate
-                      in alluvial gravel deposits.
-                    </p>
-                    <p>
-                      Gemstones are also associated with certain
-                      crystalline rocks and pegmatites, revealing
-                      the geological diversity behind the island's
-                      mineral wealth.
-                    </p>
+                    <h4><MuseumText>{"From Ancient Rock to Precious Gem"}</MuseumText></h4>
+                    <p><MuseumText>{"Natural weathering and erosion release gemstones from their original host rocks. Streams transport these minerals into valleys, where they accumulate in alluvial gravel deposits."}</MuseumText></p>
+                    <p><MuseumText>{"Gemstones are also associated with certain crystalline rocks and pegmatites, revealing the geological diversity behind the island's mineral wealth."}</MuseumText></p>
 
-                    <h4>Rathna-Dweepa — The Island of Gemstones</h4>
-                    <p>
-                      Historically known as Rathna-Dweepa, meaning
-                      the Island of Gemstones, Sri Lanka has been
-                      celebrated for its precious stones for centuries.
-                      Ancient maritime records, including the
-                      first-century Periplus of the Erythraean Sea,
-                      provide context for the island's early trading
-                      heritage.
-                    </p>
+                    <h4><MuseumText>{"Rathna-Dweepa — The Island of Gemstones"}</MuseumText></h4>
+                    <p><MuseumText>{"Historically known as Rathna-Dweepa, meaning the Island of Gemstones, Sri Lanka has been celebrated for its precious stones for centuries. Ancient maritime records, including the first-century Periplus of the Erythraean Sea, provide context for the island's early trading heritage."}</MuseumText></p>
 
-                    <h4>A Remarkable Mineral Heritage</h4>
-                    <p>
-                      According to the National Gem and Jewellery
-                      Authority, approximately 75 gemstone varieties
-                      have been found or mined in Sri Lanka.
-                      The island's mineral heritage extends far
-                      beyond its celebrated blue sapphires.
-                    </p>
+                    <h4><MuseumText>{"A Remarkable Mineral Heritage"}</MuseumText></h4>
+                    <p><MuseumText>{"According to the National Gem and Jewellery Authority, approximately 75 gemstone varieties have been found or mined in Sri Lanka. The island's mineral heritage extends far beyond its celebrated blue sapphires."}</MuseumText></p>
 
-                    <h4>Principal Gemstone Groups</h4>
+                    <h4><MuseumText>{"Principal Gemstone Groups"}</MuseumText></h4>
 
                     <div className="chapter-skills">
                       {[
@@ -353,27 +297,23 @@ export default function CeylonExperience({ onSelectChapter }) {
                         "Tourmaline",
                         "Feldspar"
                       ].map(gem => (
-                        <span key={gem}>{gem}</span>
+                        <span key={gem}><MuseumText>{gem}</MuseumText></span>
                       ))}
                     </div>
 
                     <p>
-                      <em>
-                        A heritage shaped by nature, preserved
-                        through generations, and celebrated
-                        across the world.
-                      </em>
+                      <em><MuseumText>{"A heritage shaped by nature, preserved through generations, and celebrated across the world."}</MuseumText></em>
                     </p>
 
 
                     <section className="royal-design-gallery ceylon-origin-boards">
 
-                      <h4>Geological Heritage of Sri Lanka</h4>
+                      <h4><MuseumText>{"Geological Heritage of Sri Lanka"}</MuseumText></h4>
 
                       {[{"title": "Sri Lanka — Island of Gems", "image": "/exhibitions/blue-sapphire/origin/Sri-Lanka-Island-of-Gems.webp"}, {"title": "Sri Lanka's Gem-Bearing Geology", "image": "/exhibitions/blue-sapphire/origin/Sri%20Lanka%20Gem-Bearing%20Geology.webp"}, {"title": "Sri Lankan Gem Pit Cross-Section", "image": "/exhibitions/blue-sapphire/origin/Sri%20Lankan%20Gem%20Pit%20Cross-Section.webp"}].map(board => (
                         <figure className="royal-design-frame" key={board.image}>
 
-                          <figcaption>{board.title}</figcaption>
+                          <figcaption><MuseumText>{board.title}</MuseumText></figcaption>
 
                           <a
                             href={board.image}
@@ -387,7 +327,7 @@ export default function CeylonExperience({ onSelectChapter }) {
                             />
                           </a>
 
-                          <p>Click to view full-resolution image.</p>
+                          <p><MuseumText>{"Click to view full-resolution image."}</MuseumText></p>
 
                         </figure>
                       ))}
@@ -395,25 +335,16 @@ export default function CeylonExperience({ onSelectChapter }) {
                     </section>
 
                     <figure className="royal-design-frame">
-                      <figcaption>
-                        Research &amp; Source Acknowledgement
-                      </figcaption>
+                      <figcaption><MuseumText>{"Research & Source Acknowledgement"}</MuseumText></figcaption>
 
-                      <p>
-                        Historical and geological information
-                        adapted from Gemstones Found in Sri Lanka,
-                        published by the National Gem and Jewellery
-                        Authority (NGJA), Sri Lanka.
-                      </p>
+                      <p><MuseumText>{"Historical and geological information adapted from Gemstones Found in Sri Lanka, published by the National Gem and Jewellery Authority (NGJA), Sri Lanka."}</MuseumText></p>
 
                       <a
                         href="https://share.google/FLKY4FpIdnVCOXI90"
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{ color: "#D4B77C" }}
-                      >
-                        Read the Original Source — NGJA ↗
-                      </a>
+                      ><MuseumText>{"Read the Original Source — NGJA ↗"}</MuseumText></a>
                     </figure>
 
                   </section>
@@ -423,14 +354,14 @@ export default function CeylonExperience({ onSelectChapter }) {
 
                 {chapter.id === "04" && (
                   <section className="royal-design-gallery">
-                    <h4>Royal Gemstone Heritage Collection</h4>
+                    <h4><MuseumText>{"Royal Gemstone Heritage Collection"}</MuseumText></h4>
 
                     {ceylonLegacyBoards.map((board) => (
                       <figure
                         className="royal-design-frame"
                         key={board.image}
                       >
-                        <figcaption>{board.title}</figcaption>
+                        <figcaption><MuseumText>{board.title}</MuseumText></figcaption>
 
                         <a
                           href={encodeURI(board.image)}
@@ -444,23 +375,15 @@ export default function CeylonExperience({ onSelectChapter }) {
                           />
                         </a>
 
-                        <p>Click to view full-resolution information board.</p>
+                        <p><MuseumText>{"Click to view full-resolution information board."}</MuseumText></p>
 
                         {board.title === "The Black Prince's Ruby" && (
-                          <p>
-                            Comparative heritage exhibit.
-                            Ceylon origin is not confirmed.
-                          </p>
+                          <p><MuseumText>{"Comparative heritage exhibit. Ceylon origin is not confirmed."}</MuseumText></p>
                         )}
                       </figure>
                     ))}
 
-                    <p className="ceylon-disclaimer">
-                      AI-enhanced visual interpretations for educational
-                      and creative portfolio purposes. Historical
-                      attributions and reported valuations require
-                      independent verification.
-                    </p>
+                    <p className="ceylon-disclaimer"><MuseumText>{"AI-enhanced visual interpretations for educational and creative portfolio purposes. Historical attributions and reported valuations require independent verification."}</MuseumText></p>
                   </section>
                 )}
 
@@ -468,7 +391,7 @@ export default function CeylonExperience({ onSelectChapter }) {
                   <section className="royal-design-gallery">
                     <figure className="royal-design-frame">
                       <figcaption>
-                        {chapter.gallery.title}
+                        <MuseumText>{chapter.gallery.title}</MuseumText>
                       </figcaption>
 
                       <a
@@ -483,11 +406,9 @@ export default function CeylonExperience({ onSelectChapter }) {
                         />
                       </a>
 
-                      <small>
-                        Click to explore full-resolution image
-                      </small>
+                      <small><MuseumText>{"Click to explore full-resolution image"}</MuseumText></small>
 
-                      <p>{chapter.gallery.description}</p>
+                      <p><MuseumText>{chapter.gallery.description}</MuseumText></p>
                     </figure>
                   </section>
                 )}
@@ -496,7 +417,7 @@ export default function CeylonExperience({ onSelectChapter }) {
                 {selectedChapter === 2 && (
                   <section className="royal-design-gallery ceylon-treasury-collection">
 
-                    <h4>Gemstones of Sri Lanka</h4>
+                    <h4><MuseumText>{"Gemstones of Sri Lanka"}</MuseumText></h4>
 
                     {["Corundum", "Beryl", "Chrysoberyl", "Spinel-Family", "Spinel-Colour-Varieties", "Garnet", "Tourmaline", "Topaz", "Zircon", "Quartz"].map(name => (
                       <figure
@@ -504,7 +425,7 @@ export default function CeylonExperience({ onSelectChapter }) {
                         key={name}
                       >
                         <figcaption>
-                          {name.replaceAll("-", " ")}
+                          <MuseumText>{name.replaceAll("-", " ")}</MuseumText>
                         </figcaption>
 
                         <a
@@ -519,7 +440,7 @@ export default function CeylonExperience({ onSelectChapter }) {
                           />
                         </a>
 
-                        <p>Click to view full-resolution image.</p>
+                        <p><MuseumText>{"Click to view full-resolution image."}</MuseumText></p>
                       </figure>
                     ))}
 
@@ -530,7 +451,7 @@ export default function CeylonExperience({ onSelectChapter }) {
                 {selectedChapter === 1 && (
                   <section className="royal-design-gallery ceylon-mine-photographs">
 
-                    <h4>Gem Mining in Sri Lanka</h4>
+                    <h4><MuseumText>{"Gem Mining in Sri Lanka"}</MuseumText></h4>
 
                     {[1, 2, 3].map(number => (
                       <figure className="royal-design-frame" key={number}>
@@ -549,7 +470,7 @@ export default function CeylonExperience({ onSelectChapter }) {
                           />
                         </a>
 
-                        <p>Click to view full-resolution image.</p>
+                        <p><MuseumText>{"Click to view full-resolution image."}</MuseumText></p>
 
                       </figure>
                     ))}
@@ -561,14 +482,9 @@ export default function CeylonExperience({ onSelectChapter }) {
                 {selectedChapter === 4 && (
                   <section className="royal-design-gallery ceylon-lapidary-gallery">
 
-                    <h4>The Art of Gem Cutting &amp; Polishing</h4>
+                    <h4><MuseumText>{"The Art of Gem Cutting & Polishing"}</MuseumText></h4>
 
-                    <p>
-                      Lapidary craftsmanship transforms rough gemstones
-                      through careful cutting, shaping, faceting and
-                      polishing. These processes reveal the natural
-                      beauty, colour and brilliance of each gemstone.
-                    </p>
+                    <p><MuseumText>{"Lapidary craftsmanship transforms rough gemstones through careful cutting, shaping, faceting and polishing. These processes reveal the natural beauty, colour and brilliance of each gemstone."}</MuseumText></p>
 
                     {[1, 2, 3, 4, 5, 6, 7].map(number => (
                       <figure className="royal-design-frame" key={number}>
@@ -587,7 +503,7 @@ export default function CeylonExperience({ onSelectChapter }) {
                           />
                         </a>
 
-                        <p>Click to view full-resolution image.</p>
+                        <p><MuseumText>{"Click to view full-resolution image."}</MuseumText></p>
 
                       </figure>
                     ))}
@@ -599,21 +515,14 @@ export default function CeylonExperience({ onSelectChapter }) {
                 {selectedChapter === 5 && (
                   <section className="royal-design-gallery ceylon-product-design">
 
-                    <h4>Product Design &amp; Development</h4>
+                    <h4><MuseumText>{"Product Design & Development"}</MuseumText></h4>
 
-                    <p>
-                      An AI-assisted luxury jewellery concept inspired
-                      by the beauty of Ceylon blue sapphires.
-                      The creative development explores product
-                      identity, visual consistency, gemstone colour,
-                      material appearance and luxury presentation
-                      for cinematic advertising.
-                    </p>
+                    <p><MuseumText>{"An AI-assisted luxury jewellery concept inspired by the beauty of Ceylon blue sapphires. The creative development explores product identity, visual consistency, gemstone colour, material appearance and luxury presentation for cinematic advertising."}</MuseumText></p>
 
                     {[{"title": "Royal Blue Sapphire — Master Collection", "image": "/exhibitions/blue-sapphire/creative-studio/products/JEWELLERY_01_MASTER_COLLECTION.webp"}, {"title": "Sapphire Necklace — Product Design", "image": "/exhibitions/blue-sapphire/creative-studio/products/NECKLACE_01_MASTER.webp"}, {"title": "Sapphire Earrings — Product Design", "image": "/exhibitions/blue-sapphire/creative-studio/products/EARRINGS_01_MASTER.webp"}, {"title": "Royal Blue Sapphire — Luxury Product Presentation", "image": "/exhibitions/blue-sapphire/creative-studio/products/Royal%20Blue%20Sapphire%20Jewelry%20on%20Velvet.webp"}].map(board => (
                       <figure className="royal-design-frame" key={board.image}>
 
-                        <figcaption>{board.title}</figcaption>
+                        <figcaption><MuseumText>{board.title}</MuseumText></figcaption>
 
                         <a
                           href={board.image}
@@ -627,7 +536,7 @@ export default function CeylonExperience({ onSelectChapter }) {
                           />
                         </a>
 
-                        <p>Click to view full-resolution image.</p>
+                        <p><MuseumText>{"Click to view full-resolution image."}</MuseumText></p>
 
                       </figure>
                     ))}
@@ -639,21 +548,14 @@ export default function CeylonExperience({ onSelectChapter }) {
                 {selectedChapter === 5 && (
                   <section className="royal-design-gallery ceylon-character-development">
 
-                    <h4>Character &amp; Creature Development</h4>
+                    <h4><MuseumText>{"Character & Creature Development"}</MuseumText></h4>
 
-                    <p>
-                      Three distinctive characters form the visual
-                      foundation of the cinematic campaign: an elegant
-                      female model, a sapphire-blue python and an
-                      ivory-white python. AI-assisted master character
-                      sheets establish their visual identities and
-                      support consistency throughout the production.
-                    </p>
+                    <p><MuseumText>{"Three distinctive characters form the visual foundation of the cinematic campaign: an elegant female model, a sapphire-blue python and an ivory-white python. AI-assisted master character sheets establish their visual identities and support consistency throughout the production."}</MuseumText></p>
 
                     {[{"title": "Female Model — Master Character Sheet", "image": "/exhibitions/blue-sapphire/creative-studio/characters/Master%20character%20sheet%20in%20silver-blue%20gown.webp"}, {"title": "Blue Python — Master Character Sheet", "image": "/exhibitions/blue-sapphire/creative-studio/characters/Blue%20Python%20Master%20Character%20Sheet.webp"}, {"title": "Ivory White Python — Master Character Sheet", "image": "/exhibitions/blue-sapphire/creative-studio/characters/Ivory%20White%20Python%20Character%20Sheet.webp"}].map(board => (
                       <figure className="royal-design-frame" key={board.image}>
 
-                        <figcaption>{board.title}</figcaption>
+                        <figcaption><MuseumText>{board.title}</MuseumText></figcaption>
 
                         <a
                           href={board.image}
@@ -667,7 +569,7 @@ export default function CeylonExperience({ onSelectChapter }) {
                           />
                         </a>
 
-                        <p>Click to view full-resolution image.</p>
+                        <p><MuseumText>{"Click to view full-resolution image."}</MuseumText></p>
 
                       </figure>
                     ))}
@@ -675,20 +577,18 @@ export default function CeylonExperience({ onSelectChapter }) {
                   </section>
                 )}
 
-                <h4>Skills Demonstrated</h4>
+                <h4><MuseumText>{"Skills Demonstrated"}</MuseumText></h4>
 
                 <div className="chapter-skills">
                   {chapter.skills.map(skill => (
-                    <span key={skill}>{skill}</span>
+                    <span key={skill}><MuseumText>{skill}</MuseumText></span>
                   ))}
                 </div>
 
                 {chapter.video && (
                   <section className="royal-design-gallery">
                     <figure className="royal-design-frame">
-                      <figcaption>
-                        CEYLON — The Crown of Blue
-                      </figcaption>
+                      <figcaption><MuseumText>{"CEYLON — The Crown of Blue"}</MuseumText></figcaption>
 
                       <video
                         key={chapter.video}
@@ -699,18 +599,12 @@ export default function CeylonExperience({ onSelectChapter }) {
                         preload="metadata"
                       />
 
-                      <small>
-                        Luxury Advertising · AI Cinematography
-                      </small>
+                      <small><MuseumText>{"Luxury Advertising · AI Cinematography"}</MuseumText></small>
                     </figure>
                   </section>
                 )}
 
-                <p className="ceylon-disclaimer">
-                  AI-assisted conceptual exhibition.
-                  Museum environments and displays are
-                  digital interpretations.
-                </p>
+                <p className="ceylon-disclaimer"><MuseumText>{"AI-assisted conceptual exhibition. Museum environments and displays are digital interpretations."}</MuseumText></p>
               </div>
             </div>
           )}
@@ -718,8 +612,8 @@ export default function CeylonExperience({ onSelectChapter }) {
       )}
 
       <footer className="royal-footer">
-        <p>ASHIKA · DIGITAL SOUL</p>
-        <p>Beyond Time. Beyond Limits.</p>
+        <p><MuseumText>{"ASHIKA · DIGITAL SOUL"}</MuseumText></p>
+        <p><MuseumText>{"Beyond Time. Beyond Limits."}</MuseumText></p>
       </footer>
     </section>
   );
@@ -783,3 +677,4 @@ const ceylonLegacyBoards = [
     "image": "/exhibitions/blue-sapphire/global-legacy/jewellery/Elizabeth Taylor_ Blue Trombino Ring History.webp"
   }
 ];
+

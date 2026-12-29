@@ -1,4 +1,6 @@
 "use client";
+import {T as MuseumText} from "../LanguageSwitch";
+
 
 import { useState } from "react";
 import Link from "next/link";
@@ -10,33 +12,27 @@ export default function ExitExperience() {
   return (
     <main className={`${styles.exit} ${paused ? styles.paused : ""}`}>
       <header className={styles.header}>
-        <Link href="/">THE MUSEUM OF DIGITAL INFINITY</Link>
+        <Link href="/"><MuseumText>{"THE MUSEUM OF DIGITAL INFINITY"}</MuseumText></Link>
         <nav>
-          <Link href="/about">About</Link>
-          <Link href="/recruiters">Professional Profile</Link>
+          <Link href="/about"><MuseumText>{"About"}</MuseumText></Link>
+          <Link href="/recruiters"><MuseumText>{"Professional Profile"}</MuseumText></Link>
         </nav>
       </header>
 
       <section className={styles.content}>
-        <p className={styles.eyebrow}>BEYOND THE JOURNEY</p>
+        <p className={styles.eyebrow}><MuseumText>{"BEYOND THE JOURNEY"}</MuseumText></p>
 
-        <h1>Thank You for Exploring My Museum of Digital Infinity.</h1>
+        <h1><MuseumText>{"Thank You for Exploring My Museum of Digital Infinity."}</MuseumText></h1>
 
-        <p className={styles.subtitle}>
-          Every Ending Is a New Beginning.
-        </p>
+        <p className={styles.subtitle}><MuseumText>{"Every Ending Is a New Beginning."}</MuseumText></p>
 
-        <p className={styles.invitation}>
-          Let's Create Something Extraordinary.
-        </p>
+        <p className={styles.invitation}><MuseumText>{"Let's Create Something Extraordinary."}</MuseumText></p>
 
-        <a className={styles.hello} href="mailto:ashikanuwanthi.jayasiri@gmail.com">
-          Say Hello
-        </a>
+        <a className={styles.hello} href="mailto:ashikanuwanthi.jayasiri@gmail.com"><MuseumText>{"Say Hello"}</MuseumText></a>
 
         <div className={styles.signature}>
-          <p>ASHIKA N. JAYASIRI</p>
-          <small>AI Creative Technologist</small>
+          <p><MuseumText>{"ASHIKA N. JAYASIRI"}</MuseumText></p>
+          <small><MuseumText>{"AI Creative Technologist"}</MuseumText></small>
         </div>
 
         <a
@@ -44,9 +40,7 @@ export default function ExitExperience() {
           href="https://github.com/AshikaJayasiri"
           target="_blank"
           rel="noopener noreferrer"
-        >
-          Explore My GitHub ↗
-        </a>
+        ><MuseumText>{"Explore My GitHub ↗"}</MuseumText></a>
       </section>
 
       <div className={styles.hourglass} aria-hidden="true">
@@ -58,16 +52,17 @@ export default function ExitExperience() {
       </div>
 
       <footer className={styles.footer}>
-        <Link href="/">← Back to the Museum</Link>
-        <p>Beyond Time. Beyond Limits.</p>
+        <Link href="/"><MuseumText>{"← Back to the Museum"}</MuseumText></Link>
+        <p><MuseumText>{"Beyond Time. Beyond Limits."}</MuseumText></p>
         <button
           type="button"
           aria-pressed={paused}
           onClick={() => setPaused(!paused)}
         >
-          {paused ? "▶ Resume" : "Ⅱ Pause"}
+          <MuseumText>{paused ? "▶ Resume" : "Ⅱ Pause"}</MuseumText>
         </button>
       </footer>
     </main>
   );
 }
+

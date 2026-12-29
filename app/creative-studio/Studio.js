@@ -1,4 +1,6 @@
 "use client";
+import {T as MuseumText} from "../LanguageSwitch";
+
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -36,8 +38,8 @@ function Project({ project }) {
   const {media, title, description, href, liveUrl, slug, status} = project;
   const item = media[index];
   return <>
-    <h2 tabIndex={-1}>{title}</h2>
-    {status && <p className={css.status}>{status}</p>}
+    <h2 tabIndex={-1}><MuseumText>{title}</MuseumText></h2>
+    {status && <p className={css.status}><MuseumText>{status}</MuseumText></p>}
     {item && <div className={css.preview}>
       {item.video
         ? <Player key={item.video} item={item} poster={project.cover} />
@@ -45,13 +47,13 @@ function Project({ project }) {
     </div>}
     {media.length > 1 && <div className={css.controls}>
       <button aria-label="Previous media" onClick={() => select((index + media.length - 1) % media.length)}>←</button>
-      <span aria-live="polite">{item.video ? 'Film' : 'Image'} {index + 1} / {media.length} · {item.label}</span>
+      <span aria-live="polite"><MuseumText>{item.video ? 'Film' : 'Image'}</MuseumText> <MuseumText>{index + 1}</MuseumText> / <MuseumText>{media.length}</MuseumText> · <MuseumText>{item.label}</MuseumText></span>
       <button aria-label="Next media" onClick={() => select((index + 1) % media.length)}>→</button>
     </div>}
-    <p className={css.description}>{description}</p>
+    <p className={css.description}><MuseumText>{description}</MuseumText></p>
     <div className={css.links}>
-      <a href={href}>{slug ? 'View Exhibition' : 'View Motion Gallery'} →</a>
-      {liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer">Website ↗</a>}
+      <a href={href}><MuseumText>{slug ? 'View Exhibition' : 'View Motion Gallery'}</MuseumText> →</a>
+      {liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer"><MuseumText>{"Website ↗"}</MuseumText></a>}
     </div>
   </>;
 }
@@ -101,11 +103,11 @@ export default function Studio({ collections, children }) {
         ((event.clientY / innerHeight - .5) * 20) + 'px';
     }}>
     <header className={css.bar}>
-      <a href="/"><Icon path="M20 12H4 M10 6l-6 6 6 6" />Museum</a>
-      <span>Creative Studio</span>
+      <a href="/"><Icon path="M20 12H4 M10 6l-6 6 6 6" /><MuseumText>{"Museum"}</MuseumText></a>
+      <span><MuseumText>{"Creative Studio"}</MuseumText></span>
       <button disabled={reduced} onClick={() => setPaused(!paused)}>
         <Icon path={paused || reduced ? "M7 4l12 8-12 8z" : "M8 5v14 M16 5v14"}/>
-        {reduced ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion'}
+        <MuseumText>{reduced ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion'}</MuseumText>
       </button>
     </header>
     <div className={css.scene}>
@@ -115,12 +117,12 @@ export default function Studio({ collections, children }) {
         onKeyDown={e => { if (e.key === 'Escape' && group && !document.fullscreenElement) back(); }}>
         <div className={css.panel} key={category + ':' + selected}>
           {!group ? <>
-            <div className={css.label}>Museum of Digital Infinity</div>
-            <h1>Hi, I’m <em>Ashika.</em></h1>
-            <p className={css.welcome}>Welcome to my creative studio. Explore my projects, ideas and digital experiences.</p>
-          </> : <button className={css.back} onClick={back}>← {project ? group.name : 'All categories'}</button>}
+            <div className={css.label}><MuseumText>{"Museum of Digital Infinity"}</MuseumText></div>
+            <h1><MuseumText>{"Hi, I’m "}</MuseumText><em><MuseumText>{"Ashika."}</MuseumText></em></h1>
+            <p className={css.welcome}><MuseumText>{"Welcome to my creative studio. Explore my projects, ideas and digital experiences."}</MuseumText></p>
+          </> : <button className={css.back} onClick={back}>← <MuseumText>{project ? group.name : 'All categories'}</MuseumText></button>}
           {project ? <Project project={project}/> : <>
-            {group && <h2 tabIndex={-1}>{group.name}</h2>}
+            {group && <h2 tabIndex={-1}><MuseumText>{group.name}</MuseumText></h2>}
             <div className={css.list}>
               {(group ? group.works : collections).map((record, i) =>
                 <button key={record.name || record.title} data-index={i} style={{'--i':Math.min(i,5)}}
@@ -128,8 +130,8 @@ export default function Studio({ collections, children }) {
                   {!group ? <Icon path={icons[i]} /> : record.cover ?
                     <Image src={record.cover} width={52} height={46} alt="" unoptimized={record.cover.startsWith("/api/cms-media/")} /> :
                     <span className={css.diamond} aria-hidden="true">◇</span>}
-                  <span>{record.name || record.title}
-                    {group && record.status && <small>{record.status}</small>}
+                  <span><MuseumText>{record.name || record.title}</MuseumText>
+                    {group && record.status && <small><MuseumText>{record.status}</MuseumText></small>}
                   </span>
                   <Icon path="M9 5l7 7-7 7"/>
                 </button>)}
@@ -140,3 +142,4 @@ export default function Studio({ collections, children }) {
     </div>
   </main>;
 }
+

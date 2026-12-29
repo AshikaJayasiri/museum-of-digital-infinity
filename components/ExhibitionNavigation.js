@@ -1,3 +1,5 @@
+
+import {T as MuseumText} from "../app/LanguageSwitch";
 import Link from "next/link";
 import { exhibitions } from "../data/exhibitions";
 import "./ExhibitionNavigation.css";
@@ -18,44 +20,37 @@ export default function ExhibitionNavigation({ slug, era }) {
 
   return (
     <footer className="exhibit-navigation">
-      <p className="exhibit-navigation-heading">
-        CONTINUE YOUR JOURNEY
-      </p>
+      <p className="exhibit-navigation-heading"><MuseumText>{"CONTINUE YOUR JOURNEY"}</MuseumText></p>
 
       <nav aria-label="Exhibition navigation">
 
         {previous ? (
           <Link href={`/exhibitions/${previous.slug}?era=${era}`}>
-            <span>← Previous Exhibit</span>
-            <small>{previous.title}</small>
+            <span><MuseumText>{"← Previous Exhibit"}</MuseumText></span>
+            <small><MuseumText>{previous.title}</MuseumText></small>
           </Link>
         ) : (
-          <span className="exhibit-nav-disabled">
-            Beginning of the Journey
-          </span>
+          <span className="exhibit-nav-disabled"><MuseumText>{"Beginning of the Journey"}</MuseumText></span>
         )}
 
         <Link href={`/exhibitions?era=${era}`}>
-          <span>◇ Back to Gallery</span>
-          <small>Explore All Exhibitions</small>
+          <span><MuseumText>{"◇ Back to Gallery"}</MuseumText></span>
+          <small><MuseumText>{"Explore All Exhibitions"}</MuseumText></small>
         </Link>
 
         {next ? (
           <Link href={`/exhibitions/${next.slug}?era=${era}`}>
-            <span>Next Exhibit →</span>
-            <small>{next.title}</small>
+            <span><MuseumText>{"Next Exhibit →"}</MuseumText></span>
+            <small><MuseumText>{next.title}</MuseumText></small>
           </Link>
         ) : (
-          <span className="exhibit-nav-disabled">
-            Beyond the Horizon
-          </span>
+          <span className="exhibit-nav-disabled"><MuseumText>{"Beyond the Horizon"}</MuseumText></span>
         )}
 
       </nav>
 
-      <p className="exhibit-navigation-signature">
-        One Soul. Different Identities.
-      </p>
+      <p className="exhibit-navigation-signature"><MuseumText>{"One Soul. Different Identities."}</MuseumText></p>
     </footer>
   );
 }
+

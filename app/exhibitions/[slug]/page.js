@@ -1,5 +1,7 @@
 
 "use client";
+import {T as MuseumText} from "../../LanguageSwitch";
+
 
 import { useState, use } from "react";
 import Link from "next/link";
@@ -132,41 +134,38 @@ function ExhibitionContent({ slug, era }) {
         </Link>
 
         <nav>
-          <Link href={`/exhibitions?era=${era}`}>
-            ← All Exhibitions
-          </Link>
+          <Link href={`/exhibitions?era=${era}`}><MuseumText>{"← All Exhibitions"}</MuseumText></Link>
 
-          <Link href="/">Museum</Link>
+          <Link href="/"><MuseumText>{"Museum"}</MuseumText></Link>
         </nav>
       </header>
 
       {/* EXHIBITION INTRODUCTION */}
 
       <section className="hall-intro">
-        <p className="gallery-eyebrow">
-          EXHIBITION {project.id}{isCottage && " · TODAY"}
-          {isProBrandz && ` · ${project.status} · Development Preview`}
+        <p className="gallery-eyebrow"><MuseumText>{"EXHIBITION "}</MuseumText><MuseumText>{project.id}</MuseumText><MuseumText>{isCottage && " · TODAY"}</MuseumText>
+          <MuseumText>{isProBrandz && ` · ${project.status} · Development Preview`}</MuseumText>
         </p>
 
         {!(hasCustomExperience && viewMode === "immersive") && (
           <>
-            <h1>{project.title}</h1>
+            <h1><MuseumText>{project.title}</MuseumText></h1>
 
             <p className="hall-subtitle">
-              {project.subtitle}
+              <MuseumText>{project.subtitle}</MuseumText>
             </p>
           </>
         )}
 
         {isCottage && viewMode === "overview" && (
           <div className="cottage-details">
-            <p>{project.discipline} · {project.status}</p>
-            <p>{project.description}</p>
+            <p><MuseumText>{project.discipline}</MuseumText> · <MuseumText>{project.status}</MuseumText></p>
+            <p><MuseumText>{project.description}</MuseumText></p>
           </div>
         )}
 
         {restriction ? (
-          <p className="gallery-eyebrow">{restriction}</p>
+          <p className="gallery-eyebrow"><MuseumText>{restriction}</MuseumText></p>
         ) : (
           <div className="hall-view-modes">
             <button
@@ -175,9 +174,7 @@ function ExhibitionContent({ slug, era }) {
               }
               aria-pressed={viewMode === "immersive"}
               onClick={() => setViewMode("immersive")}
-            >
-              Immersive Experience
-            </button>
+            ><MuseumText>{"Immersive Experience"}</MuseumText></button>
 
             <button
               className={
@@ -185,9 +182,7 @@ function ExhibitionContent({ slug, era }) {
               }
               aria-pressed={viewMode === "overview"}
               onClick={() => setViewMode("overview")}
-            >
-              Quick Project Overview
-            </button>
+            ><MuseumText>{"Quick Project Overview"}</MuseumText></button>
           </div>
         )}
       </section>
@@ -230,12 +225,11 @@ function ExhibitionContent({ slug, era }) {
             />
 
             <div className="hall-screen-overlay">
-              <p>
-                CHAPTER{" "}
-                {String(activeChapter + 1).padStart(2, "0")}
+              <p><MuseumText>{"CHAPTER"}</MuseumText>{" "}
+                <MuseumText>{String(activeChapter + 1).padStart(2, "0")}</MuseumText>
               </p>
 
-              <h2>{chapters[activeChapter]}</h2>
+              <h2><MuseumText>{chapters[activeChapter]}</MuseumText></h2>
             </div>
           </div>
 
@@ -245,16 +239,14 @@ function ExhibitionContent({ slug, era }) {
             <div className="guide-symbol">∞</div>
 
             <div>
-              <p className="guide-label">
-                ASHIKA · DIGITAL SOUL
-              </p>
+              <p className="guide-label"><MuseumText>{"ASHIKA · DIGITAL SOUL"}</MuseumText></p>
 
-              <h3>Your Exhibition Guide</h3>
+              <h3><MuseumText>{"Your Exhibition Guide"}</MuseumText></h3>
 
               <p>
-                {activeChapter === 0
+                <MuseumText>{activeChapter === 0
                   ? `Welcome to ${project.title}. ${project.description}`
-                  : `${chapters[activeChapter]} — exhibition content coming soon.`}
+                  : `${chapters[activeChapter]} — exhibition content coming soon.`}</MuseumText>
               </p>
             </div>
           </div>
@@ -279,12 +271,10 @@ function ExhibitionContent({ slug, era }) {
               onClick={() =>
                 setActiveChapter((current) => current - 1)
               }
-            >
-              ← Previous
-            </button>
+            ><MuseumText>{"← Previous"}</MuseumText></button>
 
             <span>
-              {activeChapter + 1} / {chapters.length}
+              <MuseumText>{activeChapter + 1}</MuseumText> / <MuseumText>{chapters.length}</MuseumText>
             </span>
 
             <button
@@ -296,18 +286,16 @@ function ExhibitionContent({ slug, era }) {
                 )
               }
             >
-              {activeChapter === chapters.length - 1
+              <MuseumText>{activeChapter === chapters.length - 1
                 ? "Replay ↻"
-                : "Next →"}
+                : "Next →"}</MuseumText>
             </button>
           </div>
 
           {/* CHAPTER LIST */}
 
           <div className="hall-chapters">
-            <p className="gallery-eyebrow">
-              THE CREATIVE JOURNEY
-            </p>
+            <p className="gallery-eyebrow"><MuseumText>{"THE CREATIVE JOURNEY"}</MuseumText></p>
 
             {chapters.map((chapter, index) => (
               <button
@@ -320,13 +308,13 @@ function ExhibitionContent({ slug, era }) {
                 onClick={() => setActiveChapter(index)}
               >
                 <span>
-                  {String(index + 1).padStart(2, "0")}
+                  <MuseumText>{String(index + 1).padStart(2, "0")}</MuseumText>
                 </span>
 
-                <span>{chapter}</span>
+                <span><MuseumText>{chapter}</MuseumText></span>
 
                 <span>
-                  {activeChapter === index ? "●" : "→"}
+                  <MuseumText>{activeChapter === index ? "●" : "→"}</MuseumText>
                 </span>
               </button>
             ))}
@@ -339,31 +327,31 @@ function ExhibitionContent({ slug, era }) {
       {viewMode === "overview" && (
         <section className="hall-overview">
           <p className="gallery-eyebrow">
-            {restriction ? "QUICK PROJECT OVERVIEW" : "PROJECT OVERVIEW"}
+            <MuseumText>{restriction ? "QUICK PROJECT OVERVIEW" : "PROJECT OVERVIEW"}</MuseumText>
           </p>
 
-          {!restriction && <h2>{project.title}</h2>}
+          {!restriction && <h2><MuseumText>{project.title}</MuseumText></h2>}
 
-          <p>{isCottage
+          <p><MuseumText>{isCottage
             ? "The site serves customers ordering a celebration cake and students choosing a class. Both paths end in a reviewable WhatsApp draft. The website takes no payments and stores no submissions."
-            : project.description}</p>
+            : project.description}</MuseumText></p>
 
           <div className="exhibition-tags">
             {project.categories.map((category) => (
-              <span key={category}>{category}</span>
+              <span key={category}><MuseumText>{category}</MuseumText></span>
             ))}
           </div>
 
           {isCottage && (
             <>
-              <h3>Design & Development</h3>
-              <p>Responsive layouts in HTML and CSS, JavaScript navigation with shareable page links, and form validation for cake and class enquiries.</p>
+              <h3><MuseumText>{"Design & Development"}</MuseumText></h3>
+              <p><MuseumText>{"Responsive layouts in HTML and CSS, JavaScript navigation with shareable page links, and form validation for cake and class enquiries."}</MuseumText></p>
               <a className="hall-link" href={`/exhibitions/joyful-cottage/${joyfulCottageChapters[1].screenshots[0][0]}`}
-                target="_blank" rel="noopener noreferrer">View V2 homepage screenshot ↗</a>
-              <h3>Skills</h3>
+                target="_blank" rel="noopener noreferrer"><MuseumText>{"View V2 homepage screenshot ↗"}</MuseumText></a>
+              <h3><MuseumText>{"Skills"}</MuseumText></h3>
               <div className="exhibition-tags">
                 {joyfulCottageChapters.flatMap(item => item.skills).map(skill => (
-                  <span key={skill}>{skill}</span>
+                  <span key={skill}><MuseumText>{skill}</MuseumText></span>
                 ))}
               </div>
             </>
@@ -371,18 +359,16 @@ function ExhibitionContent({ slug, era }) {
 
           {isProBrandz && (
             <>
-              <p>Ashika N. Jayasiri designed and developed the ProBrandz Photography website, from the opening slideshow to the portfolio navigation and photographer profile.</p>
-              <h3>Creative Objective</h3>
-              <p>Introduce Amila Basura through his photographs, help clients explore five specialities and make it easy to enquire about a shoot.</p>
-              <h3>Skills</h3>
+              <p><MuseumText>{"Ashika N. Jayasiri designed and developed the ProBrandz Photography website, from the opening slideshow to the portfolio navigation and photographer profile."}</MuseumText></p>
+              <h3><MuseumText>{"Creative Objective"}</MuseumText></h3>
+              <p><MuseumText>{"Introduce Amila Basura through his photographs, help clients explore five specialities and make it easy to enquire about a shoot."}</MuseumText></p>
+              <h3><MuseumText>{"Skills"}</MuseumText></h3>
               <div className="exhibition-tags">
                 {[...new Set(proBrandzChapters.flatMap(item => item.skills))].map(skill => (
-                  <span key={skill}>{skill}</span>
+                  <span key={skill}><MuseumText>{skill}</MuseumText></span>
                 ))}
               </div>
-              <a href={proBrandzChapters[0].image} target="_blank" rel="noopener noreferrer" className="hall-link">
-                View Homepage Preview ↗
-              </a>
+              <a href={proBrandzChapters[0].image} target="_blank" rel="noopener noreferrer" className="hall-link"><MuseumText>{"View Homepage Preview ↗"}</MuseumText></a>
             </>
           )}
 
@@ -390,13 +376,13 @@ function ExhibitionContent({ slug, era }) {
             <img className="overview-cover" src={project.cover} alt={project.title} />
           ) : (
             <>
-              <h3>The Creative Process</h3>
+              <h3><MuseumText>{"The Creative Process"}</MuseumText></h3>
 
               {chapters.map((chapter, index) => (
                 <p key={chapter}>
-                  {String(index + 1).padStart(2, "0")}
+                  <MuseumText>{String(index + 1).padStart(2, "0")}</MuseumText>
                   {" — "}
-                  {chapter}
+                  <MuseumText>{chapter}</MuseumText>
                 </p>
               ))}
             </>
@@ -410,9 +396,7 @@ function ExhibitionContent({ slug, era }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-            >
-              View Live Project ↗
-            </a>
+            ><MuseumText>{"View Live Project ↗"}</MuseumText></a>
           )}
         </section>
       )}
@@ -421,3 +405,4 @@ function ExhibitionContent({ slug, era }) {
     </main>
   );
 }
+

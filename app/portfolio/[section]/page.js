@@ -1,3 +1,5 @@
+
+import {T as MuseumText} from "../../LanguageSwitch";
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {sections,readPublished,assetUrl} from '../../../lib/museum-cms';
@@ -14,9 +16,9 @@ const researchStudies=[
 function ResearchCover({chart}){
  const colors=['#79addd','#d8b779','#82d6ba'];
  return <div style={{width:'100%',padding:'20px',display:'flex',flexDirection:'column',gap:'12px',minWidth:0}}>
- <div><strong style={{fontSize:'15px',color:'#f1eee8'}}>{chart.label}</strong><div style={{fontSize:'11px',color:'#b8c1d0'}}>{chart.unit}</div></div>
- <div style={{display:'flex',flexDirection:'column',gap:'14px'}}>{chart.values.map(([year,value],i)=><div key={year} style={{display:'grid',gridTemplateColumns:'2.6em minmax(0,1fr) 3.6em',alignItems:'center',gap:'7px',fontSize:'12px',color:'#b8c1d0'}}><span>{year}</span><span style={{height:17,background:'#253345',borderRadius:3,overflow:'hidden'}}><span style={{display:'block',height:'100%',width:(value/chart.max*100)+'%',background:colors[i]}}/></span><strong style={{color:'#f1eee8',textAlign:'right',fontVariantNumeric:'tabular-nums'}}>{value.toLocaleString('en-US')}</strong></div>)}</div>
- <div style={{fontSize:'10px',color:'#b8c1d0'}}>{chart.source}<br/>{chart.note}</div>
+ <div><strong style={{fontSize:'15px',color:'#f1eee8'}}><MuseumText>{chart.label}</MuseumText></strong><div style={{fontSize:'11px',color:'#b8c1d0'}}><MuseumText>{chart.unit}</MuseumText></div></div>
+ <div style={{display:'flex',flexDirection:'column',gap:'14px'}}>{chart.values.map(([year,value],i)=><div key={year} style={{display:'grid',gridTemplateColumns:'2.6em minmax(0,1fr) 3.6em',alignItems:'center',gap:'7px',fontSize:'12px',color:'#b8c1d0'}}><span><MuseumText>{year}</MuseumText></span><span style={{height:17,background:'#253345',borderRadius:3,overflow:'hidden'}}><span style={{display:'block',height:'100%',width:(value/chart.max*100)+'%',background:colors[i]}}/></span><strong style={{color:'#f1eee8',textAlign:'right',fontVariantNumeric:'tabular-nums'}}><MuseumText>{value.toLocaleString('en-US')}</MuseumText></strong></div>)}</div>
+ <div style={{fontSize:'10px',color:'#b8c1d0'}}><MuseumText>{chart.source}</MuseumText><br/><MuseumText>{chart.note}</MuseumText></div>
  </div>
 }
 
@@ -28,14 +30,15 @@ export default async function Portfolio({params}){
  const old=section==='research'?researchStudies:
  section==='creative'?marketingCampaigns.map(p=>({...p,href:'/digital-marketing/'+p.slug})):
  (collections.find(g=>g.name==='Website Development')?.works||[]).map(p=>({title:p.title,industry:'Website project',overview:p.description,image:p.cover,href:p.href}));
- const cards=[...old.map(c=>{const p=items.find(p=>p.legacy_slug&&p.legacy_slug===c.slug);return p?{...c,title:p.title,overview:p.summary,image:assetUrl(p,'cover')||c.image,...(section==='research'?{updatesHref:'/portfolio/research/'+p.id}:{})}:c}),...items.filter(p=>!p.legacy_slug).map(p=>({title:p.title,industry:meta.subtitle,overview:p.summary,image:assetUrl(p,'cover'),href:'/portfolio/'+section+'/'+p.id}))];
+ const cards=[...old.map(c=>{const p=items.find(p=>p.legacy_slug&&p.legacy_slug===c.slug);return p?{...c,title:p.title,overview:p.summary,arabic:p.case_study?.arabic,image:assetUrl(p,'cover')||c.image,...(section==='research'?{updatesHref:'/portfolio/research/'+p.id}:{})}:c}),...items.filter(p=>!p.legacy_slug).map(p=>({title:p.title,industry:meta.subtitle,overview:p.summary,arabic:p.case_study?.arabic,image:assetUrl(p,'cover'),href:'/portfolio/'+section+'/'+p.id}))];
  return <main className={styles.museum}>
- <header className={styles.header}><Link href="/?view=museum"><img src="/images/museum-logo.png" alt="Museum of Digital Infinity"/></Link><nav aria-label="Museum navigation"><Link href="/?view=museum">Museum</Link><Link href="/digital-marketing">Digital Marketing</Link><Link href="/creative-studio">Creative Studio</Link></nav></header>
- <section className={styles.hero}><p className={styles.eyebrow}>THE MUSEUM OF DIGITAL INFINITY</p><h1>{meta.title}</h1><p className={styles.subtitle}>{meta.subtitle}</p><span className={styles.goldLine}/></section>
+ <header className={styles.header}><Link href="/?view=museum"><img src="/images/museum-logo.png" alt="Museum of Digital Infinity"/></Link><nav aria-label="Museum navigation"><Link href="/?view=museum"><MuseumText>{"Museum"}</MuseumText></Link><Link href="/digital-marketing"><MuseumText>{"Digital Marketing"}</MuseumText></Link><Link href="/creative-studio"><MuseumText>{"Creative Studio"}</MuseumText></Link></nav></header>
+ <section className={styles.hero}><p className={styles.eyebrow}><MuseumText>{"THE MUSEUM OF DIGITAL INFINITY"}</MuseumText></p><h1><MuseumText>{meta.title}</MuseumText></h1><p className={styles.subtitle}><MuseumText>{meta.subtitle}</MuseumText></p><span className={styles.goldLine}/></section>
  <section className={styles.collection}><div className={styles.grid}>{cards.map(p=><article className={styles.card} key={p.href}>
-  <Link href={p.href} className={styles.artwork} style={p.chart?{aspectRatio:'auto',minHeight:235,background:'#111c2b'}:undefined} aria-label={'Explore '+p.title}>{p.chart?<ResearchCover chart={p.chart}/>:p.image?<img src={p.image} alt={p.title} loading="lazy" decoding="async"/>:<span>{p.title}</span>}</Link>
-  <div className={styles.cardContent}><span className={styles.industry}>{p.industry}</span><h2>{p.title}</h2>{p.tagline&&<p className={styles.tagline}>{p.tagline}</p>}<p>{p.overview}</p><Link className={styles.button} href={p.href}>Explore {section==='creative'?'Campaign':'Project'} →</Link>{p.updatesHref&&<Link className={styles.button} style={{marginTop:12}} href={p.updatesHref}>Research updates & reports →</Link>}</div>
+  <Link href={p.href} className={styles.artwork} style={p.chart?{aspectRatio:'auto',minHeight:235,background:'#111c2b'}:undefined} aria-label={'Explore '+p.title}>{p.chart?<ResearchCover chart={p.chart}/>:p.image?<img src={p.image} alt={p.title} loading="lazy" decoding="async"/>:<span><MuseumText arabic={p.arabic?.title}>{p.title}</MuseumText></span>}</Link>
+  <div className={styles.cardContent}><span className={styles.industry}><MuseumText arabic={p.arabic?.industry}>{p.industry}</MuseumText></span><h2><MuseumText arabic={p.arabic?.title}>{p.title}</MuseumText></h2>{p.tagline&&<p className={styles.tagline}><MuseumText arabic={p.arabic?.tagline}>{p.tagline}</MuseumText></p>}<p><MuseumText arabic={p.arabic?.summary}>{p.overview}</MuseumText></p><Link className={styles.button} href={p.href}><MuseumText>{"Explore "}</MuseumText><MuseumText>{section==='creative'?'Campaign':'Project'}</MuseumText> →</Link>{p.updatesHref&&<Link className={styles.button} style={{marginTop:12}} href={p.updatesHref}><MuseumText>{"Research updates & reports →"}</MuseumText></Link>}</div>
  </article>)}</div></section>
- <footer className={styles.footer}><p>Created by Ashika N. Jayasiri</p><Link href="/digital-marketing">← Digital Marketing</Link></footer>
+ <footer className={styles.footer}><p><MuseumText>{"Created by Ashika N. Jayasiri"}</MuseumText></p><Link href="/digital-marketing"><MuseumText>{"← Digital Marketing"}</MuseumText></Link></footer>
  </main>
 }
+

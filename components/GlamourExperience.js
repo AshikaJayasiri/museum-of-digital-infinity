@@ -1,4 +1,6 @@
 "use client";
+import {T as MuseumText} from "../app/LanguageSwitch";
+
 
 import ProjectDocumentation from "./ProjectDocumentation";
 
@@ -90,15 +92,11 @@ export default function GlamourExperience({ onSelectChapter }) {
     }`}>
 
       <div className="royal-heading">
-        <p className="royal-eyebrow">
-          THE MUSEUM OF DIGITAL INFINITY
-        </p>
+        <p className="royal-eyebrow"><MuseumText>{"THE MUSEUM OF DIGITAL INFINITY"}</MuseumText></p>
 
-        <h1>Glamour Salon Dubai</h1>
+        <h1><MuseumText>{"Glamour Salon Dubai"}</MuseumText></h1>
 
-        <p className="royal-tagline">
-          Connecting Beauty with Technology
-        </p>
+        <p className="royal-tagline"><MuseumText>{"Connecting Beauty with Technology"}</MuseumText></p>
       </div>
 
       <div className="royal-screen">
@@ -138,7 +136,7 @@ export default function GlamourExperience({ onSelectChapter }) {
             onClick={toggleSound}
             aria-pressed={soundEnabled}
           >
-            {soundEnabled ? "Sound On" : "Enable Sound"}
+            <MuseumText>{soundEnabled ? "Sound On" : "Enable Sound"}</MuseumText>
           </button>
         )}
 
@@ -147,9 +145,7 @@ export default function GlamourExperience({ onSelectChapter }) {
             type="button"
             className="royal-play-button"
             onClick={playVideo}
-          >
-            ▶ Play Scene
-          </button>
+          ><MuseumText>{"▶ Play Scene"}</MuseumText></button>
         )}
 
         {isLastScene && (
@@ -170,14 +166,13 @@ export default function GlamourExperience({ onSelectChapter }) {
         )}
 
         <div className="royal-screen-overlay">
-          <span>
-            SCENE {String(activeScene + 1).padStart(2, "0")}
+          <span><MuseumText>{"SCENE "}</MuseumText><MuseumText>{String(activeScene + 1).padStart(2, "0")}</MuseumText>
             {" / "}
-            {String(scenes.length).padStart(2, "0")}
+            <MuseumText>{String(scenes.length).padStart(2, "0")}</MuseumText>
           </span>
 
-          <h2>{scene.title}</h2>
-          <p>{scene.subtitle}</p>
+          <h2><MuseumText>{scene.title}</MuseumText></h2>
+          <p><MuseumText>{scene.subtitle}</MuseumText></p>
         </div>
       </div>
 
@@ -205,48 +200,34 @@ export default function GlamourExperience({ onSelectChapter }) {
           type="button"
           disabled={activeScene === 0}
           onClick={() => goToScene(activeScene - 1)}
-        >
-          ← Previous
-        </button>
+        ><MuseumText>{"← Previous"}</MuseumText></button>
 
         <button
           type="button"
           onClick={() => goToScene(activeScene)}
-        >
-          ↻ Replay
-        </button>
+        ><MuseumText>{"↻ Replay"}</MuseumText></button>
 
         {!isLastScene && (
           <>
-            <button onClick={() => goToScene(scenes.length - 1)}>
-              Skip Intro
-            </button>
+            <button onClick={() => goToScene(scenes.length - 1)}><MuseumText>{"Skip Intro"}</MuseumText></button>
 
-            <button onClick={() => goToScene(activeScene + 1)}>
-              Continue →
-            </button>
+            <button onClick={() => goToScene(activeScene + 1)}><MuseumText>{"Continue →"}</MuseumText></button>
           </>
         )}
 
         {isLastScene && (
-          <button onClick={() => goToScene(0)}>
-            Restart Journey
-          </button>
+          <button onClick={() => goToScene(0)}><MuseumText>{"Restart Journey"}</MuseumText></button>
         )}
       </div>
 
       {isLastScene && (
         <section className="royal-exhibits">
 
-          <p className="royal-eyebrow">
-            ONE SOUL. DIFFERENT IDENTITIES.
-          </p>
+          <p className="royal-eyebrow"><MuseumText>{"ONE SOUL. DIFFERENT IDENTITIES."}</MuseumText></p>
 
-          <h2>Explore the Glamour Exhibits</h2>
+          <h2><MuseumText>{"Explore the Glamour Exhibits"}</MuseumText></h2>
 
-          <p>
-            Select a chapter to discover the creative journey.
-          </p>
+          <p><MuseumText>{"Select a chapter to discover the creative journey."}</MuseumText></p>
 
           <div className="royal-exhibit-grid">
             {glamourChapters.map((item, index) => (
@@ -256,9 +237,9 @@ export default function GlamourExperience({ onSelectChapter }) {
                 className="royal-exhibit-card"
                 onClick={() => selectChapter(index)}
               >
-                <span>{item.id}</span>
-                <h3>{item.title}</h3>
-                <small>Explore Chapter →</small>
+                <span><MuseumText>{item.id}</MuseumText></span>
+                <h3><MuseumText>{item.title}</MuseumText></h3>
+                <small><MuseumText>{"Explore Chapter →"}</MuseumText></small>
               </button>
             ))}
           </div>
@@ -267,18 +248,14 @@ export default function GlamourExperience({ onSelectChapter }) {
             <div className="royal-chapter-preview">
 
               <nav className="chapter-navigation">
-                <button onClick={backToExhibits}>
-                  ← Back to Exhibits
-                </button>
+                <button onClick={backToExhibits}><MuseumText>{"← Back to Exhibits"}</MuseumText></button>
 
                 <button
                   disabled={selectedChapter === 0}
                   onClick={() =>
                     selectChapter(selectedChapter - 1)
                   }
-                >
-                  ← Previous
-                </button>
+                ><MuseumText>{"← Previous"}</MuseumText></button>
 
                 <button
                   disabled={
@@ -287,15 +264,13 @@ export default function GlamourExperience({ onSelectChapter }) {
                   onClick={() =>
                     selectChapter(selectedChapter + 1)
                   }
-                >
-                  Next Chapter →
-                </button>
+                ><MuseumText>{"Next Chapter →"}</MuseumText></button>
               </nav>
 
-              <h3>{chapter.title}</h3>
+              <h3><MuseumText>{chapter.title}</MuseumText></h3>
 
               <p className="chapter-subtitle">
-                {chapter.subtitle}
+                <MuseumText>{chapter.subtitle}</MuseumText>
               </p>
 
               {chapter.image && (
@@ -308,12 +283,12 @@ export default function GlamourExperience({ onSelectChapter }) {
               )}
 
               <div className="chapter-content">
-                <h4>Project Overview</h4>
-                <p>{chapter.description}</p>
+                <h4><MuseumText>{"Project Overview"}</MuseumText></h4>
+                <p><MuseumText>{chapter.description}</MuseumText></p>
 
 
-                <h4>Creative Objective</h4>
-                <p>{chapter.objective}</p>
+                <h4><MuseumText>{"Creative Objective"}</MuseumText></h4>
+                <p><MuseumText>{chapter.objective}</MuseumText></p>
 
                 {chapter.gallery?.map((image) => (
                   <figure className="royal-design-frame" key={image}>
@@ -331,18 +306,16 @@ export default function GlamourExperience({ onSelectChapter }) {
 
                 {chapter.qr && (
                   <div className="glamour-qr-station">
-                    <h3>Scan to Explore</h3>
+                    <h3><MuseumText>{"Scan to Explore"}</MuseumText></h3>
                     <img
                       src={`${basePath}/scenes/qr-code.webp`}
                       alt="Glamour Salon QR code"
                     />
-                    <p>Connecting the physical and digital.</p>
+                    <p><MuseumText>{"Connecting the physical and digital."}</MuseumText></p>
                     <a className="glamour-live-link"
                        href={liveUrl}
                        target="_blank"
-                       rel="noopener noreferrer">
-                      Visit Live Website
-                    </a>
+                       rel="noopener noreferrer"><MuseumText>{"Visit Live Website"}</MuseumText></a>
                   </div>
                 )}
 
@@ -350,15 +323,13 @@ export default function GlamourExperience({ onSelectChapter }) {
                   <a className="glamour-live-link"
                      href={liveUrl}
                      target="_blank"
-                     rel="noopener noreferrer">
-                    Experience Live Website
-                  </a>
+                     rel="noopener noreferrer"><MuseumText>{"Experience Live Website"}</MuseumText></a>
                 )}
 
-                <h4>Skills Demonstrated</h4>
+                <h4><MuseumText>{"Skills Demonstrated"}</MuseumText></h4>
                 <div className="chapter-skills">
                   {chapter.skills.map(skill => (
-                    <span key={skill}>{skill}</span>
+                    <span key={skill}><MuseumText>{skill}</MuseumText></span>
                   ))}
                 </div>
               </div>
@@ -367,7 +338,7 @@ export default function GlamourExperience({ onSelectChapter }) {
 
           {!chapter && (
             <div className="glamour-qr-station">
-              <h3>Scan to Explore</h3>
+              <h3><MuseumText>{"Scan to Explore"}</MuseumText></h3>
               <a href={liveUrl} target="_blank"
                  rel="noopener noreferrer">
                 <img
@@ -375,13 +346,11 @@ export default function GlamourExperience({ onSelectChapter }) {
                   alt="Glamour Salon QR code"
                 />
               </a>
-              <p>Connecting the physical and digital.</p>
+              <p><MuseumText>{"Connecting the physical and digital."}</MuseumText></p>
               <a className="glamour-live-link"
                  href={liveUrl}
                  target="_blank"
-                 rel="noopener noreferrer">
-                Visit Live Website
-              </a>
+                 rel="noopener noreferrer"><MuseumText>{"Visit Live Website"}</MuseumText></a>
             </div>
           )}
         </section>
@@ -390,9 +359,10 @@ export default function GlamourExperience({ onSelectChapter }) {
       {isLastScene && <ProjectDocumentation slug="glamour-dubai" />}
 
       <footer className="royal-footer">
-        <p>ONE SOUL. DIFFERENT IDENTITIES.</p>
-        <p>Beyond Time. Beyond Limits.</p>
+        <p><MuseumText>{"ONE SOUL. DIFFERENT IDENTITIES."}</MuseumText></p>
+        <p><MuseumText>{"Beyond Time. Beyond Limits."}</MuseumText></p>
       </footer>
     </section>
   );
 }
+
