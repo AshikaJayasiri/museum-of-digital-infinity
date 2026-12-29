@@ -131,6 +131,13 @@
   background: #0c1424;
 }
 
+.grid > .card:only-child {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+}
+
 .artwork {
   display: flex;
   align-items: center;
