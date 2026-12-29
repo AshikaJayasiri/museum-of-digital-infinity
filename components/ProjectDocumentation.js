@@ -1,3 +1,5 @@
+
+import {T as MuseumText} from "../app/LanguageSwitch";
 import "./ProjectDocumentation.css";
 
 const documents = {
@@ -36,15 +38,15 @@ const documents = {
 export default function ProjectDocumentation({ slug }) {
   return (
     <section className="royal-documentation">
-      <p className="royal-eyebrow">THE CREATIVE JOURNEY</p>
-      <h2>Project Documentation</h2>
+      <p className="royal-eyebrow"><MuseumText>{"THE CREATIVE JOURNEY"}</MuseumText></p>
+      <h2><MuseumText>{"Project Documentation"}</MuseumText></h2>
       <div className="royal-document-grid">
         {documents[slug].map(([title, file]) => {
           const src = `/exhibitions/${slug}/${encodeURIComponent(file)}`;
           const pdf = file.toLowerCase().endsWith(".pdf");
           return (
             <article className="royal-document-card" key={file}>
-              <h3>{title}</h3>
+              <h3><MuseumText>{title}</MuseumText></h3>
               {!pdf && (
                 <a href={src} target="_blank" rel="noopener noreferrer">
                   <img src={src} alt={title} loading="lazy" />
@@ -52,9 +54,9 @@ export default function ProjectDocumentation({ slug }) {
               )}
               <div className="royal-document-links">
                 <a href={src} target="_blank" rel="noopener noreferrer">
-                  {pdf ? "View Case Study ↗" : "View Full Resolution ↗"}
+                  <MuseumText>{pdf ? "View Case Study ↗" : "View Full Resolution ↗"}</MuseumText>
                 </a>
-                {pdf && <a href={src} download>Download PDF ↓</a>}
+                {pdf && <a href={src} download><MuseumText>{"Download PDF ↓"}</MuseumText></a>}
               </div>
             </article>
           );
@@ -63,3 +65,4 @@ export default function ProjectDocumentation({ slug }) {
     </section>
   );
 }
+

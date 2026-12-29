@@ -1,4 +1,6 @@
 "use client";
+import {T as MuseumText} from "../app/LanguageSwitch";
+
 
 import { useRef, useState } from "react";
 import CampaignVideo from "./CampaignVideo";
@@ -30,7 +32,7 @@ export default function MotionGallery() {
               setFilter(category);
             }}
           >
-            {category ?? "All Works"}
+            <MuseumText>{category ?? "All Works"}</MuseumText>
           </button>
         ))}
       </div>
@@ -43,15 +45,15 @@ export default function MotionGallery() {
                 file={file}
                 onPlay={playOne}
               />
-              <p>{category}</p>
-              <h2>{title}</h2>
+              <p><MuseumText>{category}</MuseumText></p>
+              <h2><MuseumText>{title}</MuseumText></h2>
               <p style={{
                 color: "#c5a059",
                 fontStyle: "italic",
                 lineHeight: 1.5,
                 marginBottom: "10px"
-              }}>{tagline}</p>
-              <p className="project-description">{description}</p>
+              }}><MuseumText>{tagline}</MuseumText></p>
+              <p className="project-description"><MuseumText>{description}</MuseumText></p>
             </article>
           ))
         )}
@@ -59,3 +61,4 @@ export default function MotionGallery() {
     </>
   );
 }
+

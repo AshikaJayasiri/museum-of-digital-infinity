@@ -1,3 +1,5 @@
+
+import {T as MuseumText} from "../../LanguageSwitch";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -49,55 +51,49 @@ export default async function CampaignExperience({ params }) {
           <img src="/images/museum-logo.png" alt="Museum of Digital Infinity" />
         </Link>
         <nav aria-label="Campaign navigation">
-          <Link href="/?view=museum">Museum</Link>
-          <Link href="/digital-marketing">All Campaigns</Link>
-          <Link href="/motion-gallery">Motion Gallery</Link>
-          <Link href="/recruiters">Recruiters</Link>
+          <Link href="/?view=museum"><MuseumText>{"Museum"}</MuseumText></Link>
+          <Link href="/digital-marketing"><MuseumText>{"All Campaigns"}</MuseumText></Link>
+          <Link href="/motion-gallery"><MuseumText>{"Motion Gallery"}</MuseumText></Link>
+          <Link href="/recruiters"><MuseumText>{"Recruiters"}</MuseumText></Link>
         </nav>
       </header>
 
       <section className={styles.hero}>
-        <p className={styles.eyebrow}>
-          CAMPAIGN {String(index + 1).padStart(2, "0")} · {campaign.industry}
+        <p className={styles.eyebrow}><MuseumText>{"CAMPAIGN "}</MuseumText><MuseumText>{String(index + 1).padStart(2, "0")}</MuseumText> · <MuseumText arabic={study.arabic?.industry}>{campaign.industry}</MuseumText>
         </p>
-        <h1>{campaign.title}</h1>
-        <p className={styles.subtitle}>{campaign.tagline}</p>
+        <h1><MuseumText arabic={study.arabic?.title}>{campaign.title}</MuseumText></h1>
+        <p className={styles.subtitle}><MuseumText arabic={study.arabic?.tagline}>{campaign.tagline}</MuseumText></p>
         <span className={styles.goldLine} />
-        <p className={styles.note}>Independent Concept Campaign</p>
-        <p className={styles.note}>
-          AI-assisted concept artwork. Any contact details,
-          website addresses or social media handles shown
-          within the artwork are illustrative placeholders
-          and are not verified business contacts.
-        </p>
+        <p className={styles.note}><MuseumText>{"Independent Concept Campaign"}</MuseumText></p>
+        <p className={styles.note}><MuseumText>{"AI-assisted concept artwork. Any contact details, website addresses or social media handles shown within the artwork are illustrative placeholders and are not verified business contacts."}</MuseumText></p>
       </section>
 
       <div className={styles.detailContainer}>
 
         <section className={styles.detailSection}>
-          <p className={styles.eyebrow}>01 — CAMPAIGN OVERVIEW</p>
-          <h2>The Vision</h2>
-          <p>{campaign.overview}</p>
+          <p className={styles.eyebrow}><MuseumText>{"01 — CAMPAIGN OVERVIEW"}</MuseumText></p>
+          <h2><MuseumText>{"The Vision"}</MuseumText></h2>
+          <p><MuseumText arabic={study.arabic?.summary}>{campaign.overview}</MuseumText></p>
 
           <div className={styles.strategyGrid}>
             <article className={styles.panel}>
-              <h3>Campaign Objective</h3>
-              <p>{campaign.objective}</p>
+              <h3><MuseumText>{"Campaign Objective"}</MuseumText></h3>
+              <p><MuseumText arabic={study.arabic?.objective}>{campaign.objective}</MuseumText></p>
             </article>
             <article className={styles.panel}>
-              <h3>Target Audience</h3>
-              <p>{campaign.audience}</p>
+              <h3><MuseumText>{"Target Audience"}</MuseumText></h3>
+              <p><MuseumText arabic={study.arabic?.audience}>{campaign.audience}</MuseumText></p>
             </article>
           </div>
         </section>
 
         <section className={styles.detailSection}>
-          <p className={styles.eyebrow}>02 — CREATIVE ASSETS</p>
-          <h2>Visual Campaign Experience</h2>
+          <p className={styles.eyebrow}><MuseumText>{"02 — CREATIVE ASSETS"}</MuseumText></p>
+          <h2><MuseumText>{"Visual Campaign Experience"}</MuseumText></h2>
 
           <div className={styles.mediaGrid}>
             <article className={styles.mediaPanel}>
-              <h3>Social Media Artwork</h3>
+              <h3><MuseumText>{"Social Media Artwork"}</MuseumText></h3>
               <div className={styles.mediaFrame}>
                 <img
                   src={campaign.image}
@@ -106,13 +102,11 @@ export default async function CampaignExperience({ params }) {
                   decoding="async"
                 />
               </div>
-              <p className={styles.note}>
-                AI-assisted conceptual artwork · Original proportions preserved
-              </p>
+              <p className={styles.note}><MuseumText>{"AI-assisted conceptual artwork · Original proportions preserved"}</MuseumText></p>
             </article>
 
             <article className={styles.mediaPanel}>
-              <h3>Promotional Film</h3>
+              <h3><MuseumText>{"Promotional Film"}</MuseumText></h3>
               <div className={styles.mediaFrame}>
                 {campaign.video ? (override?.video_path?<video src={campaign.video} controls playsInline preload="metadata" style={{width:'100%',maxHeight:'75vh'}}/>:
                   <CampaignPlayer
@@ -122,34 +116,30 @@ export default async function CampaignExperience({ params }) {
                   />
                 ) : (
                   <div className={styles.placeholder}>
-                    <p>Promotional Film</p>
-                    <span>Media selection pending</span>
+                    <p><MuseumText>{"Promotional Film"}</MuseumText></p>
+                    <span><MuseumText>{"Media selection pending"}</MuseumText></span>
                   </div>
                 )}
               </div>
               <p className={styles.note}>
-                {campaign.video
+                <MuseumText>{campaign.video
                   ? "AI-assisted cinematic content · Play to watch"
-                  : "Film will be added after media verification."}
+                  : "Film will be added after media verification."}</MuseumText>
               </p>
             </article>
           </div>
 
-          <p className={styles.disclosure}>
-            Concept artwork may contain illustrative brand or contact details.
-            These are sample design elements, not verified business contacts.
-            The imagery does not represent confirmed clients or commercial results.
-          </p>
+          <p className={styles.disclosure}><MuseumText>{"Concept artwork may contain illustrative brand or contact details. These are sample design elements, not verified business contacts. The imagery does not represent confirmed clients or commercial results."}</MuseumText></p>
         </section>
 
         {(study.design||gallery.length>0)&&<section className={styles.detailSection}>
-          <h2>Product Design &amp; Development</h2>{study.design&&<p style={{whiteSpace:'pre-wrap'}}>{study.design}</p>}
-          <div className={styles.mediaGrid}>{gallery.map(g=><figure key={g.path} className={styles.mediaPanel}><img src={galleryUrl(override.id,g.path)} alt={g.caption||g.name} loading="lazy" style={{width:'100%',maxHeight:600,objectFit:'contain'}}/>{g.caption&&<figcaption>{g.caption}</figcaption>}</figure>)}</div>
+          <h2><MuseumText>{"Product Design & Development"}</MuseumText></h2>{study.design&&<p style={{whiteSpace:'pre-wrap'}}><MuseumText arabic={study.arabic?.design}>{study.design}</MuseumText></p>}
+          <div className={styles.mediaGrid}>{gallery.map(g=><figure key={g.path} className={styles.mediaPanel}><img src={galleryUrl(override.id,g.path)} alt={g.caption||g.name} loading="lazy" style={{width:'100%',maxHeight:600,objectFit:'contain'}}/>{g.caption&&<figcaption><MuseumText>{g.caption}</MuseumText></figcaption>}</figure>)}</div>
         </section>}
         <section className={styles.detailSection}>
-          <p className={styles.eyebrow}>03 — CREATIVE STRATEGY</p>
-          <h2>From Vision to Campaign</h2>
-          <p>{campaign.strategy}</p>
+          <p className={styles.eyebrow}><MuseumText>{"03 — CREATIVE STRATEGY"}</MuseumText></p>
+          <h2><MuseumText>{"From Vision to Campaign"}</MuseumText></h2>
+          <p><MuseumText arabic={study.arabic?.strategy}>{campaign.strategy}</MuseumText></p>
 
           <div className={styles.processGrid}>
             {[
@@ -159,61 +149,59 @@ export default async function CampaignExperience({ params }) {
               ["04", "Platform Strategy", study.platform??"Adapt messaging and formats for social media."]
             ].map(([number, title, description]) => (
               <article className={styles.panel} key={number}>
-                <span className={styles.eyebrow}>{number}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <span className={styles.eyebrow}><MuseumText>{number}</MuseumText></span>
+                <h3><MuseumText>{title}</MuseumText></h3>
+                <p><MuseumText>{description}</MuseumText></p>
               </article>
             ))}
           </div>
         </section>
 
-        {study.script&&<section className={styles.detailSection}><h2>Original Script / Storyboard</h2><p style={{whiteSpace:'pre-wrap'}}>{study.script}</p></section>}
-        {override?.details&&<section className={styles.detailSection}><h2>Project details</h2><p style={{whiteSpace:'pre-wrap'}}>{override.details}</p></section>}
-        {override&&['pdf','excel','csv'].some(k=>assetUrl(override,k))&&<section className={styles.detailSection}><h2>Project documents</h2>{['pdf','excel','csv'].filter(k=>assetUrl(override,k)).map(k=><p key={k}><a className={styles.button} href={assetUrl(override,k)+'?download=1'}>Download {k.toUpperCase()}</a></p>)}</section>}
+        {study.script&&<section className={styles.detailSection}><h2><MuseumText>{"Original Script / Storyboard"}</MuseumText></h2><p style={{whiteSpace:'pre-wrap'}}><MuseumText arabic={study.arabic?.script}>{study.script}</MuseumText></p></section>}
+        {override?.details&&<section className={styles.detailSection}><h2><MuseumText>{"Project details"}</MuseumText></h2><p style={{whiteSpace:'pre-wrap'}}><MuseumText>{override.details}</MuseumText></p></section>}
+        {override&&['pdf','excel','csv'].some(k=>assetUrl(override,k))&&<section className={styles.detailSection}><h2><MuseumText>{"Project documents"}</MuseumText></h2>{['pdf','excel','csv'].filter(k=>assetUrl(override,k)).map(k=><p key={k}><a className={styles.button} href={assetUrl(override,k)+'?download=1'}><MuseumText>{"Download "}</MuseumText><MuseumText>{k.toUpperCase()}</MuseumText></a></p>)}</section>}
         <section className={styles.detailSection}>
-          <p className={styles.eyebrow}>04 — SOCIAL MEDIA COPY</p>
-          <h2>Words That Connect</h2>
+          <p className={styles.eyebrow}><MuseumText>{"04 — SOCIAL MEDIA COPY"}</MuseumText></p>
+          <h2><MuseumText>{"Words That Connect"}</MuseumText></h2>
 
           <div className={styles.strategyGrid}>
             <article className={styles.panel}>
-              <h3>Instagram Caption</h3>
-              <p>{campaign.instagram}</p>
+              <h3><MuseumText>{"Instagram Caption"}</MuseumText></h3>
+              <p><MuseumText arabic={study.arabic?.instagram}>{campaign.instagram}</MuseumText></p>
             </article>
             <article className={styles.panel}>
-              <h3>Facebook Caption</h3>
-              <p>{campaign.facebook}</p>
+              <h3><MuseumText>{"Facebook Caption"}</MuseumText></h3>
+              <p><MuseumText arabic={study.arabic?.facebook}>{campaign.facebook}</MuseumText></p>
             </article>
           </div>
 
           <div className={styles.ctaPanel}>
-            <p className={styles.eyebrow}>PROPOSED CALL TO ACTION</p>
-            <h3>{campaign.cta}</h3>
+            <p className={styles.eyebrow}><MuseumText>{"PROPOSED CALL TO ACTION"}</MuseumText></p>
+            <h3><MuseumText arabic={study.arabic?.cta}>{campaign.cta}</MuseumText></h3>
           </div>
         </section>
 
         <section className={styles.detailSection}>
-          <p className={styles.eyebrow}>05 — CONTENT PLANNING</p>
-          <h2>Proposed Social Media Calendar</h2>
-          <p className={styles.note}>
-            Sample weekly publishing plan — not a record of published posts.
-          </p>
+          <p className={styles.eyebrow}><MuseumText>{"05 — CONTENT PLANNING"}</MuseumText></p>
+          <h2><MuseumText>{"Proposed Social Media Calendar"}</MuseumText></h2>
+          <p className={styles.note}><MuseumText>{"Sample weekly publishing plan — not a record of published posts."}</MuseumText></p>
 
           <div className={styles.calendar}>
             {calendar.map((item,i) => (
               <article className={styles.panel} key={i}>
-                <p className={styles.eyebrow}>{item.day}</p>
-                <h3>{item.topic}</h3>
+                <p className={styles.eyebrow}><MuseumText>{item.day}</MuseumText></p>
+                <h3><MuseumText>{item.topic}</MuseumText></h3>
                 <dl>
-                  <dt>Platform</dt>
-                  <dd>{item.platform}</dd>
-                  <dt>Format</dt>
-                  <dd>{item.format}</dd>
-                  <dt>Objective</dt>
-                  <dd>{item.objective}</dd>
-                  <dt>Caption</dt>
-                  <dd>{item.caption}</dd>
-                  <dt>Call to Action</dt>
-                  <dd>{item.cta}</dd>
+                  <dt><MuseumText>{"Platform"}</MuseumText></dt>
+                  <dd><MuseumText>{item.platform}</MuseumText></dd>
+                  <dt><MuseumText>{"Format"}</MuseumText></dt>
+                  <dd><MuseumText>{item.format}</MuseumText></dd>
+                  <dt><MuseumText>{"Objective"}</MuseumText></dt>
+                  <dd><MuseumText>{item.objective}</MuseumText></dd>
+                  <dt><MuseumText>{"Caption"}</MuseumText></dt>
+                  <dd><MuseumText>{item.caption}</MuseumText></dd>
+                  <dt><MuseumText>{"Call to Action"}</MuseumText></dt>
+                  <dd><MuseumText>{item.cta}</MuseumText></dd>
                 </dl>
               </article>
             ))}
@@ -221,57 +209,44 @@ export default async function CampaignExperience({ params }) {
         </section>
 
         <section className={styles.detailSection}>
-          <p className={styles.eyebrow}>06 — MEASUREMENT STRATEGY</p>
-          <h2>Measuring Campaign Success</h2>
-          <p>
-            Proposed key performance indicators for evaluating
-            the campaign if launched.
-          </p>
+          <p className={styles.eyebrow}><MuseumText>{"06 — MEASUREMENT STRATEGY"}</MuseumText></p>
+          <h2><MuseumText>{"Measuring Campaign Success"}</MuseumText></h2>
+          <p><MuseumText>{"Proposed key performance indicators for evaluating the campaign if launched."}</MuseumText></p>
           <div className={styles.kpiGrid}>
             {kpis.map(([objective, metric],i) => (
               <article className={styles.panel} key={i}>
-                <p className={styles.eyebrow}>{objective}</p>
-                <h3>{metric}</h3>
+                <p className={styles.eyebrow}><MuseumText>{objective}</MuseumText></p>
+                <h3><MuseumText>{metric}</MuseumText></h3>
               </article>
             ))}
           </div>
-          <p className={styles.note}>
-            Proposed measurement framework only.
-            No actual performance results are claimed.
-          </p>
+          <p className={styles.note}><MuseumText>{"Proposed measurement framework only. No actual performance results are claimed."}</MuseumText></p>
         </section>
 
         <section className={styles.detailSection}>
-          <p className={styles.eyebrow}>07 — CREATIVE CAPABILITIES</p>
-          <h2>Skills Demonstrated</h2>
+          <p className={styles.eyebrow}><MuseumText>{"07 — CREATIVE CAPABILITIES"}</MuseumText></p>
+          <h2><MuseumText>{"Skills Demonstrated"}</MuseumText></h2>
           <div className={styles.skillTags}>
             {campaign.skills.map(skill => (
-              <span key={skill}>{skill}</span>
+              <span key={skill}><MuseumText>{skill}</MuseumText></span>
             ))}
           </div>
-          <p className={styles.disclosure}>
-            This portfolio demonstrates creative production and proposed
-            marketing strategy. No paid advertising performance, conversion
-            results or commercial campaign metrics are claimed.
-          </p>
+          <p className={styles.disclosure}><MuseumText>{"This portfolio demonstrates creative production and proposed marketing strategy. No paid advertising performance, conversion results or commercial campaign metrics are claimed."}</MuseumText></p>
         </section>
 
         <div className={styles.bottomNav}>
-          <Link className={styles.button} href="/digital-marketing">
-            ← All Campaigns
-          </Link>
+          <Link className={styles.button} href="/digital-marketing"><MuseumText>{"← All Campaigns"}</MuseumText></Link>
           <Link className={styles.button}
-            href={`/digital-marketing/${next.slug}`}>
-            Next Campaign →
-          </Link>
+            href={`/digital-marketing/${next.slug}`}><MuseumText>{"Next Campaign →"}</MuseumText></Link>
         </div>
       </div>
 
       <footer className={styles.footer}>
-        <p>Created by Ashika N. Jayasiri</p>
-        <p>One Soul. Different Identities.</p>
-        <Link href="/?view=museum">Return to Museum →</Link>
+        <p><MuseumText>{"Created by Ashika N. Jayasiri"}</MuseumText></p>
+        <p><MuseumText>{"One Soul. Different Identities."}</MuseumText></p>
+        <Link href="/?view=museum"><MuseumText>{"Return to Museum →"}</MuseumText></Link>
       </footer>
     </main>
   );
 }
+

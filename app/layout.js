@@ -11,7 +11,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>{children}<LanguageSwitch /></body>
+      <body><LanguageSwitch>{children}</LanguageSwitch></body>
     </html>
   );
 }

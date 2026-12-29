@@ -1,4 +1,6 @@
 "use client";
+import {T as MuseumText} from "../LanguageSwitch";
+
 
 import { useRef, useState } from "react";
 import styles from "./marketing.module.css";
@@ -38,10 +40,11 @@ export default function CampaignPlayer({ src, title, slug }) {
         >
           <span className={styles.playCircle}>▶</span>
           <span className={styles.playLabel}>
-            {error ? "Retry playback" : "Watch Promotional Film"}
+            <MuseumText>{error ? "Retry playback" : "Watch Promotional Film"}</MuseumText>
           </span>
         </button>
       )}
     </div>
   );
 }
+

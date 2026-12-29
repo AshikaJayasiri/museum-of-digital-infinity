@@ -1,4 +1,6 @@
 'use client';
+import {T as MuseumText} from "../../../LanguageSwitch";
+
 import {useState} from 'react';
 const labels={pdf:'PDF report / detail sheet',excel:'Excel workbook',csv:'CSV dataset'};
 function parseCsv(text){
@@ -39,11 +41,12 @@ export default function DocumentPreview({docs}){
  async function open(doc){setActive(doc);setSheets([]);setError('');setIndex(0);if(doc.kind==='pdf')return;setLoading(true);
  try{const res=await fetch(doc.url+'?preview=1',{cache:'no-store'});if(!res.ok)throw Error('Preview unavailable or exceeds 8 MB. You can download the document.');setSheets(doc.kind==='csv'?[{name:'CSV',rows:parseCsv(await res.text())}]:await parseXlsx(await res.arrayBuffer()))}catch(e){setError(e.message)}finally{setLoading(false)}}
  const rows=sheets[index]?.rows||[];
- return <div><div style={{display:'flex',gap:12,flexWrap:'wrap'}}>{docs.map(d=><button key={d.url} disabled={loading} onClick={()=>open(d)} style={{color:'#d9b773',border:'1px solid #d9b773',background:'#111c2b',padding:'12px 16px',borderRadius:5,cursor:'pointer'}}>View {d.name||labels[d.kind]}</button>)}</div>
+ return <div><div style={{display:'flex',gap:12,flexWrap:'wrap'}}>{docs.map(d=><button key={d.url} disabled={loading} onClick={()=>open(d)} style={{color:'#d9b773',border:'1px solid #d9b773',background:'#111c2b',padding:'12px 16px',borderRadius:5,cursor:'pointer'}}><MuseumText>{"View "}</MuseumText><MuseumText>{d.name||labels[d.kind]}</MuseumText></button>)}</div>
  {active&&<section aria-label={'Preview '+labels[active.kind]} style={{marginTop:20,border:'1px solid #34465d',padding:16,borderRadius:6}}>
- <div style={{display:'flex',gap:16,flexWrap:'wrap',alignItems:'center',justifyContent:'space-between'}}><h3>{active.name||labels[active.kind]}</h3><a href={active.url+'?download=1'}>Download {active.kind.toUpperCase()} ↓</a><button disabled={loading} onClick={()=>setActive(null)}>Close ×</button></div>
- {loading&&<p role="status">Loading preview…</p>}{error&&<p role="alert">{error}</p>}
- {active.kind==='pdf'&&<><p>Browser PDF preview</p><iframe src={active.url} title="PDF preview" referrerPolicy="no-referrer" style={{width:'100%',height:'72vh',border:0,background:'#fff'}}/><a href={active.url} target="_blank" rel="noreferrer">Open PDF in new tab</a></>}
- {sheets.length>0&&<><label>Worksheet <select value={index} onChange={e=>setIndex(Number(e.target.value))}>{sheets.map((s,i)=><option value={i} key={i}>{s.name}</option>)}</select></label><p>Read-only values, up to 201 rows and 40 columns per worksheet. Formulas are not recalculated; workbook formatting and charts require download.</p><div style={{overflow:'auto',maxHeight:'65vh'}}><table style={{borderCollapse:'collapse',minWidth:'100%'}}><tbody>{rows.map((row,i)=><tr key={i}>{row.slice(0,40).map((x,j)=><td key={j} style={{border:'1px solid #34465d',padding:9,whiteSpace:'pre-wrap'}}>{x}</td>)}</tr>)}</tbody></table></div></>}
+ <div style={{display:'flex',gap:16,flexWrap:'wrap',alignItems:'center',justifyContent:'space-between'}}><h3><MuseumText>{active.name||labels[active.kind]}</MuseumText></h3><a href={active.url+'?download=1'}><MuseumText>{"Download "}</MuseumText><MuseumText>{active.kind.toUpperCase()}</MuseumText> ↓</a><button disabled={loading} onClick={()=>setActive(null)}><MuseumText>{"Close ×"}</MuseumText></button></div>
+ {loading&&<p role="status"><MuseumText>{"Loading preview…"}</MuseumText></p>}{error&&<p role="alert"><MuseumText>{error}</MuseumText></p>}
+ {active.kind==='pdf'&&<><p><MuseumText>{"Browser PDF preview"}</MuseumText></p><iframe src={active.url} title="PDF preview" referrerPolicy="no-referrer" style={{width:'100%',height:'72vh',border:0,background:'#fff'}}/><a href={active.url} target="_blank" rel="noreferrer"><MuseumText>{"Open PDF in new tab"}</MuseumText></a></>}
+ {sheets.length>0&&<><label><MuseumText>{"Worksheet "}</MuseumText><select value={index} onChange={e=>setIndex(Number(e.target.value))}>{sheets.map((s,i)=><option value={i} key={i}>{s.name}</option>)}</select></label><p><MuseumText>{"Read-only values, up to 201 rows and 40 columns per worksheet. Formulas are not recalculated; workbook formatting and charts require download."}</MuseumText></p><div style={{overflow:'auto',maxHeight:'65vh'}}><table style={{borderCollapse:'collapse',minWidth:'100%'}}><tbody>{rows.map((row,i)=><tr key={i}>{row.slice(0,40).map((x,j)=><td key={j} style={{border:'1px solid #34465d',padding:9,whiteSpace:'pre-wrap'}}><MuseumText>{x}</MuseumText></td>)}</tr>)}</tbody></table></div></>}
  </section>}</div>
 }
+

@@ -1,4 +1,6 @@
 "use client";
+import {T as MuseumText} from "../app/LanguageSwitch";
+
 
 import ProjectDocumentation from "./ProjectDocumentation";
 
@@ -59,8 +61,8 @@ function MediaGallery({ items, folder = "sence/", storyboard = false }) {
         return (
           <a key={file} href={src} target="_blank" rel="noopener noreferrer">
             <img src={src} alt="" />
-            {storyboard && <strong>0{index + 1} · </strong>}
-            {label} ↗
+            {storyboard && <strong>0<MuseumText>{index + 1}</MuseumText> · </strong>}
+            <MuseumText>{label}</MuseumText> ↗
           </a>
         );
       })}
@@ -73,8 +75,8 @@ function ChapterMedia({ chapter }) {
     return (
       <section className="cottage-media">
         <MediaGallery items={chapter.screenshots} folder="" />
-        <h3>Early planning documents</h3>
-        <p>The review build uses editable WhatsApp enquiries. Payments, uploads and an admin dashboard were proposed only.</p>
+        <h3><MuseumText>{"Early planning documents"}</MuseumText></h3>
+        <p><MuseumText>{"The review build uses editable WhatsApp enquiries. Payments, uploads and an admin dashboard were proposed only."}</MuseumText></p>
         <MediaGallery items={plans} />
       </section>
     );
@@ -83,10 +85,10 @@ function ChapterMedia({ chapter }) {
   if (!chapter.video) return null;
   return (
     <section className="cottage-media">
-      <p>The film and six stills are AI-generated conceptual visualizations. They do not depict Chathuri’s actual cakes or clients.</p>
+      <p><MuseumText>{"The film and six stills are AI-generated conceptual visualizations. They do not depict Chathuri’s actual cakes or clients."}</MuseumText></p>
       <video controls playsInline preload="metadata" aria-label="Joyful Cottage concept film"
         poster={`${assets}/sence/${studies[0][0]}`} src={`${assets}/${chapter.video}`} />
-      <h3>Film storyboard</h3>
+      <h3><MuseumText>{"Film storyboard"}</MuseumText></h3>
       <MediaGallery items={studies} storyboard />
     </section>
   );
@@ -98,11 +100,12 @@ export default function JoyfulCottageExperience({ project }) {
       project={project} theme="cottage-theme" assets={assets} scenes={scenes}
       chapters={chapters} exhibitsTitle="Explore Joyful Cottage"
       HallPanels={HallPanels} ChapterMedia={ChapterMedia}
-      details={<p className="cottage-status">{project.discipline} · {project.status}</p>}
+      details={<p className="cottage-status"><MuseumText>{project.discipline}</MuseumText> · <MuseumText>{project.status}</MuseumText></p>}
       credits={<>
-          <p className="cottage-details">{project.description}</p>
+          <p className="cottage-details"><MuseumText>{project.description}</MuseumText></p>
           <ProjectDocumentation slug="joyful-cottage" />
         </>}
     />
   );
 }
+
