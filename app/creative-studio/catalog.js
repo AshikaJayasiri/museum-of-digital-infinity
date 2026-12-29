@@ -1,5 +1,4 @@
 import { exhibitions } from "../../data/exhibitions";
-import { marketingCampaigns } from "../../data/marketingCampaigns";
 import { nefertitiChapters } from "../../data/nefertitiChapters";
 import { glamourChapters } from "../../data/glamourChapters";
 import { joyfulCottageChapters } from "../../data/joyfulCottageChapters";
@@ -53,21 +52,10 @@ export const collections = [
   { name: 'Brand & Visual Design', works: select(['nefertiti-royale', 'glamour-dubai', 'blue-sapphire']) },
   {
     name: 'Digital Marketing',
-    works: marketingCampaigns.map(campaign => ({
-      slug: campaign.slug,
-      title: campaign.title,
-      description: campaign.overview,
-      status: 'Independent Concept Campaign',
-      categories: ['Digital Marketing'],
-      cover: campaign.image,
-      href: '/digital-marketing/' + campaign.slug,
-      media: [
-        { image: campaign.image, label: 'Social Media Artwork' },
-        ...(campaign.video ? [
-          { video: campaign.video, label: 'Promotional Film' }
-        ] : [])
-      ]
-    }))
+    works: [
+      {slug:'research-hub',title:'Research Hub',status:'Market Research & Data Analytics',cover:'/research/research-hub-cover.webp',href:'/portfolio/research',directHref:true},
+      {slug:'creative-hub',title:'Creative Hub',status:'Digital Campaigns & Creative Work',cover:'/campaigns/beyond-the-blueprint.webp',href:'/portfolio/creative',directHref:true}
+    ]
   },
   { name: 'Museum Exhibitions', works: projects },
 ];

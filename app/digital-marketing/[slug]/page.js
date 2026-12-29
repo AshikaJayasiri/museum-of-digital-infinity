@@ -5,6 +5,8 @@ import {
   getCampaign,
   getContentCalendar
 } from "../../../data/marketingCampaigns";
+import {cleanCase,cleanGallery,galleryUrl} from "../../../lib/case-study";
+import {readPublished,assetUrl} from "../../../lib/museum-cms";
 import styles from "../marketing.module.css";
 import CampaignPlayer from "../CampaignPlayer";
 import { campaignKPIs } from "../../../data/campaignKPIs";
@@ -27,11 +29,16 @@ export async function generateMetadata({ params }) {
 
 export default async function CampaignExperience({ params }) {
   const { slug } = await params;
-  const campaign = getCampaign(slug);
+  const original = getCampaign(slug);
 
-  if (!campaign) notFound();
+  if (!original) notFound();
 
-  const calendar = getContentCalendar(campaign);
+  const override=(await readPublished("creative")).find(p=>p.legacy_slug===slug);
+  const study=cleanCase('creative',override?.case_study);
+  const campaign=override?{...original,...study,title:override.title,overview:override.summary,image:assetUrl(override,'cover')||original.image,video:assetUrl(override,'video')||original.video,skills:study.skills?.split('\n').filter(Boolean)||original.skills}:original;
+  const calendar=study.calendar||getContentCalendar(campaign);
+  const kpis=study.kpis?.map(r=>[r.objective,r.metric])||campaignKPIs[campaign.slug];
+  const gallery=cleanGallery(override?.id,override?.gallery);
   const index = marketingCampaigns.findIndex(item => item.slug === slug);
   const next = marketingCampaigns[(index + 1) % marketingCampaigns.length];
 
@@ -107,7 +114,7 @@ export default async function CampaignExperience({ params }) {
             <article className={styles.mediaPanel}>
               <h3>Promotional Film</h3>
               <div className={styles.mediaFrame}>
-                {campaign.video ? (
+                {campaign.video ? (override?.video_path?<video src={campaign.video} controls playsInline preload="metadata" style={{width:'100%',maxHeight:'75vh'}}/>:
                   <CampaignPlayer
                     src={campaign.video}
                     title={campaign.title}
@@ -135,6 +142,10 @@ export default async function CampaignExperience({ params }) {
           </p>
         </section>
 
+        {(study.design||gallery.length>0)&&<section className={styles.detailSection}>
+          <h2>Product Design &amp; Development</h2>{study.design&&<p style={{whiteSpace:'pre-wrap'}}>{study.design}</p>}
+          <div className={styles.mediaGrid}>{gallery.map(g=><figure key={g.path} className={styles.mediaPanel}><img src={galleryUrl(override.id,g.path)} alt={g.caption||g.name} loading="lazy" style={{width:'100%',maxHeight:600,objectFit:'contain'}}/>{g.caption&&<figcaption>{g.caption}</figcaption>}</figure>)}</div>
+        </section>}
         <section className={styles.detailSection}>
           <p className={styles.eyebrow}>03 — CREATIVE STRATEGY</p>
           <h2>From Vision to Campaign</h2>
@@ -142,10 +153,10 @@ export default async function CampaignExperience({ params }) {
 
           <div className={styles.processGrid}>
             {[
-              ["01", "Concept Development", "Define the campaign narrative and proposed audience."],
-              ["02", "Visual Direction", "Establish the mood, composition and brand aesthetic."],
-              ["03", "Content Production", "Create AI-assisted visual assets and cinematic content."],
-              ["04", "Platform Strategy", "Adapt messaging and formats for social media."]
+              ["01", "Concept Development", study.concept??"Define the campaign narrative and proposed audience."],
+              ["02", "Visual Direction", study.direction??"Establish the mood, composition and brand aesthetic."],
+              ["03", "Content Production", study.production??"Create AI-assisted visual assets and cinematic content."],
+              ["04", "Platform Strategy", study.platform??"Adapt messaging and formats for social media."]
             ].map(([number, title, description]) => (
               <article className={styles.panel} key={number}>
                 <span className={styles.eyebrow}>{number}</span>
@@ -156,6 +167,9 @@ export default async function CampaignExperience({ params }) {
           </div>
         </section>
 
+        {study.script&&<section className={styles.detailSection}><h2>Original Script / Storyboard</h2><p style={{whiteSpace:'pre-wrap'}}>{study.script}</p></section>}
+        {override?.details&&<section className={styles.detailSection}><h2>Project details</h2><p style={{whiteSpace:'pre-wrap'}}>{override.details}</p></section>}
+        {override&&['pdf','excel','csv'].some(k=>assetUrl(override,k))&&<section className={styles.detailSection}><h2>Project documents</h2>{['pdf','excel','csv'].filter(k=>assetUrl(override,k)).map(k=><p key={k}><a className={styles.button} href={assetUrl(override,k)+'?download=1'}>Download {k.toUpperCase()}</a></p>)}</section>}
         <section className={styles.detailSection}>
           <p className={styles.eyebrow}>04 — SOCIAL MEDIA COPY</p>
           <h2>Words That Connect</h2>
@@ -185,8 +199,8 @@ export default async function CampaignExperience({ params }) {
           </p>
 
           <div className={styles.calendar}>
-            {calendar.map(item => (
-              <article className={styles.panel} key={item.day}>
+            {calendar.map((item,i) => (
+              <article className={styles.panel} key={i}>
                 <p className={styles.eyebrow}>{item.day}</p>
                 <h3>{item.topic}</h3>
                 <dl>
@@ -214,8 +228,8 @@ export default async function CampaignExperience({ params }) {
             the campaign if launched.
           </p>
           <div className={styles.kpiGrid}>
-            {campaignKPIs[campaign.slug].map(([objective, metric]) => (
-              <article className={styles.panel} key={objective}>
+            {kpis.map(([objective, metric],i) => (
+              <article className={styles.panel} key={i}>
                 <p className={styles.eyebrow}>{objective}</p>
                 <h3>{metric}</h3>
               </article>
