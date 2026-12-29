@@ -41,7 +41,7 @@ function Project({ project }) {
     {item && <div className={css.preview}>
       {item.video
         ? <Player key={item.video} item={item} poster={project.cover} />
-        : <Image src={item.image} alt={item.label} fill sizes="(max-width: 760px) 96vw, 38vw" />}
+        : <Image src={item.image} alt={item.label} fill sizes="(max-width: 760px) 96vw, 38vw" unoptimized={item.image.startsWith("/api/cms-media/")} />}
     </div>}
     {media.length > 1 && <div className={css.controls}>
       <button aria-label="Previous media" onClick={() => select((index + media.length - 1) % media.length)}>←</button>
@@ -124,9 +124,9 @@ export default function Studio({ collections, children }) {
             <div className={css.list}>
               {(group ? group.works : collections).map((record, i) =>
                 <button key={record.name || record.title} data-index={i} style={{'--i':Math.min(i,5)}}
-                  onClick={() => group ? navigate(category,i) : navigate(i)}>
+                  onClick={() => group && record.directHref ? window.location.assign(record.href) : group ? navigate(category,i) : navigate(i)}>
                   {!group ? <Icon path={icons[i]} /> : record.cover ?
-                    <Image src={record.cover} width={52} height={46} alt="" /> :
+                    <Image src={record.cover} width={52} height={46} alt="" unoptimized={record.cover.startsWith("/api/cms-media/")} /> :
                     <span className={css.diamond} aria-hidden="true">◇</span>}
                   <span>{record.name || record.title}
                     {group && record.status && <small>{record.status}</small>}

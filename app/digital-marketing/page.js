@@ -1,15 +1,9 @@
 import Link from "next/link";
-import { marketingCampaigns } from "../../data/marketingCampaigns";
 import styles from "./marketing.module.css";
 
-export const metadata = {
-  title: "Digital Marketing & Social Media Campaigns | Museum of Digital Infinity",
-  description: "Explore AI-assisted creative campaigns, brand storytelling and proposed social media strategies by Ashika N. Jayasiri."
-};
-
-export default function DigitalMarketing() {
-  return (
-    <main className={styles.museum}>
+export const metadata = { title:"Digital Marketing | Museum of Digital Infinity",description:"Explore market research and digital creative campaigns." };
+export default function DigitalMarketing(){
+ return <main className={styles.museum}>
       <header className={styles.header}>
         <Link href="/?view=museum">
           <img src="/images/museum-logo.png" alt="Museum of Digital Infinity" />
@@ -25,78 +19,29 @@ export default function DigitalMarketing() {
 
       <section className={styles.hero}>
         <p className={styles.eyebrow}>THE MUSEUM OF DIGITAL INFINITY</p>
-        <h1>Digital Marketing &amp;<br />Social Media Campaigns</h1>
-        <p className={styles.subtitle}>
-          Combining creativity, artificial intelligence and marketing strategy
-          to create engaging digital brand experiences.
-        </p>
-        <span className={styles.goldLine} />
-        <p className={styles.note}>
-          Independent creative concepts · AI-assisted production · Proposed marketing strategies
-        </p>
+        <h1>Digital Marketing</h1>
+        <p className={styles.subtitle}>Independent market research and creative digital campaigns.</p>
+        <span className={styles.goldLine}/>
       </section>
-
       <section className={styles.collection}>
-        <div className={styles.sectionHeading}>
-          <p className={styles.eyebrow}>THE CAMPAIGN COLLECTION</p>
-          <h2>Creativity with Purpose</h2>
-          <p>Five campaigns. Five creative identities. One vision.</p>
-        </div>
-
-        <div className={styles.grid}>
-          {marketingCampaigns.map((campaign, index) => (
-            <article className={styles.card} key={campaign.slug}>
-              <Link href={`/digital-marketing/${campaign.slug}`}
-                className={styles.artwork}>
-                <img
-                  src={campaign.image}
-                  alt={`${campaign.title} conceptual campaign artwork`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </Link>
-              <div className={styles.cardContent}>
-                <p className={styles.eyebrow}>
-                  CAMPAIGN {String(index + 1).padStart(2, "0")}
-                </p>
-                <span className={styles.industry}>{campaign.industry}</span>
-                <h2>{campaign.title}</h2>
-                <p className={styles.tagline}>{campaign.tagline}</p>
-                <p>{campaign.overview}</p>
-                <Link className={styles.button}
-                  href={`/digital-marketing/${campaign.slug}`}>
-                  Explore Campaign →
-                </Link>
-              </div>
-            </article>
-          ))}
+        <div className={styles.sectionHeading}><h2>Explore the Collections</h2></div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,330px),1fr))",gap:28}}>
+          <article className={styles.card}>
+            <Link href="/portfolio/research" aria-label="Research Hub"><img src="/research/research-hub-cover.webp" alt="Research charts: electric car registrations and sales share" width={1200} height={900} style={{width:"100%",height:"auto",display:"block"}}/></Link>
+            <div className={styles.cardContent}><h2>Research Hub</h2><p>Market research, charts, analytical workbooks and reports.</p><Link className={styles.button} href="/portfolio/research">Explore Research Hub →</Link></div>
+          </article>
+          <article className={styles.card}>
+            <Link href="/portfolio/creative" aria-label="Creative Hub" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",aspectRatio:"4/3",overflow:"hidden"}}>
+              {["/campaigns/beyond-the-blueprint.webp","/campaigns/roseloria.webp","/campaigns/nefertiti-royale.webp"].map(src=><img key={src} src={src} alt="" style={{display:"block",width:"100%",height:"100%",objectFit:"cover"}}/>)}
+            </Link>
+            <div className={styles.cardContent}><h2>Creative Hub</h2><p>AI-assisted advertising, cinematic storytelling and campaign strategies.</p><Link className={styles.button} href="/portfolio/creative">Explore Creative Hub →</Link></div>
+          </article>
         </div>
       </section>
-
-      <section className={styles.collection} aria-labelledby="research-wing-heading">
-        <div className={styles.sectionHeading}>
-          <p className={styles.eyebrow}>RESEARCH &amp; MARKET INTELLIGENCE</p>
-          <h2 id="research-wing-heading">Dubai Market Intelligence Hub</h2>
-          <p>Independent AI-assisted market research and digital marketing strategy.</p>
-        </div>
-        <article className={styles.card}>
-          <div className={styles.cardContent}>
-            <span className={styles.industry}>Research portfolio</span>
-            <h2>Where Data Meets Creativity</h2>
-            <p>Explore three industry case studies, interactive charts, research methodology,
-              and read-only PDF, Excel and CSV documents. Downloads are optional.</p>
-            <a className={styles.button} href="/research/dubai-market-intelligence.html">
-              Explore Research Hub →
-            </a>
-          </div>
-        </article>
-      </section>
-
       <footer className={styles.footer}>
         <p>Created by Ashika N. Jayasiri</p>
         <p>Beyond Time. Beyond Limits.</p>
         <Link href="/?view=museum">← Return to Museum</Link>
       </footer>
     </main>
-  );
 }
