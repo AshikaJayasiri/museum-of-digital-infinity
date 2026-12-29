@@ -73,6 +73,25 @@ export default function DigitalMarketing() {
         </div>
       </section>
 
+      <section className={styles.collection} aria-labelledby="research-wing-heading">
+        <div className={styles.sectionHeading}>
+          <p className={styles.eyebrow}>RESEARCH &amp; MARKET INTELLIGENCE</p>
+          <h2 id="research-wing-heading">Dubai Market Intelligence Hub</h2>
+          <p>Independent AI-assisted market research and digital marketing strategy.</p>
+        </div>
+        <article className={styles.card}>
+          <div className={styles.cardContent}>
+            <span className={styles.industry}>Research portfolio</span>
+            <h2>Where Data Meets Creativity</h2>
+            <p>Explore three industry case studies, interactive charts, research methodology,
+              and read-only PDF, Excel and CSV documents. Downloads are optional.</p>
+            <a className={styles.button} href="/research/dubai-market-intelligence.html">
+              Explore Research Hub →
+            </a>
+          </div>
+        </article>
+      </section>
+
       <footer className={styles.footer}>
         <p>Created by Ashika N. Jayasiri</p>
         <p>Beyond Time. Beyond Limits.</p>
