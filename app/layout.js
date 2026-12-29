@@ -1,5 +1,6 @@
 
 import "./globals.css";
+import LanguageSwitch from "./LanguageSwitch";
 
 export const metadata = {
   title: "The Museum of Digital Infinity | Ashika N. Jayasiri",
@@ -9,8 +10,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body>{children}<LanguageSwitch /></body>
     </html>
   );
 }
+
