@@ -140,6 +140,14 @@ export default async function CampaignExperience({ params }) {
           <p className={styles.note}><MuseumText arabic="مواصفات تصميم مقترحة للنماذج الأولية؛ يجب تأكيدها مع المصنّع.">{"Proposed concept specifications for prototyping; confirm with the manufacturer."}</MuseumText></p>
           <a className={styles.button} href="/campaigns/roseloria-product-detail.webp" target="_blank" rel="noopener noreferrer"><MuseumText arabic="عرض ورقة تفاصيل المنتج بالحجم الكامل">{"View full-size product detail sheet"}</MuseumText> ↗</a>
         </section>}
+        {slug==="roseloria"&&<section className={styles.detailSection}>
+          <h2><MuseumText arabic="ورقة الشخصيات ولوحة القصة المصورة">{"Character & Storyboard Sheet"}</MuseumText></h2>
+          <p className={styles.note}><MuseumText arabic="تخطيط إبداعي للفيلم: مراجع الشخصيات، تصميم المشاهد، خمس لقطات، والإضاءة والأسلوب البصري.">{"Creative production plan: character references, set design, five storyboard cuts, lighting and visual direction."}</MuseumText></p>
+          <a href="/campaigns/roseloria-storyboard.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size ROSÉLORIA character and storyboard sheet">
+            <img src="/campaigns/roseloria-storyboard.webp" alt="ROSÉLORIA character references, visual continuity, set design, storyboard and lighting notes" loading="lazy" decoding="async" width={2048} height={1356} style={{display:"block",width:"100%",height:"auto",borderRadius:8}}/>
+          </a>
+          <a className={styles.button} style={{marginTop:16}} href="/campaigns/roseloria-storyboard.webp" target="_blank" rel="noopener noreferrer"><MuseumText arabic="عرض لوحة القصة بالحجم الكامل">{"View full-size storyboard"}</MuseumText> ↗</a>
+        </section>}
         {(study.design||gallery.length>0)&&<section className={styles.detailSection}>
           <h2><MuseumText>{"Product Design & Development"}</MuseumText></h2>{study.design&&<p style={{whiteSpace:'pre-wrap'}}><MuseumText arabic={study.arabic?.design}>{study.design}</MuseumText></p>}
           <div className={styles.mediaGrid}>{gallery.map(g=><figure key={g.path} className={styles.mediaPanel}><img src={galleryUrl(override.id,g.path)} alt={g.caption||g.name} loading="lazy" style={{width:'100%',maxHeight:600,objectFit:'contain'}}/>{g.caption&&<figcaption><MuseumText>{g.caption}</MuseumText></figcaption>}</figure>)}</div>
