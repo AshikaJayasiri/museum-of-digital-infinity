@@ -549,3 +549,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* CMS campaigns use the existing artwork frame and typography. Keep unusually
+   long card summaries compact; the full text is on the campaign detail page. */
+.campaignSummary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
